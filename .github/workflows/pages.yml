@@ -25,6 +25,9 @@ jobs:
     env:
       SECRET_KEY: solo-para-generar
       DEBUG: "True"
+      # IDs públicos de Microsoft; se definen en Settings > Variables del repo (vacío = apagado)
+      CLARITY_ID: ${{ vars.CLARITY_ID }}
+      BING_VERIFICATION: ${{ vars.BING_VERIFICATION }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

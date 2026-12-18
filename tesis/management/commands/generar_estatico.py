@@ -47,6 +47,7 @@ class Command(BaseCommand):
         cliente = Client(HTTP_HOST=host)
         pendientes = [p + "/" for p in prefijos.values()]
         vistos, guardadas, fallas = set(pendientes), 0, []
+        rutas_guardadas = []
         todos_los_prefijos = sorted({f"/{c}" for c, _n in settings.LANGUAGES if c != settings.LANGUAGE_CODE},
                                     key=len, reverse=True)
 
@@ -68,6 +69,7 @@ class Command(BaseCommand):
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 destino.write_text(html, encoding="utf-8")
                 guardadas += 1
+                rutas_guardadas.append(ruta)
                 for enlace in ENLACE.findall(html):
                     enlace = urldefrag(unescape(enlace))[0]
                     partes = urlsplit(enlace)
@@ -91,6 +93,12 @@ class Command(BaseCommand):
         (salida / ".nojekyll").write_text("")
         if opciones["dominio"]:
             (salida / "CNAME").write_text(opciones["dominio"] + "\n")
+            base = f"https://{opciones['dominio']}"
+            urls = "".join(f"  <url><loc>{base}{r}</loc></url>\n" for r in sorted(rutas_guardadas))
+            (salida / "sitemap.xml").write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+            (salida / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
         self.stdout.write(f"{guardadas} páginas en {salida}")
         for ruta, estado in sorted(fallas):
             self.stdout.write(f"  sin generar: {ruta} ({estado})")
