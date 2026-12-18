@@ -25,6 +25,7 @@
     {% for lang in site_languages %}
     <link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
     {% endfor %}
+    {% include "compartido/analitica.html" %}
     <script src="{% static 'js/tema.js' %}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

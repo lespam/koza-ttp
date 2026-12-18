@@ -42,3 +42,8 @@ def languages(request):
 def estatico(request):
     """True cuando la página se genera para el sitio estático (manage.py generar_estatico)."""
     return {"estatico": getattr(settings, "ESTATICO", False)}
+
+
+def analitica(request):
+    """IDs de Microsoft Clarity y Bing; si están vacíos, la plantilla no pone nada."""
+    return {"clarity_id": settings.CLARITY_ID, "bing_verification": settings.BING_VERIFICATION}
