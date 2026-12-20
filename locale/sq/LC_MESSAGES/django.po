@@ -1028,10 +1028,6 @@ msgid "Preliminar"
 msgstr "Paraprake"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Motor i përmirësuar"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Në Rishikim"
 
@@ -1130,11 +1126,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Shikoni rezultatet e çdo publikimi"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "Në testim: %(resultado)s, në %(corridas)s gara me %(equipos)s ekipe."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2738,55 +2729,59 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: skuadrat dhe rregullat"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Hapi 2: skuadrat dhe rregullat"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Turneu:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Zgjidh një turne tjetër"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: zgjidh një turne"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Hapi 1: zgjidh një turne"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Tjetra: skuadrat dhe rregullat"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Ndrysho skuadrat ose rregullat dhe vrapo përsëri"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algoritmi më i ri, me radhë, shkon më tej: %(resultado)s, në një test "
+"paraprak."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Shiko sezonin e plotë 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Sezoni 2023: algoritmi kundër kalendarit real"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Ripërsëritje e një serie të algoritmit më të ri me 30 ekipet e Major League "
+"Baseball në 2023, krahasuar me orarin zyrtar dhe me një të rastësishme."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2795,10 +2790,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Ne përdorim 30 ekipet e Major League Baseball, stadiumet e tyre reale dhe të"
+" njëjtën strukturë serish si në 2023. Orari zyrtar i atij viti është "
+"referenca. Algoritmi më i ri, i bazuar në kthesa, ndërton një sezon me më "
+"pak udhëtime."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Si bien kilometrat gjatë kërkimit për algoritmin"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2806,34 +2805,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Kjo është një ekzekutim i vërtetë i algoritmit, i ruajtur për ju që ta "
+"shikoni pa pritur. Fillon me një kalendar të rastësishëm që thyen rregullat "
+"dhe përpiqet %(pasos)s ndryshime."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Hapi i kërkimit"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Algoritmi me radhë"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Kalendari i fillimit të rastësishëm"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Ai ende thyen disa rregulla kalendari."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algoritmi udhëton <strong>%(pct)s%% më pak</strong> se orari zyrtar i Ligës "
+"së Madhe."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Gjithashtu udhëton <strong>%(pct)s%% më pak</strong> se kalendari i "
+"rastësishëm me të cilin filloi."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2841,142 +2847,160 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Ai ndjek rregullat e një sezoni të vërtetë: udhëtime jashtë fushe deri në "
+"%(gira)s ndeshje radhazi (ajo zyrtare ka %(oficial)s), 162 ndeshje për ekip,"
+" dhe sezoni zgjat 186 ditë."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Është një test paraprak: kalendari zyrtar kujdeset për më shumë se vetëm "
+"udhëtimet, si televizioni dhe pushimet."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmi"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmi (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Algoritmi me radhë: simulim i annealing me rregullin e temperaturës që mësoi"
+" programimin gjenetik. %(pasos)s ndryshime të testuara."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Si funksionon algoritmi"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Algoritmi me radhë (më i riu)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "11% më pak udhëtime se orari zyrtar i Major League për vitin 2023"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Skuadrat dhe rregullat"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Çdo turne vjen me ekipet dhe rregullat e veta të zgjedhura paraprakisht. "
+"Mund t'i ndryshoni ato në hapin 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Ato janë tashmë të kontrolluara. Mund të heqësh ose shtosh ekipe: nga 3 deri"
+" në 10 ekipe."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Kilometrat e stinës gjatë kërkimit në algoritëm, krahasuar me kalendarin "
+"zyrtar dhe kalendarin e fillimit të rastësishëm"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Hapi {gen} i {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Boshti vertikal: nga {min} deri në {max} milion km. Boshti horizontal: hapat"
+" e kërkimit, nga 0 deri në {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Liga e Madhe e Bejsbollit (MLB), Shtetet e Bashkuara dhe Kanadaja"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Liga që përdor tezën për provat e saj."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Liga Meksikane e Paqësorit (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"10 skuadra nga veriperëndimi i Meksikës. Seri me 3 ndeshje në dy pjesë."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Teza, shtojca I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Liga Meksikane e Bejsbollit (LMB), zona jugore"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 ekipe, nga Meksika qendrore deri në Gadishullin Yucatán."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Teza, shtojca I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Liga Profesionale e Bejsbollit të Venezuelës (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 skuadra afër njëra-tjetrës. Shumë ndeshje kundër secilit rival."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Teza, shtojca I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Bejsbolli Profesional i Japonisë (NPB), Liga Paqësore"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 ekipe, nga Fukuoka deri në Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Teza, shtojca I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Organizata Koreane e Bejsbollit (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 ekipe. Dy ndajnë të njëjtin stadium në Seul."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Teza citon punën e Kim (2019) në këtë ligë."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Të gjitha vlerat janë tashmë të zgjedhura. Mund t'i ndryshoni ose të klikoni"
+" \"Next\" për të parë kalendarin."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2984,385 +3008,411 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algoritmi ndërton një orar për turneun dhe kërkon atë me më pak udhëtime. "
+"Çdo turne tashmë ka ekipet dhe rregullat e veta. Nëse dëshironi, shtypni "
+"\"Next\" pa ndryshuar asgjë."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Pema e re, \"fëmija\", ka një pjesë nga secili prind. Kjo kombinon ide të "
+"mira."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Ndonjëherë një pjesë e pemës ndryshon vetvetiu. Këtu, seria \"SEA–NYA\" "
+"ndryshon në \"SEA–OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalendari %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "Orari %(n)s turneve %(torneo)s: të gjitha ndeshjet, muaj pas muaji."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Kalendarët"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Kalendari i ruajtur"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Ambientet:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Përmbledhje e orarit"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Lojërat"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Seria"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Skuadrat"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "loja e parë; e fundit është %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Lojërat, muaj pas muaji"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Ndrysho muajin me butonat. Zgjidh një ekip që të shohë vetëm ndeshjet e tij "
+"dhe nëse luan në shtëpi apo jashtë."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Kjo pamje kërkon JavaScript. Më poshtë është tabela me të gjitha lojërat."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Të gjitha lojërat në një tabelë"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Shih tabelën e lojës %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Koha"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Seria"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Ky kalendar ende nuk ka ndeshje."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Gjeneroni një kalendar në udhëzuesin me 5 hapa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Çfarë tjetër mund të bësh"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Shiko të gjithë kalendarët"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Shiko turneun"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Redakto këtë kalendar"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Fshije këtë kalendar"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Shënim:</strong> kjo faqe përdor algoritmin e tezës. Ai algoritëm "
+"nuk ishte më i mirë se zgjedhja e kalendarëve në mënyrë të rastësishme."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algoritmi më i ri, me radhë, është më i mirë: %(resultado)s, në një test "
+"paraprak."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Provoje në demo-n kryesore"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Shiko tabelën me të gjitha lojërat"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Hapni këtë kalendar në faqen e vet"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Orari: %(t)s ndeshje"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Shiko të gjitha lojërat në një tabelë"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
+"Motori GP fiton në mënyrë të rastësishme: %(resultado)s, në testet paraprake"
+" (%(corridas)s gara, %(equipos)s ekipe)."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "Motori PG (version i përmirësuar)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Muaji i kaluar"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Muajin tjetër"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Më shumë"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Shiko një ekip"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Të gjitha ekipet"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Vizitat"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "kundër {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "në {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{shtëpi} merr {vizitë}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Skuadra vendase vjen e para."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Çdo ndeshje përcakton nëse ekipi luan në shtëpi apo jashtë."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "Motori PG"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Distanca kundrejt rastësisë: motori PG {bllokon}, zgjidh rastësisht 100, "
+"motori i tezës {thesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "Motori PG (aktual)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Shiko kalendarin nga"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Java"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Viti"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Java e kaluar"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Javën e ardhshme"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Viti i kaluar"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Vitin tjetër"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Shko në muaj"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} lojëra në {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
 msgstr ""
+"{equipo}: {n} ndeshje në {periodo}, {casa} në shtëpi dhe {visita} jashtë."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Viti {viti}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} lojëra"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Asnjë ndeshje"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "E hapur atë javë"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Ditët e numëruara në një kuti kanë lojëra. Prek një ditë për të parë javën e"
+" saj."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Tabela e plotë: luan në shtëpi. Tabela me pika: luan jashtë. Prek një ditë "
+"për të parë javën e tyre."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Gjatë këtyre takimeve nuk ka lojëra."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Stadiumet dhe udhëtimet"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Prekni një fushë të përafërt për të parë se si udhëton ai ekip me orarin e "
+"algoritmit."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Java nga {start} deri në {end}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "këtë javë"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Harta e stadiumeve të turneut"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Trego udhëtimet e një ekipi"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Vetëm stadiume"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km udhëtim në {n} udhëtime."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Vizitoni një stadium bejsbolli ose zgjidhni një ekip për të parë udhëtimet e"
+" tij gjatë sezonit."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Rruga sipas rendit"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "Kthimi në shtëpi"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Çdo pikë është një stadium bejsbolli. Vija ndjek ekipin nga qyteti në qytet,"
+" sipas rendit të orarit."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "Rregulli i motorit PG, si një pemë"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Kjo pemë vendos sa përkeqësim pranon algoritmi në çdo hap. Është dizajnuar "
+"nga programimi gjenetik, jo nga një person."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Shiko si është mësuar, brez pas brezi"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "Motori PG nga brenda: pema e tij dhe gjeneratat e tij"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Shihni evolucionin e vërtetë, brez pas brezi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Motori PG brenda"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Pema e programimit gjenetik përdor algoritmin Koza-TTP dhe një evolucion të "
+"vërtetë, gjeneratë pas brezi."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Programimi gjenetik · Pemët · Gjeneratat"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3372,10 +3422,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algoritmi teston miliona ndryshime në kalendar. Disa ndryshime e bëjnë "
+"udhëtimin pak më të vështirë, por ndihmojnë të gjejnë diçka më të mirë më "
+"vonë. <strong>Rregulli</strong> vendos sa përkeqësim pranohet në çdo hap. "
+"Programimi gjenetik nuk e shkruan atë rregull me dorë: e <strong>bën të "
+"evoluojë</strong> si një pemë."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Rregulli që përdor algoritmi sot"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3383,52 +3438,57 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Lexohet nga poshtë lart. Çdo kuti merr rezultatet nga kutitë poshtë dhe "
+"kryen një operacion. Në krye vjen temperatura: sa kilometra përkeqësim "
+"pranohen."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "Avancimi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Sa zgjat kërkimi: 0 në fillim dhe 1 në fund."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "Pranuar"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Cila pjesë e ndryshimeve të fundit u pranua: nga 0 në 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "shuma, zbrit, by, mes"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
 msgstr ""
+"Katër operacionet e zakonshme. Nëse pjesëtohet me 0, rezultati është 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimum, maksimum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Numri më i vogël ose më i madh."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "Kalbja"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Një numër që bie shpejt kur ai më poshtë rritet (e rritet në minus x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Si mësohet: brez pas brezi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3437,12 +3497,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Kjo është një evolucion i vërtetë, ruajtur që ta shikoni pa pritur: %(n)s "
+"pemë për gjeneratë, %(total)s breza, me %(equipos)s ekipet e Major League. "
+"Çdo pemë testohet në 2 orare stërvitjeje. <strong>Kostoja</strong> e saj "
+"është udhëtimi që arrin: më pak aq më mirë."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Pema më e mirë u rrit nga %(a)s në %(b)s milion km. Rregullatori i punuar me"
+" dorë arrin %(m)s me të njëjtën përpjekje."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3450,142 +3516,149 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Ky raund është një shembull me të njëjtat pjesë. Pema juaj më e mirë mund të"
+" jetë ndryshe nga ajo e përdorur në demo, sepse çdo evolucion fillon me pemë"
+" të rastësishme."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Shiko të gjitha gjeneratat në një tabelë"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Kostoja më e mirë (miliona km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Mediana"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Pema më e mirë"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Provo demonstrimin me një turne"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "mes"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "nga"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "Pjesa tjetër"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "Shuma"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "Maksimumi"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimumi"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Pema e rregullave: çdo kuti është një operacion dhe fletët janë të dhëna ose"
+" numra"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Kostoja e secilës pemë në çdo gjeneratë"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Kostoja (milion km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Pema më e mirë e çdo brezi"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Gjysma e pemëve janë poshtë kësaj vije"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Vizore e punuar me dorë (referencë)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Një pemë popullate"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Pemë me kosto më të lartë se skaji i sipërm"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} gjenerata e {total}. Kostoja më e mirë: {më e mira} milion km. "
+"Mesatare: {mesatare}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Nga vijnë pemët e tua {n}: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} elitë (dy të parët shkojnë në të njëjtën mënyrë)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} për kalimin"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "Mutacioni {n}"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} kopjuar për turne"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} i ri rastësisht"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Ai është elitë: ishte tashmë më i miri dhe ndodhi gjithsesi."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Ajo lindi nga një kryqëzim midis dy pemëve."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Lindi nga një mutacion."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Është një kopje e një peme që ka fituar një turne."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Është një pemë e re, e krijuar rastësisht."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Pema më e mirë e gjenerimit {gen}: {nodes} pieces."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Pema familjare"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3594,86 +3667,93 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Çdo rresht është një brez dhe çdo rreth është një pemë, nga më i miri "
+"(majtas) te më i keqi (djathtas). Vijat lidhin çdo pemë me prindërit e saj "
+"nga brezi i mëparshëm. Prekni një rreth për të parë atë pemë dhe të gjithë "
+"familjen e saj."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Shiko një pemë të kësaj gjenerate"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Pema në vend {pos} e gjenerimit {gen}: {nyjet} pjesëve."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Pozicioni {pos} i {n} në gjeneratën {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Vendi {pos}: {kosto} milion km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Kostoja: {kosto} milion km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Babai i tij ishte pema në vend {a} e gjeneratës {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
 msgstr ""
+"Prindërit e saj ishin pemët në vendet {a} dhe {b} të gjeneratës {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Pema familjare: një rresht për çdo brez dhe një rresht nga secila pemë te "
+"prindërit e saj"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Më mirë se vizorja e punuar me dorë"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Deri në 1% më keq"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Deri në 5% më keq"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Më shumë se 5% më keq"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Familja e pemës së zgjedhur"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Nuk e gjetëm këtë faqe"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "Adresa mund të jetë shkruar gabim ose faqja mund të mos ekzistojë më."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Shko te faqja kryesore"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Shiko demonstrimin"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Zgjidh një turne"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3681,37 +3761,72 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algoritmi ndërtoi një orar për çdo turne dhe kërkoi atë me më pak udhëtime. "
+"Zgjidh një për të parë orarin e tij, hartën e stadiumeve dhe udhëtimet e "
+"secilit ekip."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Shiko kalendarin"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s orari i bërë nga algoritmi më i ri i Koza-TTP, me harta stadiumesh dhe"
+" udhëtimesh."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Rezultati tashmë i llogaritur: algoritmi testoi ndryshimet %(pasos)s në një "
+"kompjuter dhe ruajti atë që gjeti këtu."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 minuta"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Zgjidhni një turne bejsbolli dhe shikoni orarin e algoritmit, hartën e "
+"stadiumeve të tij dhe udhëtimet e secilës skuadër."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Hap demo-n"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
+msgstr "10 nga 30 ekipet, nga bregu në breg."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
 msgstr ""
+"Koza-TTP lindi si teza ime në ITAM. Piloti i parë nuk kaloi rastësisht. "
+"Algoritmi më i ri është më i mirë: %(resultado)s. Këtu ju tregoj si "
+"funksionon."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Shikoni testin me sezonin 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algoritmi më i ri"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Me sezonin 2023: %(oficial)s. Gjithashtu %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% më pak udhëtime se kalendari i fillimit të rastësishëm"

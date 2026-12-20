@@ -1018,10 +1018,6 @@ msgid "Preliminar"
 msgstr "Mbido"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Enwekwu injin"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Na nyochaa"
 
@@ -1119,12 +1115,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Lelee nsonaazụ nke ntọhapụ ọ bụla."
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Na ule: %(resultado)s, na %(corridas)s na-agba ọsọ na %(equipos)s ìgwè."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2730,55 +2720,59 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: TeamViewer na Iwu"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Kwụpụ 2: Usoro na Iwu"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Asọmpi:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Họrọ asọmpi ọzọ"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Nkowasi: Họrọ a egwuregwu"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Nzọụkwụ 1: Họrọ onye na-egwu egwuregwu"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Osote: TeamViewer na Iwu"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Gbanwee ndị otu ma ọ bụ iwu ma na-agba ọsọ ọzọ"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algọridim kachasị ọhụrụ, nke dabeere na ntụgharị na-aga n'ihu: "
+"%(resultado)s, na ule mbụ."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Lelee oge zuru ezu nke 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Oge 2023: Algọridim megide ezigbo kalenda"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Ntughari nke algọridim kachasị ọhụrụ na ndị otu 30 Major League Baseball na "
+"2023, ma e jiri ya tụnyere usoro gọọmentị na nke na-enweghị isi."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2787,10 +2781,13 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Anyị na-eji ndị otu 30 Major League Baseball, ezigbo ogige bọọlụ ha na otu "
+"usoro usoro ahụ dị ka 2023. Usoro ihe omume nke afọ ahụ bụ ntụgharị. "
+"Algọridim kachasị ọhụrụ, dabere na ntụgharị, na-ewulite oge na-enweghị njem."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Otu esi agbada kilomita mgbe ị na-achọ algorithm"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2798,34 +2795,39 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Nke a bụ ezigbo ọsọ nke algọridim, echekwara maka gị ka ị lelee n'echere. Ọ "
+"na-amalite site na kalenda na-enweghị atụ nke na-emebi iwu ma na-anwa "
+"%(pasos)s mgbanwe."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Nzọụkwụ chọọ"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Algorithm dabeere na ntụgharị"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Random bido kalenda"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Ọ ka na-emebi ụfọdụ iwu kalenda."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algọridim na-aga <strong>%(pct)s%% na-erughị</strong> usoro Major League."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Ọ na-agakwa <strong>%(pct)s%% na-erughị</strong> kalenda random ọ malitere."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2833,142 +2835,161 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Ọ na-agbaso iwu nke ezigbo oge: njem okporo ụzọ nke ihe ruru egwuregwu "
+"%(gira)s n'usoro (onye gọọmentị nwere %(oficial)s), egwuregwu 162 kwa otu, "
+"na oge dabara na ụbọchị 186."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Ọ bụ ule mbụ: kalenda gọọmentị na-elekọta ihe karịrị njem, dị ka telivishọn "
+"na ezumike."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algọridim"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algọridim (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Turn-dabeere algọridim: simulated annealing na okpomọkụ iwu na-amụta mkpụrụ "
+"ndụ ihe nketa mmemme. %(pasos)s mgbanwe anwalere."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Olee otú algorithm si arụ ọrụ"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Algorithm na-agbanwe agbanwe (nke kachasị ọhụrụ)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "11% na-erughị njem karịa usoro 2023 Major League"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Ndị otu na iwu"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Asọmpi ọ bụla na-abịa na ndị otu ya na iwu ha ahọrọlarị. Ị nwere ike ịgbanwe"
+" ha na nzọụkwụ 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"A na-enyocha ha ugbu a. Ị nwere ike iwepu ma ọ bụ gbakwunye ìgwè: site na 3 "
+"ruo 10 ìgwè."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Oge kilomita mgbe ị na-achọ algọridim, ma e jiri ya tụnyere kalenda gọọmentị"
+" na kalenda mmalite na-enweghị atụ"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Nzọụkwụ {gen} nke {ngụkọta}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Vetikal axis: site na {min} ruo {max} nde kilomita. Horizontal axis: nzọụkwụ"
+" ọchụchọ, site na 0 ruo {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), United States, na Canada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Njikọ nke na-eji thesis maka ihe akaebe ya."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Njikọ Mexico Pacific (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"Ndị otu 10 si n'ebe ọdịda anyanwụ Mexico. Usoro egwuregwu 3 na ọkara abụọ."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Thesis, appendix I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Egwuregwu Baseball nke Mexico (LMB), mpaghara ndịda"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "Ndị otu 9, site na etiti Mexico ruo Yucatán Peninsula."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Thesis, appendix I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Venezuelan Professional Baseball League (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
 msgstr ""
+"Ndị otu 8 dị nso na ibe ha. Ọtụtụ egwuregwu megide onye ọ bụla na-asọmpi."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Thesis, appendix I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Japan Professional Baseball (NPB), Pacific League"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "Ndị otu 6, site na Fukuoka ruo Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Thesis, appendix I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Òtù Baseball Korea (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 ìgwè. Abụọ na-ekerịta otu bọọlụ na Seoul."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Akwụkwọ akụkọ ahụ na-ehota ọrụ Kim (2019) na njikọ a."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"A na-ahọrọ ụkpụrụ niile. Ị nwere ike ịgbanwe ha ma ọ bụ pịa \"Na-esote\" iji"
+" lelee kalenda ahụ."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2976,385 +2997,407 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algọridim na-ewulite usoro ihe omume maka asọmpi ahụ ma chọọ onye nwere "
+"obere njem. Asọmpi ọ bụla na-abịa na ndị otu ya na iwu ya. Ọ bụrụ na ịchọrọ,"
+" pịa \"Na-esote\" na-enweghị ịgbanwe ihe ọ bụla."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Osisi ọhụrụ, \"nwa,\" nwere akụkụ nke nne ma ọ bụ nna ọ bụla. Nke a na-"
+"ejikọta echiche dị mma."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Mgbe ụfọdụ, otu osisi na-agbanwe n'onwe ya. N'ebe a, usoro \"SEA-NYA\" na-"
+"agbanwe na \"SEA-OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalenda %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s asọmpi %(torneo)s: egwuregwu niile, kwa ọnwa."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Kalenda"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Kalenda echekwara"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Nhazi:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Nchịkọta usoro ihe omume"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Egwuregwu"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Usoro"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Ndị otu"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "Egwuregwu mbụ; nke ikpeazụ bụ %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Egwuregwu na-agba chaa chaa kwa ọnwa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Gbanwee ọnwa na bọtịnụ. Họrọ otu iji hụ naanị egwuregwu ya ma ọ bụrụ na ọ "
+"na-egwu n'ụlọ ma ọ bụ n'èzí."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Echiche a chọrọ Javascript. N'okpuru ebe a bụ tebụl na egwuregwu niile."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Egwuregwu ọ bụla n'ime otu bọọlụ."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Lelee tebụl egwuregwu %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Oge"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Usoro"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Kalenda a ka nwere egwuregwu ọ bụla."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Mepụta kalenda n'ime 5-nzọụkwụ nduzi."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Ihe ọzọ i nwere ike ime"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Lelee kalenda niile"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Lelee asọmpi ahụ"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Dezie kalenda a"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Hichaa kalenda a"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Rịba ama:</strong> Peeji a na-eji algọridim thesis. Algọridim ahụ "
+"adịghị mma karịa ịhọrọ kalenda n'enweghị usoro."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algọridim ọhụrụ, nke dabeere na ntụgharị ka mma: %(resultado)s, na ule mbụ."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Gbalịa mee nke a n'ime usoro ihe omume ahụ."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Lelee tebụl na egwuregwu niile."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Mepee kalenda a n'ihu nke ya."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Nke gara aga: Egwuregwu %(t)s"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Lelee egwuregwu niile na tebụl."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
+"The GP engine na-eti random: %(resultado)s, na mbụ ule (%(corridas)s na-agba"
+" ọsọ, %(equipos)s ìgwè)."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG engine (nsụgharị ka mma)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Ọnwa gara aga"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "N'ọnwa na-abịa"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Ọzọ"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Lelee otu ìgwè"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Ndị otu niile"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Nleta"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "megide {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "Na {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} na-enweta {nleta}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Ndị otu ụlọ na-ebute ụzọ."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
 msgstr ""
+"Egwuregwu ọ bụla na-ekpebi ma ọ bụrụ na egwuregwu ahụ na-egwuri egwu n'ụlọ "
+"ma ọ bụ n'èzí."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG engine"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Anya megide random: PG engine {blocks}, randomly họrọ 100, thesis engine "
+"{thesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG engine (ugbu a)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Lelee kalenda site na"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Izu"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Afọ"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Izu gara aga"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Izu na-esote"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "N'afọ gara aga"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "N'afọ na-abịa"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Gaa n'ọnwa"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "Egwuregwu na {oge}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} egwuregwu na {periodo}, {casa} n'ụlọ na {visita} n'èzí."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Afọ {afọ}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "Egwuregwu Egwuregwu"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Enweghị egwuregwu"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Meghee izu ahụ"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Ụbọchị ndị a gụrụ n'ime igbe nwere egwuregwu. Kpatụ otu ụbọchị iji lelee izu"
+" ya."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Bọọdụ zuru ezu: na-egwuri egwu n'ụlọ. Bọọdụ ntụpọ: na-egwuri egwu. Kpatụ otu"
+" ụbọchị iji hụ izu ha."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Enweghị egwuregwu ọ bụla n'oge ụbọchị ndị a."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Egwuregwu na ndị na-agba ịnyịnya ígwè"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
-msgstr ""
+msgstr "Kpatụ bọọlụ iji hụ otu esi eme njem na usoro algorithm."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Izu site na mmalite ruo {ọgwụgwụ}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "n'izu a"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Map of Egwuregwu Egwuregwu"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Gosi otu ìgwè njem"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Naanị Stadiums"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km nke njem na njem {n}."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
-msgstr ""
+msgstr "Kpatụ bọọlụ ma ọ bụ họrọ otu ìgwè iji hụ njem ya n'oge oge."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Ụzọ dị n'usoro"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "laghachi n'ụlọ"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Ntụpọ ọ bụla bụ bọọlụ. Ahịrị ahụ na-eso ndị otu ahụ site n'obodo ruo "
+"n'obodo, n'usoro oge."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "A na-eji ụgbọala na-acha anụnụ anụnụ na-acha anụnụ anụnụ, dị ka osisi"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Osisi a na-ekpebi etu algorithm ga-esi nabata na nzọụkwụ ọ bụla. E mere ya "
+"site na mmemme mkpụrụ ndụ ihe nketa, ọ bụghị mmadụ."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Lee otú e si mụta ya, ọgbọ site n'ọgbọ"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "Nkowasi: Jikwaa gị n'ime osisi na ya n'ime ya."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Lelee ezigbo evolushọn, ọgbọ site n'ọgbọ"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Igwe anaghị agba nchara n'ime"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Osisi mmemme mkpụrụ ndụ ihe nketa na-eji Koza-TTP algorithm na ezigbo "
+"evolushọn, ọgbọ site n'ọgbọ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Mkpụrụ ndụ ihe nketa · Osisi · Ọgbọ"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3364,10 +3407,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algọridim na-anwale ọtụtụ nde mgbanwe na kalenda. Mgbanwe ụfọdụ na-eme ka "
+"njem ahụ ka njọ, mana ọ na-enyere aka ịchọta ihe ka mma mgbe e mesịrị. "
+"<strong>Iwu</strong> ahụ na-ekpebi etu a ga-esi nabata njọ na nzọụkwụ ọ "
+"bụla. Usoro mkpụrụ ndụ ihe nketa anaghị ede iwu ahụ n'aka: ọ <strong>na-eme "
+"ka ọ gbanwee</strong> dị ka osisi."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Iwu algorithm na-eji taa"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3375,52 +3423,60 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"A na-agụ ya site na ala ruo n'elu. Igbe ọ bụla na-enweta nsonaazụ site na "
+"igbe dị n'okpuru ma rụọ ọrụ. N'elu na-abịa okpomọkụ: kilomita ole ka a na-"
+"anabata."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "Ọganihu"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Ogologo oge ole ka ọchụchọ ahụ na-ewe: 0 na mmalite na 1 na njedebe."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "nabatara"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
 msgstr ""
+"Kedu akụkụ nke mgbanwe ndị a nabatara n'oge na-adịbeghị anya: site na 0 ruo "
+"1?"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "Ọnụ ọgụgụ dị n'otu, wepọnwụ, site na, n'etiti"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
 msgstr ""
+"Ọrụ anọ a na-ahụkarị. Ọ bụrụ na e kewara ya site na 0, nsonaazụ ya bụ 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "kacha nta, kacha"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Nke a bụ obere ma ọ bụ buru ibu n'ime ọnụọgụ abụọ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "Ire ure"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Ọnụ ọgụgụ nke na-ada ngwa ngwa mgbe nke dị n'okpuru na-eto (e welitere na "
+"mwepu x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Otu esi amụta ya: Ọgbọ n'ọgbọ"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3429,12 +3485,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Nke a bụ ezigbo evolushọn, echekwara ka ị nwee ike ile ya anya n'echere: "
+"%(n)s osisi kwa ọgbọ, ọgbọ %(total)s , na ndị otu Major League %(equipos)s ."
+" A na-anwale osisi ọ bụla na usoro omume 2. <strong>Ọnụ ego</strong> ya bụ "
+"njem ọ na-enweta: ala ka mma."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Osisi kachasị mma site na %(a)s ruo nde kilomita %(b)s . Onye na-achị achị "
+"na-enweta %(m)s site n'otu mgbalị ahụ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3442,142 +3504,149 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Nke a bụ ihe atụ nke otu ihe ahụ. Osisi gị kachasị mma nwere ike ịdị iche na"
+" nke ejiri mee ihe na ngosi ahụ, n'ihi na evolushọn ọ bụla na-amalite site "
+"na osisi na-enweghị atụ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Lelee ọgbọ ọ bụla na tebụl."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Ọnụ ego kacha mma (ọtụtụ nde kilomita)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Median"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Osisi kacha mma"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Gbalịa demo na egwuregwu"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "n'etiti"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "Site"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "Ndị fọdụrụ"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "Nchikota"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "kacha elu"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "opekata mpe"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Nkowasi: Jikwaa onye ọ bụla n'ime ndị na-ede blọgụ na-arụ ọrụ ma ọ bụ na-arụ"
+" ọrụ."
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Ọnụ ego nke osisi ọ bụla n'ọgbọ ọ bụla."
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Ọnụ ego (nde kilomita)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Osisi kachasị mma n'ọgbọ ọ bụla."
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Ọkara nke osisi ahụ dị n'okpuru akara a."
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Onyeka Okongwu (Reference)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Osisi ndị mmadụ na-eto eto"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Osisi na-akwụ ụgwọ dị elu karịa osisi ndị dị elu."
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} ọgbọ nke {ngụkọta}. Ọnụ ego kacha mma: {kacha mma} nde kilomita. "
+"Ọkara: {ọkara}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Ebee ka osisi gị si abịa?"
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "Pịa bọtịnụ 2 (n'elu 2 na-aga n'otu ụzọ ahụ)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "Maka ịgafe"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "Mgbanwe mgbanwe"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "E depụtaghachiri kwa asọmpi"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "Ọhụrụ na random"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Ọ bụ onye kachasị mma: ọ bụ onye kachasị mma, ọ dịkwa n'agbanyeghị."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "A mụrụ ya site na obe n'etiti osisi abụọ."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "A mụrụ ya site na mgbanwe."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Ọ bụ otu osisi nke meriri asọmpi."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Nke a bụ osisi ọhụrụ, nke e mere na mberede."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Osisi kachasị mma nke ọgbọ {gen}: {nodes} iberibe."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Osisi ezinụlọ"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3586,86 +3655,94 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Ahịrị ọ bụla bụ ọgbọ na okirikiri ọ bụla bụ osisi, site na nke kachasị mma "
+"(aka ekpe) ruo nke kachasị njọ (aka nri). Ahịrị ndị ahụ jikọtara osisi ọ "
+"bụla na nne na nna ya site n'ọgbọ gara aga. Kpatụ okirikiri iji hụ osisi ahụ"
+" na ezinụlọ ya dum."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Lee osisi nke ọgbọ a."
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Osisi dị n'ọnọdụ {pos} nke ọgbọ {gen}: {nodes} iberibe."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Ọnọdụ {pos} nke {n} na ọgbọ {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Ebe {pos}: {na-efu} nde kilomita"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Ọnụahịa: Nde kilomita."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Nna ya bụ osisi dị n' ọgbọ ."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Ndị nne na nna ya bụ osisi ndị dị na saịtị {a} na {b} nke ọgbọ {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Nkowasi: Jikwaa otu ahịrị kwa ọgbọ na otu akara site na osisi ọ bụla ruo nne"
+" na nna ya."
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Ọ dị mma karịa onye na-achị echiche."
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Ruo 1% ka njọ."
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Ruo 5% ka njọ."
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Ihe karịrị 5% ka njọ."
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Ezinụlọ Osisi A Họọrọ"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Anyị ahụghị peeji a."
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
 msgstr ""
+"O nwere ike ịbụ na adreesị ahụ na-ezighi ezi ma ọ bụ na peeji ahụ agaghịzi "
+"adị."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Gaa n'ihu bụ isi"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Lelee ngosi ahụ"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Họrọ asọmpi"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3673,37 +3750,72 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algọridim wuru usoro ihe omume maka asọmpi ọ bụla ma chọọ nke nwere obere "
+"njem. Họrọ otu iji hụ usoro ya, maapụ nke ogige bọọlụ ya na njem ndị otu ọ "
+"bụla."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Lelee kalenda"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s usoro ihe omume nke Koza-TTP si ọhụrụ algọridim, na ámá egwuregwu na "
+"njem map."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Nsonaazụ gbakọtara: algọridim nwalere mgbanwe %(pasos)s na kọmputa ma "
+"chekwaa ihe ọ chọtara ebe a."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "Nkeji 5"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Họrọ asọmpi baseball ma hụ usoro algorithm, map nke ogige bọọlụ ya na njem "
+"ndị otu ọ bụla."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Mepee ngosi ngosi"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
+msgstr "10 n'ime ìgwè 30, site n'ụsọ oké osimiri ruo n'ụsọ oké osimiri."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
 msgstr ""
+"A mụrụ Koza-TTP dị ka akwụkwọ edemede m na ITAM. Onye ọkwọ ụgbọ elu mbụ ahụ "
+"agafeghị na mberede. Algọridim ọhụrụ ka mma: %(resultado)s. N'ebe a, m na-"
+"egosi gị otu o si arụ ọrụ."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Lelee ule na oge 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algọridim ọhụrụ"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Na oge 2023: %(oficial)sỌzọkwa %(azar)s"
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% obere njem karịa kalenda mmalite random"

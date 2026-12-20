@@ -1028,10 +1028,6 @@ msgid "Preliminar"
 msgstr "Ar nt'ot'e"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Motor mejorado"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Jar revisión"
 
@@ -1130,13 +1126,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Ga ya resultados ya lanzamiento"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Ja ar ntsa̲: %(resultado)s, jar %(corridas)s corre ko ya equipos %(equipos)s"
-" ."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2744,55 +2733,60 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: equipos ne nge"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Thogi 2: equipos ne nge"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Torneo:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Da 'ñets'i ma'na ar torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demostración: da 'ñets'i 'nar torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Thogi 1: da 'ñets'i 'nar torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Xtí: Equipos ne nge"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Mpa̲ti ya equipos wa nge ne ma 'nagi nixtri"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Ar mäs 'ra'yo algoritmo, basado ya turnos da ma'bu̲: %(resultado)s, ja 'nar "
+"ntsa̲ preliminar."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Ga nxo̲ge yá mpa̲ti 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Yá nja 2023: ar algoritmo kontra ár Nthuts'i ya pa real"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Replay 'nar nt'ot'e ar algoritmo xí reciente ko ya 30 equipos ar Dätä Liga "
+"Béisbol jar 2023, jar comparación ko ar programa xidi mfädi ne ko 'na ar "
+"azar."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2801,10 +2795,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Utilizamos ya 30 equipos ar Major League Baseball, yá estadios ar béisbol "
+"reales ne xkagentho ar estructura ar serie da 2023. Horario xidi mfóra Nunu̲"
+" je̲ya ge ar referencia. Ar algoritmo xí 'ra'yo je̲ya, basado giros, "
+"construye 'nar yá nja menos viajes."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Tema ya kilómetros cae Mente nthoni ar algoritmo"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2812,34 +2810,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Nuna gehna 'nar real ejecutar ar algoritmo, guardado pa ndi gí vea hinda "
+"esperar. Comienza ko 'nar nthuxu̲pa ar azar da 'wagi nge ne prueba %(pasos)s"
+" cambios."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Thogi nthoni"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Algoritmo basado ya turnos"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Nthuxu̲pa inicio ar azar"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Tobe 'ba̲ti ra nge ya nthuxu̲pa"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Ar algoritmo viaja <strong>%(pct)s%% menu</strong> ar programa xidi mfädi ar"
+" Dätä Liga."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"'Nehe viaja <strong>%(pct)s%% menu</strong> da nthuxu̲pa ar azar da comenzó "
+"ko."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2847,142 +2852,160 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Te̲ni ya nge 'nar mpa̲di real: viajes ya carretera asta %(gira)s juegos jar "
+"fila (xidi mfädi pe̲ts'i ' %(oficial)s), 162 juegos ya equipo, ne ár yá nja "
+"cabe jar 186 pa."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"T'o̲t'e 'nar ntsa̲ preliminar: ár nthuxu̲pa xidi mfädi bí cuida nä'ä da "
+"viajar, komongu ar hyandi ne ya pa dängo."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmo"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmo (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Algoritmo basado ya turnos: recocido simulado ko ar t'ot'e t'ot'i da meya "
+"programación genética. %(pasos)s cambios probados."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Tema funciona ar algoritmo"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Algoritmo basado ya turnos (ar mäs reciente)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "11% menos viajes da calendario xidi mfädi ar Dätä Liga ar 2023"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Ya equipos ne nge"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Nu'bu̲ torneo ku̲hu̲ ko yá equipos ne nge ya nt'ets'i. Tsa̲ da mpa̲ti ya ja "
+"ar bi thogi 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Ya gi 'bu̲hu̲ compruebas. Pe pats'u̲ga̲ wa agregar equipos: ar 3 da 10 ya "
+"equipos."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Kilómetros yá nja Mente honi ar algoritmo, jar comparación ko ár nthuxu̲pa "
+"xidi mfädi ne nthuxu̲pa ar inicio ar azar"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Step {gen} of {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Eje vertical: ndezu̲ {min} asta {max} millón km. Eje horizontal: pasos "
+"nthoni, ar 0 da {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Dätä Liga ar Béisbol (MLB), ir 'rangu̲di ne ar Canadá"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Ar liga nä'ä gi japu̲'be̲fi ar tesis pa da ntsa̲."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Liga ar xi hño M'onda (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"10 equipos ndezu̲ ar noroeste M'onda. Serie 3 juegos yoho ya xe̲ni ya xe̲ni"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Tesis, apéndice I.2"
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Liga Béisbol M'onda (LMB), xe̲ni sur"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 ya equipos, ndezu̲ made M'onda asta ar Peninsula ar Yucatán."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Tesis, apéndice I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Liga Venezolana Béisbol Profesional (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 equipos cerca ja hä. Xingu ya juegos kontra ya rival."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Tesis, apéndice I.3"
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Béisbol profesional Japón (NPB), Liga ar xi hño ar xi hño"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 equipos, ndezu̲ Fukuoka Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Tesis, apéndice I.4"
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Hmunts'i Coreana ar béisbol (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 equipos. Yoho comparten 'nar estadio jar Seúl."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Ar tesis cita ar 'be̲fi Kim (2019) dige nuna ar liga."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Ga̲tho ya valores ya elegidos. Pe mpa̲ti ya wa 'yot'e clic jar hmä "
+"\"Siguiente\" pa ga nthuxu̲pa."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2990,385 +3013,410 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Ar algoritmo construye 'nar Nthuts'i pa ar torneo ne gi hyoni dá ko menu "
+"viajes. Nu'bu̲ torneo ya ku̲hu̲ ko yá equipos ne nge. Nu'bu̲ gí ho, pulse "
+"“Siguiente” hinda mpa̲ti otho."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Ar 'ra'yo je̲ya zaa, ar \"bätsi\", pe̲ts'i 'nar xeni kadu̲ 'nar tada. "
+"'Me̲hna combina te ar ideas."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Ya 'nandi 'nar xe̲ni ar zaa cambia 'bu̲ hä xkagentho. Nuwa, ar serie \"SEA —"
+" NYA\" cambia jar \"SEA — ROBLE\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Nthuxu̲pa %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s horario ar torneo %(torneo)s: ga̲tho ya juegos, zänä ya zänä."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Ya nthuxu̲pa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Nthuxu̲pa guardado"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Configuraciones:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Resumen ar programa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Juegos"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Serie"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Ya equipos"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "ndu̲i 'ñeni; ar ngäts'i ge ar %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Ya juegos, zänä ya zänä"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Mpa̲ti ar zänä ko ya botones. Da 'ñets'i 'nar equipo pa ga ho̲ntho yá juegos"
+" ne nu'bu̲ 'ñeni jar ngú wa ya'bu̲."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Nuna ar thandi requiere JavaScript. Tso̲kwa continuación ge ar tabla ko "
+"ga̲tho ya juegos."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Ga̲tho ya juegos ja 'nar tablero"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Ga tabla 'ñeni %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Ar pa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Serie"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Nuna ar nthuxu̲pa Tobe otho 'ñeni"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Generar 'nar nthuxu̲pa jar guía 5 pasos"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Temu̲ mäs dar tsa̲ gi 'yo̲t'e"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Gi hyandi nga̲tho ya nthuxu̲pa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Ga ar torneo"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Editar nuna nthuxu̲pa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Da hñäki ya nthuxu̲pa nuna ar pa"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Hñeti:</strong> nuna ar página gi japu̲'be̲fi ar algoritmo tesis. "
+"Nunu̲ algoritmo hingi mar mäs xi hño da da 'ñets'i calendarios ja ar azar."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Ar mäs 'ra'yo algoritmo, basado turnos ge mäs xi hño: %(resultado)s, ja 'nar"
+" ntsa̲ preliminar."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Probar nä'ä ja ar demostración principal"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Ga tabla ko ga̲tho ya juegos"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Gi xoki nuna nthuxu̲pa jar nt'ot'ise̲ ár página"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Ar programa: %(t)s juegos"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Ga ga̲tho ya juegos ja 'nar tabla"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
+"Ar motor GP bate ja ar azar: %(resultado)s, jar pruebas preliminares "
+"(%(corridas)s ya runs, %(equipos)s equipos)."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "Motor PG (versión mejorada)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Ar zänä 'be̲t'o"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Ar zänä da ku̲hu̲"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Mäs"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Ga 'nar equipo"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Ga̲tho ya equipos"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Ba pa"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "kontra {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "in {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} recibe {visita}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Ar equipo ngú 'bu̲i 'naha"
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Kadu̲ 'nar 'ñeni hmä nu'bu̲ ar equipo 'ñeni jar ngú wa na ya'bu̲."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "Motor PG"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Mbi hä ar azar: PG motor {bloques}, aleatoriamente da 'ñets'i 100, thesis "
+"engine {thesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "Motor PG (corriente)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Gi hyandi ár nthuxu̲pa ya"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Ar su̲mänä"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Ar je̲ya"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Ar su̲mänä 'be̲t'o"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Ar su̲mänä da ku̲hu"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Ar je̲ya 'be̲t'o"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Ar je̲ya da ku̲hu̲"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Ma ar zänä"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} juegos jar {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} games in {periodo}, {casa} at home and {visita} away."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Year {year}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} juegos"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "'Na jar juegos"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Gi xoki ar su̲mänä"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Ya pa numerados ja 'nar caja pe̲ts'i juegos. Pulse 'nar pa pa ga ár su̲mänä."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Tablero completo: 'ñeni jar ngú. Tablero punteado: 'ñeni ya'bu̲. Toque 'nar "
+"pa ga ár su̲mänä."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Otho ya 'ñeni Nxoge nuya ya pa"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Ya estadios ne ya viajes"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Toque 'nar estadio pa ga Temu̲ Nunu̲ equipo viaja ko ar programación ar "
+"algoritmo."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Week from {start} to {end}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "Nuna ar su̲mänä"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "'Me̲ni ya estadios torneo"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Mostrar ya viajes 'nar equipo"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Ho̲ntho ya estadios"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km viaje jar {n} viajes."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Toque 'nar estadio wa da 'ñets'i 'nar equipo pa ga yá viajes Nxoge yá yá "
+"nja."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Ruta ja ya"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "Pentsa̲ jár ngú"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Nu'bu̲ punto ge 'nar estadio ar béisbol. Ár 'ñu te̲ni ar equipo Dähnini jar "
+"Dähnini, ja ya pa."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "Ar nt'uni jar nt'uni motor PG, komongu 'nar zaa"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Nuna zaa gi 'ñe̲nt'i Tengu empeorar ar algoritmo zits'uwi ja ya bi thogi. Bí"
+" diseñado ya programación genética, hingi 'nar jä'i."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Ga pädi honja mi meya ar generación ya 'nar generación"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "Motor PG ndezu̲ ar interior: ár zaa ne yá 'mui"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Ga evolución real, generación ya generación"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Ar motor PG boleto"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Zaa ar programación genética gi japu̲'be̲fi ar algoritmo Koza — TTP ne 'nar "
+"evolución real, generación ya generación."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Programación genética · Zaa · Ya 'mui"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3378,10 +3426,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Ar algoritmo prueba millones ar tse̲ yá mpa̲ti ár Nthuts'i ya pa. 'Ra ya "
+"cambios o̲t'e ar viaje 'naxtu̲i peor, pe ayudan tingigi mbo 'naxtu̲i mäs xi "
+"hño mäs xti nde. <strong>Ár nt'ot'e</strong> gi 'ñe̲nt'i Tengu empeoramiento"
+" ar acepta ja ya bi thogi. Programación genética hingi escribe do t'uni ar "
+"t'uni tso̲kwa mano: <strong>xí evolucionar</strong> komongu 'nar zaa."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Ar nt'uni jar nt'uni jar nt'ot'e ar algoritmo da nu'bya xtä"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3389,52 +3442,57 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Ar lei ar abajo mañä. Nu'bu̲ caja recibe ya resultados ya cuadros ar abajo "
+"ne realiza 'nar operación. Ja ar xeni mäs xi ngu ku̲hu̲ ar mpat'i: Tengu "
+"kilómetros empeoramiento ar aceptan."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "avance"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Tengu ar pa tarda ár nthoni: 0 ar ndui ne 1 ar ngäts'i."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "Mä hä"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Temu̲ ar xeni ar tse̲ yá mpa̲ti recientes bí aceptado: ar 0 da 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "suma, restar, 'bu̲, ja"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Ya habituales goho ja. Nu'bu̲ dividido ya 0, ar nt'uni ar 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "Mínimo, máximo"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Ar mäs pequeño wa ya dätä yoho ya 'bede"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "Putrefacción"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"'Nar 'bede da ho̲e rápidamente nu'bu̲ ar Xtí ar crece (ne subida jar menos "
+"x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Tema gi meya: generación 'nar generación"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3443,12 +3501,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Nuna gehna 'nar evolución real, guardada pa ndi tsa ga hinda esperar: zaa ya"
+" ' %(n)s ya generación, %(total)s ya generaciones, ko ya equipos ar "
+"%(equipos)s ar Dätä Liga. Nu'bu̲ zaa ar prueba jar 2 ora ar práctica. "
+"<strong>Ár costo</strong> ar viaje logra: mäs hñets'i'i ge mäs xi hño."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Mäs xi hño zaa bí thogi ar %(a)s %(b)s millones km. Ar regla hecha tso̲kwa "
+"mano logra %(m)s xkagentho ar esfuerzo."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3456,142 +3520,149 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Nuna ar nt'ot'e ge 'nar ejemplo ko da ehese̲ ya piezas. Mäs xi hño ár zaa to"
+" da diferente ar utilizado ar demo, getho ya evolución comienza ko ya zaa ar"
+" azar."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Ga ga̲tho ya 'mui ja 'nar tabla"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Mäs xi hño costo (millones km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "mediana"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Mäs xi hño zaa"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Pruebe ar demo ko 'nar torneo"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "ja"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "'bu̲"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "Nä'ä go̲'be"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "Suma"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "máximo"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "Mínimo"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Zaa ar nge: kadu̲ 'nar caja ge 'nar operación ne ya hojas ya datos wa ya "
+"'bede"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Costo kadu̲ 'nar zaa ja ya generación"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Costo (millón kilómetro)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Ar mäs xi hño zaa ya 'nar generación"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Japi ya zaa 'bu̲i ha nuna ar 'ñu"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Regla hecha tso̲kwa mano (referencia)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "'Nar zaa ja ya 'mu̲i"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Zaa ko 'nar dätä costo ar borde mäs xi ngu"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"Generación {gen} {Total}. Mäs xi hño costo: {mejor} millón km. Made: "
+"{media}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Hogem'bu̲ proceden yá zaa {n}: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} Elite (ya top 2 da xkagentho 'ñu)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} for crossing"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutación"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} copiado ya torneo"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} new at random"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Nu'ä ar élite: ya mar ar mäs xi hño ne bí thogi ga̲tho ya modos."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Bi 'bu̲i dige 'nar nt'ru̲t'i ja yoho ya zaa."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Bí nació ja 'nar mutación."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "T'o̲t'e 'nar zaa nä'ä bí ganó 'nar torneo."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "T'o̲t'e 'nar zaa ya 'ra'yo nt'ot'e"
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Mäs xi hño zaa generación {gen}: {nodos} piezas."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Zaa ar mengu"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3600,86 +3671,90 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Nu'bu̲ fila ge 'nar generación ne ya círculo ge 'nar zaa, ar mäs xi hño "
+"(izquierda) jar peor (derecha). Ya líneas conectan ya zaa ko yá mengu ar "
+"generación 'be̲t'o. Toque 'nar círculo pa ga Nunu̲ zaa ne nga̲tho yá mengu."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Ga 'nar zaa nuna ar generación"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Tree in place {pos} of generation {gen}: {nodes} pieces."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Position {pos} of {n} in generation {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Place {pos}: {cost} million km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Costo: {cost} millones km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Ár tada mar zaa da lugar {a} generación {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Yá mengu mi zaa ya sitios {a} ne {b} generación {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Zaa genealógico: 'nar fila ya generación ne 'nar 'ñu ya zaa ja yá mengu"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Mäs xi hño nä'ä ár nt'o̲t'e 'ye̲"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Asta 1% peor"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Asta 5% peor"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Mäs ar 5% peor"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Yá mengu ya zaa elegidos"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Hingi nthe̲hu̲ nuna ar página"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "Jar 'mui to da 'yot'i mal wa ar página ya hingi to existir."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Ndi ar página principal"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Ga demostración"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Da 'ñets'i 'nar torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3687,37 +3762,72 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Ar algoritmo construyó 'nar Nthuts'i pa kadu̲ 'nar torneo ne mí honi dá ko "
+"menos viajes. Da 'ñets'i 'na pa ga ár horario, 'me̲ni yá estadios béisbol ne"
+" ya viajes kadu̲ 'nar equipo."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Gi hyandi ar nthuxu̲pa"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s 'yo̲t'e ya algoritmo mäs 'ra'yo Koza — TTP, ko 'meni 'mui estadio ne "
+"viajes."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Nt'uni ya calculado: ar algoritmo probado %(pasos)s cambios ja 'nar "
+"computadora ne almacenado nä'ä bí nthe̲hu̲ nuwa."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 ya t'olo ora"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Da 'ñets'i 'nar torneo béisbol ne ga horario ar algoritmo, ar 'me̲ni yá "
+"estadios béisbol ne ya viajes kadu̲ 'nar equipo."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Abrir ar demostración"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
+msgstr "10 ja ya 30 equipos, ar costa jar costa."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
 msgstr ""
+"Koza — TTP nació komongu ma tesis jar ITAM. Nunu̲ ndu̲i piloto hingi thogi "
+"ya casualidad. Ar algoritmo mäs 'ra'yo ge mäs xi hño: %(resultado)s. Nuwa di"
+" muestro Honja funciona."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Ga ntsa̲ ko yá nja 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algoritmo mäs reciente"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Ko yá nja ar 2023: %(oficial)s. 'Nehe %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% menos viajes da nthuxu̲pa inicio ar azar"

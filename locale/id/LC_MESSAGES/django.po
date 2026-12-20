@@ -1025,10 +1025,6 @@ msgid "Preliminar"
 msgstr "Pendahuluan"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Mesin yang ditingkatkan"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Dalam Ulasan"
 
@@ -1126,13 +1122,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Lihat hasil setiap rilis"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Dalam pengujian: %(resultado)s, dalam %(corridas)s berlari dengan tim "
-"%(equipos)s ."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2750,55 +2739,60 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: tim dan aturan"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Langkah 2: tim dan aturan"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Turnamen:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Pilih turnamen lain"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: pilih turnamen"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Langkah 1: pilih turnamen"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Selanjutnya: tim dan aturan"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Ganti tim atau aturan dan jalankan lagi"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algoritma terbaru berbasis giliran melangkah lebih jauh: %(resultado)s, "
+"dalam uji coba awal."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Lihat musim penuh 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Musim 2023: algoritma melawan kalender nyata"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Tayangan ulang rangkaian algoritma terbaru dengan 30 tim Major League "
+"Baseball di tahun 2023, dibandingkan dengan jadwal resmi dan dengan satu "
+"acak."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2807,10 +2801,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Kami menggunakan 30 tim Major League Baseball, stadion asli mereka, dan "
+"struktur seri yang sama seperti tahun 2023. Jadwal resmi tahun itu adalah "
+"referensi. Algoritma terbaru, berdasarkan giliran, membangun musim dengan "
+"perjalanan yang lebih sedikit."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Bagaimana jarak jauh menurun saat mencari algoritma"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2818,34 +2816,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Ini adalah proses algoritma yang benar-benar tersebar, disimpan untuk Anda "
+"tonton tanpa menunggu. Dimulai dengan kalender acak yang melanggar aturan "
+"dan mencoba %(pasos)s perubahan."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Langkah pencarian"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Algoritma berbasis giliran"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Kalender mulai acak"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Dia masih melanggar beberapa aturan kalender."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algoritma ini <strong>%(pct)s%% lebih cepat</strong> dari jadwal resmi Major"
+" League."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Mobil ini juga <strong>%(pct)s%% lebih cepat</strong> dari kalender acak "
+"yang digunakan saat mulai."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2853,142 +2858,162 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Permainan ini mengikuti aturan musim nyata: perjalanan tandang hingga "
+"%(gira)s pertandingan berturut-turut (yang resmi %(oficial)s), 162 "
+"pertandingan per tim, dan musimnya muat dalam 186 hari."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Ini adalah tes awal: kalender resmi tidak hanya mengatur perjalanan, seperti"
+" televisi dan hari libur."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritma"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritma (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Algoritma berbasis giliran: simulasi annealing dengan aturan suhu yang "
+"mempelajari pemrograman genetik. %(pasos)s perubahan yang diuji."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Cara kerja algoritma"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Algoritma berbasis giliran (yang terbaru)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
 msgstr ""
+"11% lebih sedikit perjalanan dibandingkan jadwal resmi Major League 2023"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Tim dan aturan"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Setiap turnamen sudah memiliki tim dan aturan yang sudah dipilih. Anda bisa "
+"mengubahnya di langkah 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Mereka sudah dicentang. Anda dapat menghapus atau menambah tim: dari 3 "
+"hingga 10 tim."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Kilometer musim saat mencari algoritma, dibandingkan dengan kalender resmi "
+"dan kalender mulai acak"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Langkah {gen} dari {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Sumbu vertikal: dari {min} hingga {max} juta km. Sumbu horizontal: langkah "
+"pencarian, dari 0 hingga {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), Amerika Serikat, dan Kanada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Liga yang menggunakan tesis untuk buktinya."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Liga Pasifik Meksiko (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "10 tim dari barat laut Meksiko. Seri 3 pertandingan dalam dua babak."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Tesis, lampiran I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Liga Bisbol Meksiko (LMB), zona selatan"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 tim, dari Meksiko tengah hingga Semenanjung Yucatán."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Tesis, lampiran I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Liga Bisbol Profesional Venezuela (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
 msgstr ""
+"8 tim yang berdekatan satu sama lain. Banyak pertandingan melawan setiap "
+"rival."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Tesis, lampiran I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Bisbol Profesional Jepang (NPB), Liga Pasifik"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 tim, dari Fukuoka ke Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Tesis, lampiran I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Organisasi Bisbol Korea (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 tim. Dua berbagi stadion di Seoul."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Tesis tersebut mengutip karya Kim (2019) tentang liga ini."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Semua nilai sudah dipilih. Anda dapat mengubahnya atau klik \"Next\" untuk "
+"melihat kalender."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2996,385 +3021,414 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algoritma membuat jadwal untuk turnamen dan mencari yang paling sedikit "
+"perjalanan. Setiap turnamen sudah dilengkapi dengan tim dan aturannya. Jika "
+"Anda mau, tekan \"Next\" tanpa mengubah apa pun."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Pohon baru, \"anak,\" memiliki bagian dari masing-masing orang tua. Ini "
+"menggabungkan ide-ide bagus."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Kadang-kadang sebuah bagian pohon berubah dengan sendirinya. Di sini, seri "
+"\"SEA–NYA\" berubah menjadi \"SEA–OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalender %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
 msgstr ""
+"%(n)s jadwal turnamen %(torneo)s: semua pertandingan, bulan demi bulan."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Kalender"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Kalender tersimpan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Pengaturan:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Ringkasan jadwal"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Permainan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Seri"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Tim"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "permainan pertama; yang terakhir adalah %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Permainan, bulan demi bulan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Ubah bulan dengan tombol-tombol. Pilih tim untuk melihat hanya pertandingan "
+"dan apakah mereka bermain di kandang atau tandang."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Tampilan ini memerlukan JavaScript. Di bawah ini adalah tabel dengan semua "
+"permainan."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Semua permainan di papan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Lihat tabel permainan %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Waktu"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Seri"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Kalender ini masih belum ada permainan."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Buat kalender dalam panduan 5 langkah"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Apa lagi yang bisa Anda lakukan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Lihat semua kalender"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Tonton turnamen"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Edit kalender ini"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Hapus kalender ini"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Catatan:</strong> halaman ini menggunakan algoritma tesis. Algoritma"
+" itu tidak lebih baik daripada memilih kalender secara acak."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Algoritma berbasis giliran yang lebih baru lebih baik: %(resultado)s, dalam "
+"tes awal."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Coba di demo utama"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Lihat tabel dengan semua permainan"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Buka kalender ini di halamannya sendiri"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Jadwal: %(t)s pertandingan"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Lihat semua permainan dalam sebuah tabel"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
+"Mesin GP memang mengalahkan random: %(resultado)s, dalam tes awal "
+"(%(corridas)s run, %(equipos)s tim)."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "Mesin PG (versi yang diperbaiki)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Bulan sebelumnya"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Bulan depan"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Selengkapnya"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Lihat satu tim"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Semua tim"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Kunjungan"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "melawan {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "di {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} menerima {kunjungan}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Tim tuan rumah menjadi yang utama."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
 msgstr ""
+"Setiap pertandingan menentukan apakah tim bermain di kandang atau tandang."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "Mesin PG"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Jarak versus acak: mesin PG {blok}, pilih acak 100, mesin tesis {tesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "Mesin PG (saat ini)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Lihat kalender oleh"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Minggu"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Tahun"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Minggu sebelumnya"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Minggu depan"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Tahun sebelumnya"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Tahun depan"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Pergi ke bulan"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} pertandingan di {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
 msgstr ""
+"{equipo}: {n} pertandingan di {periodo}, {casa} di kandang, dan {visita} "
+"tandang."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Tahun {tahun}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} permainan"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Tidak ada pertandingan"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Buka minggu itu"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Hari yang diberi nomor dalam kotak berisi permainan. Ketuk hari untuk "
+"melihat minggunya."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Papan penuh: bermain di kandang. Papan titik: bermain di luar rumah. Ketuk "
+"satu hari untuk melihat minggu mereka."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Tidak ada pertandingan selama tanggal tersebut."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Stadion dan perjalanan"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Ketuk sebuah stadion untuk melihat bagaimana tim tersebut mengikuti jadwal "
+"algoritma."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Minggu dari {start} hingga {end}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "minggu ini"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Peta stadion turnamen"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Tampilkan perjalanan satu tim"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Hanya stadion"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km perjalanan dalam {n} perjalanan."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Ketuk stadion atau pilih tim untuk melihat perjalanan mereka selama musim."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Rute sesuai urutan"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "pulang"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Setiap titik adalah stadion. Garis mengikuti tim dari kota ke kota, sesuai "
+"jadwal."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "Aturan motor PG, sebagai pohon"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Pohon ini menentukan seberapa parah tingkat keburukan yang diterima "
+"algoritma di setiap langkah. Algoritma dirancang dengan pemrograman genetik,"
+" bukan manusia."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Lihat bagaimana hal itu dipelajari, generasi demi generasi"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "Mesin PG dari dalam: pohon dan generasinya"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Lihat evolusi nyata, generasi demi generasi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Mesin PG di dalam"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Pohon pemrograman genetik menggunakan algoritma Koza-TTP dan evolusi nyata, "
+"generasi demi generasi."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Pemrograman genetik · Pohon · Generasi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3384,10 +3438,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algoritma menguji jutaan perubahan pada kalender. Beberapa perubahan membuat"
+" perjalanan sedikit lebih buruk, tapi membantu menemukan sesuatu yang lebih "
+"baik nanti. <strong>Aturan</strong> menentukan seberapa banyak penurunan "
+"yang diterima di setiap langkah. Pemrograman genetik tidak menulis aturan "
+"itu secara manual: ia <strong>membuatnya berkembang</strong> seperti pohon."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Aturan yang digunakan algoritma saat ini"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3395,52 +3454,57 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Kotak dibaca dari bawah ke atas. Setiap kotak menerima hasil dari kotak di "
+"bawah dan melakukan operasi. Di atas muncul suhu: berapa kilometer memburuk "
+"yang diterima."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "maju"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Berapa lama pencarian berlangsung: 0 di awal dan 1 di akhir."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "diterima"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Bagian mana dari perubahan terbaru yang diterima: dari 0 menjadi 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "jumlah, kurang, dengan, antara"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Empat operasi yang biasa. Jika dibagi 0, hasilnya adalah 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimum, maksimum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Angka yang lebih kecil atau lebih besar dari dua angka."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "peluruhan"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Angka yang turun dengan cepat ketika angka di bawahnya tumbuh (e dinaikkan "
+"menjadi minus x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Bagaimana hal itu dipelajari: generasi demi generasi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3449,12 +3513,19 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Ini adalah evolusi nyata, disimpan agar Anda bisa menontonnya tanpa "
+"menunggu: %(n)s pohon per generasi, %(total)s generasi, dengan tim Major "
+"League %(equipos)s . Setiap pohon diuji pada 2 jadwal latihan. "
+"<strong>Biayanya</strong> adalah perjalanan yang dicapai: lebih rendah "
+"semakin baik."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Pohon terbaik mencapai dari %(a)s hingga %(b)s juta km. Penggaris buatan "
+"tangan mencapai %(m)s dengan usaha yang sama."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3462,142 +3533,148 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Run ini adalah contoh dengan potongan yang sama. Pohon terbaik Anda mungkin "
+"berbeda dari yang digunakan dalam demo, karena setiap evolusi dimulai dengan"
+" pohon acak."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Lihat semua generasi dalam sebuah tabel"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Biaya terbaik (jutaan km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Median"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Pohon terbaik"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Coba demo dengan turnamen"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "antara"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "oleh"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "sisa"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "jumlah"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "maksimum"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimum"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Pohon aturan: setiap kotak adalah operasi dan lembar adalah data atau angka"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Biaya setiap pohon di setiap generasi"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Biaya (juta km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Pohon terbaik dari setiap generasi"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Setengah dari pohon berada di bawah garis ini"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Penggaris buatan tangan (referensi)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Pohon populasi"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Pohon dengan biaya lebih tinggi daripada tepi atas"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} generasi {total}. Biaya terbaik: {terbaik} juta km. Menengah: "
+"{sedang}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Dari mana asal pohon {n} Anda: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} elite (dua teratas juga berjalan dengan cara yang sama)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} untuk menyeberang"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutasi"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} disalin per turnamen"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} baru secara acak"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Dia elit: dia sudah yang terbaik dan itu terjadi juga."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Pohon ini lahir dari persilangan antara dua pohon."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Itu lahir dari mutasi."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Ini adalah salinan pohon yang memenangkan turnamen."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Ini adalah pohon baru, dibuat secara acak."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Pohon terbaik dari generasi {gen}: {nodes} bagian."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Pohon keluarga"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3606,86 +3683,94 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Setiap baris adalah generasi dan setiap lingkaran adalah pohon, dari terbaik"
+" (kiri) ke terburuk (kanan). Garis-garis menghubungkan setiap pohon dengan "
+"induknya dari generasi sebelumnya. Ketuk sebuah lingkaran untuk melihat "
+"pohon tersebut dan seluruh keluarganya."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Lihat pohon generasi ini"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Pohon di tempat {pos} dari generasi {gen}: {nodes} potongan."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Posisi {pos} dari {n} dalam generasi {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Tempat {pos}: {biaya} juta km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Biaya: {biaya} juta km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Ayahnya adalah pohon yang ada di tempat {a} generasi {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Induknya adalah pohon-pohon di situs {a} dan {b} dari generasi {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"pohon keluarga: satu baris per generasi dan satu baris dari setiap pohon ke "
+"induknya"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Lebih baik daripada penggaris buatan tangan"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Hingga 1% lebih buruk"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Hingga 5% lebih buruk"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Lebih dari 5% lebih buruk"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Keluarga pohon yang dipilih"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Kami tidak menemukan halaman ini"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
 msgstr ""
+"Alamatnya mungkin salah eja atau halaman tersebut mungkin sudah tidak ada "
+"lagi."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Pergi ke halaman utama"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Tonton demonya"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Pilih turnamen"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3693,37 +3778,72 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algoritma membuat jadwal untuk setiap turnamen dan mencari yang paling "
+"sedikit perjalanannya. Pilih satu untuk melihat jadwalnya, peta stadion, dan"
+" perjalanan setiap tim."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Lihat kalender"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s jadwal yang dibuat oleh algoritma terbaru Koza-TTP, dengan peta "
+"stadion dan perjalanan."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Hasil sudah dihitung: algoritma menguji perubahan %(pasos)s pada komputer "
+"dan menyimpan apa yang ditemukan di sini."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 menit"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Pilih turnamen bisbol dan lihat jadwal algoritma, peta stadion, serta "
+"perjalanan setiap tim."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Buka demo"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
+msgstr "10 dari 30 tim, dari pantai ke pantai."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
 msgstr ""
+"Koza-TTP lahir sebagai tesis saya di ITAM. Pilot pertama itu tidak lolos "
+"secara kebetulan. Algoritma yang lebih baru lebih baik: %(resultado)s. Di "
+"sini saya tunjukkan cara kerjanya."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Tonton uji coba musim 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algoritma yang lebih baru"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Dengan musim 2023: %(oficial)s. Juga %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% lebih sedikit perjalanan dibandingkan kalender mulai acak"

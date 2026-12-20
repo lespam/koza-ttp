@@ -963,10 +963,6 @@ msgid "Preliminar"
 msgstr "예비"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "개선된 엔진"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "리뷰 중"
 
@@ -1055,11 +1051,6 @@ msgstr "학교 과제라면 그게 장점이에요: 기준선과 측정할 수 �
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "각 릴리스의 결과를 확인하세요"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "테스트에서는 %(resultado)s, %(equipos)s 팀과 함께 %(corridas)s 번 플레이했습니다."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2571,55 +2562,55 @@ msgstr "<span class=\"clave\">유전적 프로그래밍이 있는</span> 더 나
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "데모: 팀과 규칙"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "2단계: 팀과 규칙"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "토너먼트:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "다른 토너먼트를 선택하세요"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "데모: 토너먼트 선택"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "1단계: 토너먼트 선택"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "다음: 팀과 규칙"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "팀이나 규칙을 바꾸고 다시 달리기"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
-msgstr ""
+msgstr "가장 최신의 턴제 알고리즘은 한 걸음 더 나아가 예비 테스트에서 %(resultado)s를 수행한다."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "2023 시즌 전체 보기"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023 시즌: 실제 달력과 알고리즘 비교"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
-msgstr ""
+msgstr "2023년 메이저리그 베이스볼 30개 팀과 함께 최신 알고리즘을 공식 일정과 무작위 일정과 비교해 재플레이한 결과입니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2628,10 +2619,12 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"우리는 30개의 메이저리그 베이스볼 팀과 그들의 실제 구장, 그리고 2023년과 동일한 시리즈 구조를 사용합니다. 그 해 공식 일정이 "
+"참고 자료입니다. 턴 기반의 최신 알고리즘은 이동 거리를 적게 만드는 시즌을 만듭니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "알고리즘을 찾는 동안 킬로미터가 어떻게 감소하는지에 대해"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2639,34 +2632,36 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"이것은 알고리즘의 실제 실행이며, 기다리지 않고 시청할 수 있도록 저장되어 있습니다. 규칙을 어기고 %(pasos)s 변경을 시도하는 "
+"무작위 캘린더에서 시작합니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "검색 단계"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "턴제 알고리즘"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "랜덤 시작 캘린더"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "그는 여전히 달력 규칙을 어깁니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
-msgstr ""
+msgstr "알고리즘은 공식 메이저리그 일정보다 <strong>%(pct)s%% 적</strong>게 이동한다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
-msgstr ""
+msgstr "또한 처음 사용하던 랜덤 달력보다 <strong>%(pct)s%% 적게</strong> 이동합니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2674,142 +2669,145 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"실제 시즌의 규칙을 따른다: 최대 %(gira)s 경기 연속 원정 여행(공식 경기는 %(oficial)s경기), 팀당 162경기, 시즌 "
+"일정은 186일 안에 들어간다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
-msgstr ""
+msgstr "이것은 예비 테스트입니다: 공식 캘린더는 여행뿐만 아니라 텔레비전과 휴일도 다룹니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "알고리즘"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "알고리즘 (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"턴제 알고리즘: 유전자 프로그래밍을 학습한 온도 규칙을 적용한 시뮬레이션 어닐링. %(pasos)s 변경 사항을 테스트했습니다."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "알고리즘이 작동하는 방식"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "턴제 알고리즘(최신)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "공식 2023년 메이저리그 일정보다 11% 적은 이동 일정"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "팀과 규칙"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
-msgstr ""
+msgstr "각 토너먼트는 이미 정해진 팀과 규칙을 가지고 있습니다. 2단계에서 변경할 수 있습니다."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
-msgstr ""
+msgstr "이미 체크되어 있습니다. 팀을 제거하거나 추가할 수 있습니다: 3팀에서 10팀까지."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
-msgstr ""
+msgstr "공식 캘린더와 랜덤 스타트 캘린더를 비교해 알고리즘을 검색하는 시즌 킬로미터"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "{total}의 단계 {gen}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
-msgstr ""
+msgstr "세로 축: {min}에서 {max}까지, 백만 km. 수평축: 0부터 {ultima}까지의 탐색 단계."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "메이저 리그 베이스볼(MLB), 미국, 그리고 캐나다"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "논제를 증거로 사용하는 리그."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "멕시칸 퍼시픽 리그(LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "멕시코 북서부 출신 10개 팀. 두 전반전으로 나누어 3경기 시리즈."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "논문, 부록 I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "멕시코 야구 리그(LMB), 남부 존"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "멕시코 중부에서 유카탄 반도까지 9개 팀."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "논문, 부록 I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "베네수엘라 프로 야구 리그(LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "서로 가까이 있는 8개 팀. 각 라이벌과 여러 경기를 치렀다."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "논문, 부록 I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "일본 프로야구(NPB), 퍼시픽 리그"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "후쿠오카에서 홋카이도까지 6개 팀."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "논문, 부록 I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "대한민국 야구(KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10개 팀. 서울에서 두 팀이 같은 야구장을 공유합니다."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "논문은 Kim(2019)의 이 리그에 관한 연구를 인용합니다."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
-msgstr ""
+msgstr "모든 값은 이미 선택되어 있습니다. 변경하거나 \"다음\"을 클릭하여 캘린더를 확인할 수 있습니다."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2817,385 +2815,386 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"알고리즘은 토너먼트 일정을 만들어 이동이 가장 적은 토너먼트를 찾습니다. 각 토너먼트에는 이미 팀과 규칙이 함께 있습니다. 원한다면 "
+"아무것도 바꾸지 않고 \"다음\"을 누르세요."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
-msgstr ""
+msgstr "새 나무, 즉 '아이'는 각 부모의 일부를 포함합니다. 이것은 좋은 아이디어들을 결합합니다."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
-msgstr ""
+msgstr "때로는 트리의 한 조각이 저절로 변하기도 합니다. 여기서는 \"SEA–NYA\" 시리즈가 \"SEA–OAK\"로 바뀝니다."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "캘린더 %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s 토너먼트 일정 %(torneo)s: 모든 경기, 월별."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "달력"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "저장된 캘린더"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "설정:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "일정 요약"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "게임"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "시리즈"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "팀"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "첫 번째 게임; 마지막 게임은 %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "게임, 월별"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
-msgstr ""
+msgstr "버튼으로 월을 변경하세요. 팀을 선택하면 경기 일정과 홈 경기인지 원정 경기만 볼 수 있습니다."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
-msgstr ""
+msgstr "이 보기에는 JavaScript가 필요합니다. 아래는 모든 게임이 포함된 표입니다."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "보드 위의 모든 게임"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "%(n)s 게임 테이블 보기"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "시간"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "시리즈"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "이 달력에는 아직 경기가 없습니다."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "5단계 가이드에서 캘린더 생성하기"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "또 할 수 있는 것들"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "모든 달력 보기"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "토너먼트를 시청하세요"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "이 캘린더 편집하기"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "이 캘린더 삭제"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>참고:</strong> 이 페이지는 논문 알고리즘을 사용합니다. 그 알고리즘은 무작위로 달력을 고르는 것과는 다르지 "
+"않았습니다."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
-msgstr ""
+msgstr "최근의 턴제 알고리즘이 더 낫습니다: 예비 테스트에서 %(resultado)s."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "메인 데모에서 시도해 보세요"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "모든 게임이 포함된 표 보기"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "이 캘린더를 별도의 페이지에서 열기"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "일정: %(t)s 경기"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "표에서 모든 게임 보기"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
+"GP 엔진은 예비 테스트(%(corridas)s 주행, %(equipos)s팀)에서 랜덤 팀을 %(resultado)s이깁니다."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG 엔진 (개선된 버전)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "전월"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "다음 달"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "더 보기"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "한 팀 보기"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "모든 팀"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "방문"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "{라이벌}을 상대로"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "{경쟁}에서"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} 가 {방문}을 받습니다"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "홈팀이 최우선입니다."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "각 경기마다 팀이 홈에서 뛰는지 원정에서 뛰는지 명확히 밝혀진다."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG 엔진"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
-msgstr ""
+msgstr "거리 대 무작위: PG 엔진 {블록}, 무작위로 100개, 논문 엔진 {thesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG 엔진 (현재)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "캘린더 보기"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "주"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "연도"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "지난주"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "다음 주"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "전년도"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "내년이야"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "월로 이동"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} 게임이 {period} 내에 있습니다."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} 경기는 {periodo}, {casa}는 홈, {visita} 원정."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "연도 {연도}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} 게임"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "게임은 없어"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "그 주에 개봉"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
-msgstr ""
+msgstr "상자 안에 날짜가 매겨진 날에는 게임이 있습니다. 날짜를 탭하면 그 주를 볼 수 있습니다."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
-msgstr ""
+msgstr "풀 보드: 홈에서 플레이. 점선 보드: 원정 플레이. 요일을 탭해 그들의 한 주를 확인하세요."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "이 기간에는 경기가 없습니다."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "경기장과 여행들"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
-msgstr ""
+msgstr "대략적인 구간을 눌러 그 팀이 알고리즘의 일정에 맞춰 어떻게 이동하는지 확인해 보세요."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "{시작}부터 {종료}까지의 한 주"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "이번 주"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "대회 경기장 지도"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "한 팀의 여행 기록 보기"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "경기장만요"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {n}회 이동으로 {km} km."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
-msgstr ""
+msgstr "구장을 클릭하거나 시즌 중 원정 일정을 볼 팀을 선택하세요."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "경로 순서"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "집으로 돌아가세요"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
-msgstr ""
+msgstr "각 점은 구장을 나타냅니다. 선은 일정 순서대로 팀을 따라 도시에서 도시로 이동합니다."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG 모터 규칙, 나무로서의 규칙"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"이 트리는 각 단계에서 알고리즘이 얼마나 악화를 허용하는지 결정합니다. 이 트리는 사람이 아니라 유전적 프로그래밍에 의해 설계되었습니다."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "세대를 거듭해 어떻게 배워졌는지 확인해 보세요"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "내부에서 본 PG 엔진: 그 트리와 그 세대들"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "세대별로 진짜 진화를 확인해 보세요"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "내부 PG 엔진"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"유전 프로그래밍 계수(genetic programming tree)는 Koza-TTP 알고리즘과 실제 진화를 사용하며, 세대별로 "
+"진행됩니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "유전적 프로그래밍 · 나무 · 세대"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3205,10 +3204,13 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"알고리즘은 달력에 대한 수백만 가지 변화를 테스트합니다. 어떤 변화는 여정을 조금 더 힘들게 만들지만, 나중에 더 나은 것을 찾는 데 "
+"도움을 줍니다. <strong>이 규칙</strong> 은 각 단계마다 얼마나 악화가 받아들여지는지를 결정합니다. 유전적 프로그래밍은 그"
+" 규칙을 손으로 쓰는 것이 아니라 나무처럼 <strong>진화하게 만듭니다</strong> ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "오늘날 알고리즘이 사용하는 규칙"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3216,52 +3218,54 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"아래에서 위로 읽힙니다. 각 박스는 아래 박스들의 결과를 받아 작업을 수행합니다. 위쪽에는 온도가 나옵니다: 몇 킬로미터의 악화가 "
+"허용되는지 말이죠."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "진급"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "검색에 걸리는 시간: 시작하면 0, 끝에 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "수락"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "최근 변경 사항 중 어느 부분이 받아들여졌는지: 0에서 1로."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "합, 뺄셈, 바이, 그 사이"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "일반적인 네 가지 연산입니다. 0으로 나누면 결과는 1입니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "최소, 최대치"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "두 숫자 중 더 작거나 큰 숫자."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "붕괴"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
-msgstr ""
+msgstr "아래 값이 커지면 빠르게 감소하는 수치(e가 -x로 올라가는) 숫자입니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "학습 방법: 세대를 거듭해"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3270,12 +3274,15 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"이건 진짜 진화 과정이고, 기다리지 않고도 볼 수 있도록 저장해 둔 거예요: 세대당 %(n)s 트리, %(total)s 세대, "
+"%(equipos)s 메이저리그 팀들. 각 트리는 두 번의 연습 일정에서 테스트됩니다. <strong>비용</strong> 은 이동 "
+"시간입니다. 적을수록 좋습니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
-msgstr ""
+msgstr "최고의 나무는 %(a)s 에서 %(b)s 백만 킬로미터로 늘어났다. 수제 자도 같은 노력으로 %(m)s 을 이룬다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3283,142 +3290,144 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"이번 플레이는 같은 조각들로 한 예입니다. 최고의 트리가 데모에서 사용된 것과 다를 수 있는데, 각 진화는 무작위 트리로 시작되기 "
+"때문입니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "모든 세대를 표에서 보기"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "최적 비용 (수백만 km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "중앙값"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "최고의 나무"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "토너먼트가 포함된 데모를 시도해 보세요"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "사이"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "작성자"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "잔여"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "합계"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "최대"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "최소"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "규칙 트리: 각 상자는 하나의 연산이며 시트는 데이터 또는 숫자입니다"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "각 세대별 각 나무의 비용"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "비용 (백만 km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "모든 세대의 최고의 나무"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "나무의 절반이 이 선 아래에 있습니다"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "수제 자(참고문헌)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "개체군 트리"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "윗부분 가장자리보다 비용이 더 높은 나무"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
-msgstr ""
+msgstr "{gen} {total}의 생성. 최적 비용: {best} 백만 km. 중간: {medium}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "{n} 나무는 어디서 왔나요: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} 엘리트 (상위 2명이 같은 길을 가다)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} 교차"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} 돌연변이"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} 대회당 복사 수"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} 무작위로 새로 입력됨"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "그는 엘리트다: 이미 최고였는데도 어쨌든 그렇게 된 거야."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "두 나무 사이의 교배에서 태어났습니다."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "돌연변이에서 태어났다."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "이것은 토너먼트에서 우승한 나무의 복제품입니다."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "이건 무작위로 만든 새로운 나무야."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "생성 {gen}의 최적 트리: {노드} 조각."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "가계도"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3427,86 +3436,88 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"각 행은 세대를 나타내며, 각 원은 가장 좋은 나무(왼쪽)부터 가장 나쁜 나무(오른쪽)까지 이어집니다. 선들은 각 나무를 이전 세대의 "
+"부모 나무와 연결합니다. 원을 탭하면 그 나무와 그 전체 가족을 볼 수 있습니다."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "이 세대의 나무를 보세요"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "생성 {gen}의 {pos} 자리에 있는 트리: {노드} 조각."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{gen} 생성에서 {n}의 위치 {pos}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "위치 {pos}: {cost} 백만 km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "비용: {cost} 백만 km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "그의 아버지는 {세대} 세대의 {a} 자리에 있는 나무였다."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "그 부모는 {gen} 세대의 {a}와 {b} 지점에 있던 나무들이었다."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
-msgstr ""
+msgstr "가계도: 세대당 한 줄, 그리고 각 계보에서 부모 계보까지 한 줄씩"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "수제 자보다 낫다"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "최대 1% 더 나빠졌습니다"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "최대 5% 더 나빠짐"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "5% 이상 더 나빠졌다"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "선택된 나무 가족"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "이 페이지를 찾지 못했습니다"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "주소가 잘못 표기되었거나 페이지가 더 이상 존재하지 않을 수도 있습니다."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "메인 페이지로 이동"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "데모를 시청하세요"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "토너먼트를 선택하세요"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3514,37 +3525,64 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"알고리즘은 각 토너먼트의 일정을 만들고, 이동이 가장 적은 토너먼트를 찾아냈다. 하나를 선택하면 해당 토너먼트의 일정, 구장 지도, 각 "
+"팀의 원정 일정을 볼 수 있다."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "달력 보기"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
-msgstr ""
+msgstr "%(t)s Koza-TTP의 최신 알고리즘으로 만든 일정표로, 경기장 및 이동 지도가 포함되어 있습니다."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
-msgstr ""
+msgstr "결과는 이미 계산되었습니다: 알고리즘은 컴퓨터에서 %(pasos)s 변경 사항을 테스트해 발견한 내용을 여기에 저장했습니다."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5분"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
-msgstr ""
+msgstr "야구 토너먼트를 선택하고 알고리즘의 일정, 구장 지도, 각 팀의 원정 일정을 확인하세요."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "데모를 여세요"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
+msgstr "30개 팀 중 10개가 전국 전역에서 출발합니다."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
 msgstr ""
+"Koza-TTP는 ITAM에서 제 논문으로 탄생했습니다. 첫 번째 파일럿은 우연히 통과한 것이 아닙니다. 최신 알고리즘이 더 낫습니다: "
+"%(resultado)s. 여기서 어떻게 작동하는지 보여드릴게요."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "2023 시즌 테스트 영상을 시청하세요"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "더 새로운 알고리즘"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "2023 시즌과 함께: %(oficial)s. 또한 %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "랜덤 시작 캘린더보다 26% 적은 이동"
