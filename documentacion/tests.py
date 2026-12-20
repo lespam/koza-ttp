@@ -193,7 +193,7 @@ class UnaSolaCifraDelMotor(TestCase):
     def test_las_tres_paginas_usan_la_misma_cifra(self):
         from project.estado_motor import MOTOR
         cifra = str(MOTOR["mejorado"]["frente_al_azar"])
-        for url in ("/", "/demo/", "/documentacion/avances/"):
+        for url in ("/demo/", "/documentacion/avances/"):
             with self.subTest(url=url):
                 html = self.client.get(url, HTTP_ACCEPT_LANGUAGE="es-MX").content.decode()
                 self.assertNotIn("31 %", html)
@@ -211,7 +211,10 @@ class FraseLiteral(TestCase):
     def test_titulo_de_la_portada(self):
         html = self.client.get("/", HTTP_ACCEPT_LANGUAGE="es-MX").content.decode()
         self.assertIn('Un mejor calendario de la MLB <span class="clave">con programación genética.</span>', html)
-        self.assertIn("13\u00a0% menos viaje que elegir calendarios al azar", html)
+        # La portada dice primero el resultado contra el calendario oficial (auditoría 2026-12-19)
+        self.assertIn("11\u00a0% menos viaje que el calendario oficial de las Grandes Ligas 2023", html)
+        self.assertIn("26\u00a0% menos viaje que el calendario al azar del inicio", html)
+        self.assertIn('href="/demo/2023/"', html)
         self.assertNotIn("le ganó al azar", html)
         ingles = self.client.get("/en/").content.decode()
         self.assertIn('A better MLB schedule <span class="clave">with genetic programming.</span>', ingles)

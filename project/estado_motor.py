@@ -29,6 +29,7 @@ MOTOR = {
     "turnos": {
         "nombre": _("Algoritmo por turnos (el más nuevo)"),
         "frente_al_oficial": _("11\u00a0% menos viaje que el calendario oficial de las Grandes Ligas 2023"),
+        "frente_al_azar": _("26\u00a0% menos viaje que el calendario al azar del inicio"),
         "fecha": "2026-11-15",
     },
     # Motor que corre el botón "Ejecutar optimización" de la demo

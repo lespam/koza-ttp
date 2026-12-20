@@ -1016,10 +1016,6 @@ msgid "Preliminar"
 msgstr "Preliminary"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Improved engine"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "In Review"
 
@@ -1116,12 +1112,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "See the results of each version"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"In testing: %(resultado)s, in %(corridas)s runs with %(equipos)s teams."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3159,16 +3149,6 @@ msgstr ""
 "The GP engine does beat random: %(resultado)s, in preliminary tests "
 "(%(corridas)s runs, %(equipos)s teams)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP started as my thesis at ITAM. That first pilot did not beat random."
-" The GP engine does: %(resultado)s, in preliminary tests. Here I show you "
-"how it works."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "GP engine (improved version)"
@@ -3786,3 +3766,29 @@ msgstr "Open the demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 of the 30 teams, from coast to coast."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP started as my thesis at ITAM. That first pilot did not beat random."
+" The newest algorithm is better: %(resultado)s. Here I show you how it "
+"works."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "See the test with the 2023 season"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Newest algorithm"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "With the 2023 season: %(oficial)s. Also %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26 % less travel than the random starting schedule"
