@@ -2718,55 +2718,58 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: takımlar ve kurallar"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Adım 2: takımlar ve kurallar"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Turnuva:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Başka bir turnuva seçin"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: bir turnuva seçin"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Adım 1: Bir turnuva seçin"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Sonraki: takımlar ve kurallar"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Takımları veya kuralları değiştir ve tekrar koş."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"En yeni, sıra tabanlı algoritma daha ileri gider: %(resultado)s, ön testte."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "2023 sezonunun tamamını izleyin"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023 Sezonu: algoritma gerçek takvime karşı"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"2023'te 30 Major League Baseball takımıyla yapılan en yeni algoritmanın "
+"resmi takvim ve rastgele bir takvim ile karşılaştırılan tekrarı."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2775,10 +2778,13 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"30 Major League Baseball takımını, gerçek stadyumlarını ve 2023 ile aynı "
+"seri yapısını kullanıyoruz. O yılın resmi programı referans noktasıdır. En "
+"yeni algoritma, turlara dayalı olarak, daha az seyahatle sezon inşa ediyor."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Algoritmayı ararken kilometrelerin nasıl düştüğü"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2786,34 +2792,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Bu, beklemeden izlemeniz için kaydedilmiş gerçek bir algoritma çalışmasıdır."
+" Kuralları çiğneyen ve %(pasos)s değişiklikler deneyen rastgele bir takvimle"
+" başlar."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Arama adımı"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Sıra tabanlı algoritma"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Rastgele başlangıç takvimi"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Hâlâ bazı takvim kurallarını çiğner."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algoritma, resmi Major League fikstürlerinden <strong> %%(pct)s daha "
+"az</strong> seyahat ediyor."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Ayrıca başladığı rastgele takvime göre <strong> %%(pct)s daha az</strong> "
+"seyahat ediyor."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2821,142 +2834,160 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Gerçek bir sezonun kurallarına uyar: art arda %(gira)s maça kadar deplasman "
+"turları (resmi maçta %(oficial)svar), takım başına 162 maç ve sezon 186 güne"
+" sığıyor."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Bu ön bir test: resmi takvim sadece seyahatle kalmıyor, televizyon ve "
+"tatiller gibi şeyleri de kapsar."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritma"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritma (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Sıra tabanlı algoritma: genetik programlamayı öğrenen sıcaklık kuralı ile "
+"simüle edilmiş tavlama. %(pasos)s test edilen değişiklikler."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Algoritmanın çalışma şekli"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Sıra tabanlı algoritma (en yeni)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "Resmi 2023 Major League fikstürüne göre %11 daha az seyahat"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Takımlar ve kurallar"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Her turnuva, önceden seçilmiş takımlar ve kurallarla birlikte gelir. Bunları"
+" 2. adımda değiştirebilirsiniz."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Zaten kontrol edilmişlerdir. Takımları kaldırabilir veya ekleyebilirsiniz: 3"
+" ila 10 takım."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Algoritmada arama yaparken sezon kilometreleri, resmi takvim ve rastgele "
+"başlangıç takvimine kıyasla"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "{total} adımı {gen}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Dikey eksen: {min}'den {max} milyon km'ye kadar. Yatay eksen: arama "
+"adımları, 0'dan {ultima}'a."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), Amerika Birleşik Devletleri ve Kanada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Tezi ispatları için kullanan lig."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Meksika Pasifik Ligi (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "Kuzeybatı Meksika'dan 10 takım. İki yarıda 3 maçlık seri."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Tez, ek I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Meksika Beyzbol Ligi (LMB), güney bölgesi"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 takım, Orta Meksika'dan Yucatán Yarımadası'na kadar."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Tez, ek I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Venezuela Profesyonel Beyzbol Ligi (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "Birbirine yakın 8 takım. Her rakiple birçok maç."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Tez, ek I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Japonya Profesyonel Beyzbolu (NPB), Pasifik Ligi"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "Fukuoka'dan Hokkaido'ya 6 takım."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Tez, ek I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Kore Beyzbol Organizasyonu (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 takım. İki takım Seul'de aynı stadyumu paylaşıyor."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
 msgstr ""
+"Tez, Kim'in (2019) bu lig üzerine yaptığı çalışmalara atıfta bulunuyor."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Tüm değerler zaten seçilmiştir. Bunları değiştirebilir veya takvimi "
+"görüntülemek için \"İleri\"ye tıklayabilirsiniz."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2964,155 +2995,170 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algoritma turnuva için bir program oluşturur ve en az seyahat eden turnuvayı"
+" arar. Her turnuva zaten kendi takımları ve kurallarıyla birlikte gelir. "
+"İsterseniz, hiçbir şeyi değiştirmeden \"İleri\"ye basın."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Yeni ağaç, yani \"çocuk\", her ebeveynden bir parça içerir. Bu, iyi "
+"fikirleri birleştirir."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Bazen ağacın bir parçası kendi kendine değişir. Burada \"SEA–NYA\" serisi "
+"\"SEA–OAK\" olarak değişir."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Takvim %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s turnuva programı %(torneo)s: tüm maçlar, ay bazında oynanır."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Takvimler"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Kaydedilmiş takvim"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Ayarlar:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Program özeti"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Oyunlar"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "seri"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "takımlar"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "ilk oyun; sonuncusu ise %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Oyunlar, ay ay"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Ayı düğmelerle değiştirin. Takımı sadece maçlarını ve evde mi deplasmanda "
+"oynayacağını görmek için seçin."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Bu görünüm JavaScript gerektirir. Aşağıda tüm oyunların olduğu tablo "
+"bulunmaktadır."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Tüm oyunlar bir tahtada"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "%(n)s oyun tablosuna bakın"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Zaman"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Seri"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Bu takvimde hâlâ oyun yok."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "5 adımlı kılavuzda takvim oluşturun"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Başka neler yapabilirsiniz"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Tüm takvimleri gör"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Turnuvayı izleyin"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Bu takvimi düzenle"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Bu takvimi sil"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Not:</strong> Bu sayfa tez algoritmasını kullanıyor. Bu algoritma, "
+"rastgele takvim seçmekten daha iyi değildi."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
-msgstr ""
+msgstr "Daha yeni, sıra tabanlı algoritma daha iyi: %(resultado)s, ön testte."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Ana demoda deneyin"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Tüm oyunların olduğu tabloya bakın"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Bu takvimi kendi sayfasında açın"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Takvim: %(t)s maç"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Tablodaki tüm oyunları görün"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"GP motoru rastgele yarışları geçiyor: %(resultado)sön testlerde "
+"(%(corridas)s yarışlar, %(equipos)s takımlar)."
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3120,229 +3166,247 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"Koza-TTP, ITAM'da tezim olarak doğdu. O ilk pilot tesadüfen geçmedi. PG "
+"motoru ise ön testlerde %(resultado)sgeçiyor. Burada size nasıl çalıştığını "
+"gösteriyorum."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG motor (geliştirilmiş versiyon)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Önceki ay"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Gelecek ay"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Daha Fazla"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Bir takımı görün"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Tüm takımlar"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Ziyaret"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "{rakip} karşısında"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "{Rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} {visit} alır"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Ev sahibi takım önce gelir."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Her maç, takımın evde mi yoksa deplasmanda mı oynayacağını belirtir."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG motor"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Mesafe ve rastgele: PG motoru {bloklar}, rastgele 100 seç, tez motoru {tez}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG motor (mevcut)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Takvime bakınız"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Hafta"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Yıl"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Geçen hafta"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Gelecek hafta"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Önceki yıl"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Gelecek yıl"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Aya git"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} maç {period} içinde."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} maç {periodo}, {casa} evde ve {visita} deplasmanlarda."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Yıl {yıl}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} oyun"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Oyun yok"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "O hafta açık"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Kutuda numaralandırılmış günlerde oyunlar vardır. Bir güne dokunarak "
+"haftasını görüntüleyin."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Full board: evde oynar. Noktalı tahta: deplasmanda oynar. Haftalarını görmek"
+" için bir gün dokunun."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Bu tarihlerde maç yapılmaz."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Stadyumlar ve geziler"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Bir tahmine dokunarak o takımın algoritmanın programına nasıl uyum "
+"sağladığını görün."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "{Başlangıç}'tan {sona} hafta"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "bu hafta"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Turnuva stadyumlarının haritası"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Bir takımın gezilerini göster"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Sadece stadyumlar"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km yolculuk, {n} seferde."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Bir stadyuma dokunun veya sezon boyunca yaptığı gezileri görmek için bir "
+"takım seçin."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Rota sırası"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "eve dönmek"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Her nokta bir stadyum olarak belirlenir. Çizgi, takımı şehirden şehre, "
+"program sırasına göre takip eder."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG motor kuralı, bir ağaç olarak"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Bu ağaç, algoritmanın her adımda ne kadar kötüleşmeyi kabul edeceğine karar "
+"verir. Genetik programlama tarafından tasarlandı, bir kişi tarafından değil."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Nasıl öğrenildiğini, nesil nesil görün"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "İçeriden PG motoru: ağacı ve nesilleri"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Gerçek evrimi, nesil nesil görün"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "İçindeki PG motor"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Genetik programlama ağacı, Koza-TTP algoritmasını ve gerçek bir evrimi, "
+"nesilden nesile kullanır."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Genetik programlama · Ağaçlar · Nesiller"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3352,10 +3416,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algoritma takvimde milyonlarca değişikliği test ediyor. Bazı değişiklikler "
+"yolculuğu biraz daha kötüleştiriyor, ama ileride daha iyi bir şey bulmaya "
+"yardımcı oluyor. <strong>Kural</strong> , her adımda ne kadar kötüleşmenin "
+"kabul edileceğine karar verir. Genetik programlama bu kuralı elle yazmaz: "
+"onu bir ağaç <strong>gibi evrimleştirir</strong> ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Algoritmanın bugün kullandığı kural"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3363,52 +3432,55 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Aşağıdan yukarıya doğru okunur. Her kutu aşağıdaki kutulardan sonuçları alır"
+" ve bir işlem yapar. En üstte sıcaklık gelir: kaç kilometre kötüleşmenin "
+"kabul edildiği."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "ilerlemek"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Aramanın süresi: Başlangıçta 0, sonunda 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "kabul edildi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Son değişikliklerin hangi kısmı kabul edildi: 0'dan 1'e."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "topla, çıkar, ara,"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Olağan dört işlem. 0'a bölünürse sonuç 1 olur."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimum, maksimum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "İki sayının küçük veya büyük olanı."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "çürüme"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
-msgstr ""
+msgstr "Aşağıdaki büyüdükçe hızla düşen bir sayı (e eksi x'e yükselir)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Nasıl öğrenilir: nesilden nesile"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3417,12 +3489,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Bu gerçek bir evrim, beklemeden izleyebilmeniz için kaydedilmiş: %(equipos)s"
+" Major League takımlarıyla her nesil için %(n)s ağaç, %(total)s nesil. Her "
+"ağaç 2 antrenman programında test edilir. <strong>Maliyeti</strong>, elde "
+"ettiği seyahattir: ne kadar düşük olursa o kadar iyidir."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"En iyi ağaç %(a)s 'dan %(b)s milyon km'ye kadar yükseldi. El yapımı cetvel "
+"aynı çabayla %(m)s başarır."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3430,142 +3508,145 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Bu koşu, aynı parçalarla bir örnektir. En iyi ağacınız, demoda kullanılan "
+"ağacından farklı olabilir, çünkü her evrim rastgele ağaçlarla başlar."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Bir tablodaki tüm nesilleri görüntüle"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "En iyi maliyet (milyonlarca km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Medyan"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "En iyi ağaç"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Turnuva ile demoyu deneyin"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "arasında"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "tarafından"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "kalan"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "toplam"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "maksimum"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimum"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "Kural ağacı: her kutu bir işlemdir ve sayfalar veri veya sayılardır"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Her nesilde her ağacın maliyeti"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Maliyet (milyon km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Her neslin en iyi ağacı"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Ağaçların yarısı bu çizginin altındadır"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "El yapımı cetvel (referans)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Bir nüfus ağacı"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Üst kenardan daha yüksek maliyetli ağaçlar"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} üretimi {toplam}. En iyi maliyet: {en iyi} milyon km. Orta: {orta}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "{n} ağacınız nereden geliyor: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} Elite (ilk 2 aynı şekilde gider)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} geçiş için"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutasyonu"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} turnuva başına kopyalanır"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} rastgele yeni"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "O elit: zaten en iyisiydi ve yine de oldu."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "İki ağacın karışımından doğdu."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Bir mutasyondan doğdu."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Bir turnuvayı kazanmış bir ağacın kopyasıdır."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Bu, rastgele yapılmış yeni bir ağaçtır."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "{gen} neslinin en iyi ağacı: {nodes} parçaları."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Aile ağacı"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3574,86 +3655,90 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Her satır bir nesildir ve her daire bir ağaçtır; en iyi (sol) ile en kötü "
+"(sağ) arasında değişir. Çizgiler, her ağacı önceki nesilden ebeveynleriyle "
+"bağlar. Bir daireye dokunarak o ağacı ve tüm ailesini görebilirsiniz."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Bu neslin bir ağacını görün"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "{gen} nesli {pos} yerinde ağaç {gen}: {düğüm} parçaları."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{n}'nin {gen} neslindeki konumu {pos}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Yer {pos}: {maliyet} milyon km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Maliyet: {maliyet} milyon km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Babası, {gen} neslinin {a} yerindeki ağaçtı."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Ebeveynleri, {gen} kuşağının {a} ve {b} noktalarındaki ağaçlardı."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Aile ağacı: her nesil için bir satır ve her ağaçtan ebeveynlerine bir satır"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "El yapımı cetvelden daha iyi"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "%1'e kadar daha kötü"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "%5'e kadar daha kötü"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "%5'ten fazla daha kötü"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Seçilen ağaç ailesi"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Bu sayfayı bulamadık"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "Adres yanlış yazılmış olabilir veya sayfa artık mevcut olmayabilir."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Ana sayfaya gidin"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Demoyu izleyin"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Bir turnuva seçin"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3661,37 +3746,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algoritma her turnuva için bir program oluşturdu ve en az seyahat eden "
+"turnuva için arama yaptı. Birini seçerek programını, stadyumlarının "
+"haritasını ve her takımın gezilerini görebilirsiniz."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Takvime bakın"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s program, Koza-TTP'nin en yeni algoritması tarafından hazırlanmış, "
+"stadyum ve seyahat haritalarıyla birlikte."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Sonuç zaten hesaplandı: algoritma %(pasos)s değişiklikleri bir bilgisayarda "
+"test etti ve bulduklarını burada depoladı."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 dakika"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Bir beyzbol turnuvası seçin ve algoritmanın programını, stadyumlarının "
+"haritasını ve her takımın gezilerini görün."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Demoyu açın"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "30 takımdan 10'u, kıyıdan kıyıya."

@@ -2704,55 +2704,59 @@ msgstr "Lepší rozvrh MLB <span class=\"clave\">s genetickým programováním.<
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: týmy a pravidla"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Krok 2: týmy a pravidla"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Turnaj:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Vyberte jiný turnaj"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: vyberte turnaj"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Krok 1: vyberte turnaj"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Další: týmy a pravidla"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Změňte týmy nebo pravidla a běžte znovu"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Nejnovější tahový algoritmus jde ještě dál: %(resultado)s, v předběžném "
+"testu."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Podívejte se na celou sezónu 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Sezóna 2023: algoritmus proti reálnému kalendáři"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Opakování běhu nejnovějšího algoritmu s 30 týmy Major League Baseball v roce"
+" 2023, porovnáné s oficiálním rozpisem a s náhodným rozpisem."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2761,10 +2765,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Používáme 30 týmů Major League Baseball, jejich skutečná stadiony a stejnou "
+"strukturu sérií jako v roce 2023. Oficiální rozpis toho roku je referenční. "
+"Nejnovější algoritmus založený na zatáčkách buduje sezónu s menším množstvím"
+" cest."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Jak kilometry klesají při hledání algoritmu"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2772,34 +2780,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Toto je skutečný průběh algoritmu, uložený pro vás, abyste ho mohli sledovat"
+" bez čekání. Začíná to náhodným kalendářem, který porušuje pravidla a snaží "
+"se %(pasos)s změny."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Krok vyhledávání"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Tahový algoritmus"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Náhodný startovací kalendář"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Stále porušuje některá pravidla kalendáře."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algoritmus se pohybuje <strong> o%(pct)s %% méně</strong> než oficiální "
+"rozpis zápasů Major League."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Také cestuje <strong> o%(pct)s %% méně</strong> než náhodný kalendář, se "
+"kterým začal."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2807,142 +2822,158 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Řídí se pravidly skutečné sezóny: venkovní výjezdy až %(gira)s zápasů v řadě"
+" (oficiální má %(oficial)s), 162 zápasů na tým a sezóna trvá 186 dní."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Je to předběžný test: oficiální kalendář se stará o víc než jen cestování, "
+"jako je televize a svátky."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmus"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmus (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Tahový algoritmus: simulované žíhání s pravidlem teploty, které se naučilo "
+"genetické programování. %(pasos)s testované změny."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Jak algoritmus funguje"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Tahový algoritmus (nejnovější)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "O 11 % méně cestování než oficiální rozpis Major League 2023"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Týmy a pravidla"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Každý turnaj má již vybrané týmy a pravidla. Můžete je změnit ve druhém "
+"kroku."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Jsou již zaškrtnuté. Můžete odebrat nebo přidat týmy: od 3 do 10 týmů."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Kilometry sezóny při hledání algoritmu ve srovnání s oficiálním kalendářem a"
+" kalendářem náhodných startů"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Krok {gen} z {celkem}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Vertikální osa: od {min} do {max} milionů km. Horizontální osa: kroky "
+"vyhledávání, od 0 do {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), Spojené státy a Kanada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Liga, která používá tezi pro své důkazy."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Mexická pacifická liga (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"10 týmů ze severozápadního Mexika. Série na 3 zápasy ve dvou poločasech."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Diplomová práce, příloha I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Mexická baseballová liga (LMB), jižní zóna"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 týmů, od středního Mexika až po poloostrov Yucatán."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Diplomová práce, příloha I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Venezuelská profesionální baseballová liga (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 týmů blízko sebe. Mnoho zápasů proti každému soupeři."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Diplomová práce, příloha I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Japonský profesionální baseball (NPB), Pacifická liga"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 týmů, od Fukuoky po Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Diplomová práce, příloha I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Korejská baseballová organizace (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 týmů. Dva sdílejí stadion v Soulu."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Diplomová práce cituje Kimovu (2019) práci o této lize."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Všechny hodnoty jsou již vybrány. Můžete je změnit nebo kliknout na "
+"\"Další\" pro zobrazení kalendáře."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2950,155 +2981,168 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algoritmus sestaví rozpis turnaje a hledá ten s nejmenším počtem cest. Každý"
+" turnaj už má své týmy a pravidla. Pokud chcete, stiskněte \"Další\" bez "
+"jakýchkoli změn."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Nový strom, \"dítě\", má část od každého rodiče. To kombinuje dobré nápady."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Někdy se část stromu změní sama. Zde se série \"SEA–NYA\" mění na "
+"\"SEA–OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalendářní %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s rozpis turnajů %(torneo)s: všechny zápasy, měsíc po měsíci."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Kalendáře"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Uložený kalendář"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Nastavení:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Shrnutí rozpisu"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Hry"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Série"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Týmy"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "první zápas; poslední je %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Hry, měsíc po měsíci"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Změňte měsíc pomocí tlačítek. Vyberte tým, abyste viděli pouze jeho zápasy a"
+" zda hraje doma nebo venku."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
-msgstr ""
+msgstr "Tento pohled vyžaduje JavaScript. Níže je tabulka se všemi partiemi."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Všechny hry na desce"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Podívejte se na %(n)s herní stůl"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Čas"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Série"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Tento kalendář stále neobsahuje žádné zápasy."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Generování kalendáře v 5krokovém průvodci"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Co dalšího můžete udělat"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Zobrazit všechny kalendáře"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Sledujte turnaj"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Upravit tento kalendář"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Smazat tento kalendář"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Poznámka:</strong> tato stránka používá algoritmus diplomové práce. "
+"Tento algoritmus nebyl lepší než náhodný výběr kalendářů."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Novější, tahový algoritmus je lepší: %(resultado)s, v předběžném testu."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Vyzkoušejte to v hlavní demu"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Podívejte se na tabulku se všemi hrami"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Otevřete tento kalendář na samostatné stránce"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Rozpis: %(t)s zápasy"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Zobrazit všechny hry v tabulce"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"GP engine porazil náhodné: %(resultado)s, v předběžných testech "
+"(%(corridas)s jízd, %(equipos)s týmů)."
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3106,229 +3150,247 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"Koza-TTP vznikl jako moje diplomová práce na ITAM. Ten první pilot neprošel "
+"náhodou. PG motor to projde: %(resultado)s, v předběžných testech. Tady vám "
+"ukážu, jak to funguje."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG engine (vylepšená verze)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Předchozí měsíc"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Příští měsíc"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Více"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Vidět jeden tým"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Všechny týmy"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Návštěvy"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "proti {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "v {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} přijímá {visit}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Domácí tým je na prvním místě."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Každý zápas určuje, zda tým hraje doma nebo venku."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG motor"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Vzdálenost versus náhodné: PG engine {bloky}, náhodně vyberte 100, engine "
+"teze {teze}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "Motor PG (současný)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Zobrazit kalendář podle"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Týden"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Rok"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Předchozí týden"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Příští týden"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Předchozí rok"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Příští rok"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Přejít na měsíc"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} zápasů v {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{Equipo}: {n} zápasů v {periodo}, {casa} doma a {visita} venku."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Rok {rok}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} Hry"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Žádné hry"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Otevřeno ten týden"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Dny číslované v krabici obsahují hry. Klepněte na den pro zobrazení jeho "
+"týdne."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Plná herní plocha: hra doma. Tečkovaná tabule: hraje venku. Klepněte na den,"
+" abyste viděli jejich týden."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Během těchto termínů se žádné zápasy nehrají."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Stadiony a výlety"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Klepněte na základní stadion a zjistěte, jak se tým pohybuje podle rozpisu "
+"algoritmu."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Týden od {začátku} do {konce}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "tento týden"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Mapa stadionů turnaje"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Zobrazit výlety jednoho týmu"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Pouze stadiony"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km cesty v {n} jízdách."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Klepněte na stadion nebo vyberte tým, který si během sezóny prohlédne."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Trasa v pořadí"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "Návrat domů"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Každá tečka je přibližně jeden stadion. Čára sleduje tým z města do města v "
+"pořadí rozpisu."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG motorové pravidlo jako strom"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Tento strom rozhoduje, kolik zhoršení algoritmus přijímá v každém kroku. Byl"
+" navržen genetickým programováním, ne člověkem."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Podívejte se, jak se to učilo generace po generaci"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "PG engine zevnitř: jeho strom a jeho generace"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Sledujte skutečný vývoj, generace po generaci"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Uvnitř PG motor"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Genetický programovací strom využívá algoritmus Koza-TTP a skutečnou "
+"evoluci, generaci po generaci."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Genetické programování · Stromy · Generace"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3338,10 +3400,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algoritmus testuje miliony změn v kalendáři. Některé změny cestu trochu "
+"zhorší, ale později pomohou najít něco lepšího. <strong>Pravidlo</strong> "
+"rozhoduje, o kolik zhoršení se v každém kroku přijme. Genetické programování"
+" toto pravidlo nepíše ručně: <strong>způsobuje, že se vyvíjí jako</strong> "
+"strom."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Pravidlo, které algoritmus používá dnes"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3349,52 +3416,56 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Čte se odspodu nahoru. Každá krabice přijímá výsledky z níže uvedených "
+"políček a provádí operaci. Nahoře je teplota: kolik kilometrů zhoršení je "
+"přijato."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "Předem"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Jak dlouho trvá vyhledávání: 0 na začátku a 1 na konci."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "přijato"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Která část nedávných změn byla přijata: z 0 na 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "součet, odečít, by, mezi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Obvyklé čtyři operace. Pokud je děleno 0, výsledek je 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "Minimum, Maximum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Menší nebo větší ze dvou čísel."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "rozklad"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Číslo, které rychle klesá, když to pod ním roste (e zvýšeno na minus x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Jak se učí: generace za generací"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3403,12 +3474,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Je to skutečná evoluce, uložená tak, abyste ji mohli sledovat bez čekání: "
+"%(n)s stromů na generaci, %(total)s generace, s %(equipos)s týmy Major "
+"League. Každý strom je testován ve dvou tréninkových plánech. <strong>Jeho "
+"cena</strong> je cestování, které získá: nižší je lepší."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Nejlepší strom dorazil z %(a)s na %(b)s miliony km. Ručně vyrobený pravítko "
+"dosahuje %(m)s se stejným úsilím."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3416,142 +3493,146 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Tento běh je příkladem se stejnými dílky. Váš nejlepší strom může být jiný "
+"než ten použitý v demu, protože každá evoluce začíná náhodnými stromy."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Zobrazit všechny generace v tabulce"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Nejlepší cena (miliony km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Medián"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Nejlepší strom"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Vyzkoušejte demo s turnajem"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "mezi"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "od"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "zbytek"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "součet"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "maximum"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimální"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "Strom pravidel: každý box je operace a listy jsou data nebo čísla"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Cena každého stromu v každé generaci"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Náklady (miliony km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Nejlepší strom každé generace"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Polovina stromů je pod touto čarou"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Ručně vyráběné pravítko (reference)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Populační strom"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Stromy s vyšší cenou než horní okraj"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} generace {celkem}. Nejlepší náklady: {nejlepší} milion km. Střední: "
+"{střední}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Odkud pocházejí vaše {n} stromy: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} Elite (nejlepší dva jdou stejnou cestou)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} pro křížení"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "Mutace {n}"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} zkopírovano za turnaj"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} nové náhodně"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Je elita: už byl nejlepší a stejně se to stalo."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Vznikla z křížence dvou stromů."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Vznikla z mutace."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Je to kopie stromu, který vyhrál turnaj."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Je to nový strom, vytvořený náhodně."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Nejlepší strom generace {gen}: {nodes} kusů."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Rodokmen"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3560,86 +3641,91 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Každý řádek je generace a každý kruh je strom, od nejlepšího (vlevo) po "
+"nejhorší (vpravo). Čáry spojují každý strom s jeho rodiči z předchozí "
+"generace. Klepněte na kruh, abyste viděli tento strom a celou jeho rodinu."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Podívejte se na strom této generace"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Strom na místě {pos} generace {gen}: {uzlů} částí."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Pozice {pos} z {n} v generaci {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Místo {pos}: {cost} milionů km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Náklady: {cost} milionů km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Jeho otec byl stromem na místě {a} generace {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Jeho rodiči byli stromy na lokalitách {a} a {b} generace {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Rodokmen: jeden řádek na generaci a jeden řádek z každého stromu k jeho "
+"rodičům"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Lepší než ručně vyráběné pravítko"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Až o 1 % horší"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Až o 5 % horší"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Více než 5 % horší"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Vybraná stromová čeleď"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Tuto stránku jsme nenašli"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "Adresa může být chybně napsána nebo stránka nemusí existovat."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Přejít na hlavní stránku"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Podívejte se na demo"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Vyberte si turnaj"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3647,37 +3733,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algoritmus sestavil rozpis pro každý turnaj a vyhledal ten s nejmenším "
+"cestováním. Vyberte si jeden a uvidíte jeho rozpis, mapu stadionů a výlety "
+"jednotlivých týmů."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Podívejte se do kalendáře"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s rozpis vytvořený nejnovějším algoritmem Koza-TTP, s mapami stadionů a "
+"cestování."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Výsledek již vypočítán: algoritmus otestoval %(pasos)s změny na počítači a "
+"uložil zde to, co zjistil."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 minut"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Vyberte si baseballový turnaj a podívejte se na rozpis algoritmu, mapu jeho "
+"stadionů a výjezdy jednotlivých týmů."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Otevřete demo"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "10 z 30 týmů, od pobřeží k pobřeží."

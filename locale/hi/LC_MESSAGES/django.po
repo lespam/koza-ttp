@@ -2742,55 +2742,59 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "डेमो: टीमें और नियम"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "चरण 2: टीमें और नियम"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "टूर्नामेंट:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "कोई और टूर्नामेंट चुनें"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "डेमो: एक टूर्नामेंट चुनें"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "चरण 1: एक टूर्नामेंट चुनें"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "अगला: टीमें और नियम"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "टीम या नियम बदलें और फिर से दौड़ें"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"सबसे नया, टर्न-आधारित एल्गोरिदम इससे आगे जाता है: %(resultado)s, एक "
+"प्रारंभिक परीक्षण में।"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "पूरा 2023 सीज़न देखें"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023 सीजन: असली कैलेंडर के खिलाफ एल्गोरिदम"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"2023 में 30 मेजर लीग बेसबॉल टीमों के साथ नवीनतम एल्गोरिदम की एक श्रृंखला का "
+"पुनरावृत्ति, आधिकारिक शेड्यूल और एक यादृच्छिक कार्यक्रम की तुलना में।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2799,10 +2803,13 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"हम 30 मेजर लीग बेसबॉल टीमों, उनके असली बॉलपार्क और 2023 जैसी ही सीरीज संरचना"
+" का उपयोग करते हैं। उस वर्ष का आधिकारिक शेड्यूल संदर्भ है। टर्न के आधार पर "
+"नवीनतम एल्गोरिदम कम यात्रा के साथ एक सीजन बनाता है।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "एल्गोरिदम खोजते समय किलोमीटर कैसे गिरते हैं"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2810,34 +2817,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"यह एल्गोरिदम का असली रन है, जिसे आप बिना इंतजार किए देख सकते हैं। यह एक "
+"यादृच्छिक कैलेंडर से शुरू होता है जो नियम तोड़ता है और %(pasos)s बदलाव "
+"आजमाता है।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "खोज चरण"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "टर्न-आधारित एल्गोरिदम"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "रैंडम स्टार्ट कैलेंडर"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "वह अभी भी कुछ कैलेंडर नियम तोड़ता है।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"एल्गोरिदम आधिकारिक मेजर लीग शेड्यूल से <strong>%(pct)s%% कम चलता</strong> "
+"है।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"यह उस रैंडम कैलेंडर से <strong>%(pct)s%% कम यात्रा</strong> करता है जिससे यह"
+" शुरू में था।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2845,142 +2859,159 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"यह एक वास्तविक सीज़न के नियमों का पालन करता है: लगातार %(gira)s मैचों तक की "
+"रोड ट्रिप (आधिकारिक में %(oficial)sहैं), प्रति टीम 162 मैच, और सीज़न 186 "
+"दिनों में फिट होता है।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"यह एक प्रारंभिक परीक्षा है: आधिकारिक कैलेंडर केवल यात्रा से कहीं अधिक का "
+"ध्यान रखता है, जैसे टेलीविजन और छुट्टियाँ।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "एल्गोरिदम"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "एल्गोरिदम (किमी)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"टर्न-आधारित एल्गोरिदम: तापमान नियम के साथ सिम्युलेटेड एनीलिंग जिसने आनुवंशिक"
+" प्रोग्रामिंग सीखी। %(pasos)s परिवर्तनों का परीक्षण किया गया।"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "एल्गोरिदम कैसे काम करता है"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "टर्न-आधारित एल्गोरिदम (सबसे नया)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "आधिकारिक 2023 मेजर लीग शेड्यूल की तुलना में 11% कम यात्रा"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "टीमें और नियम"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"हर टूर्नामेंट के साथ उसकी टीमें और नियम पहले से चुने जा चुके होते हैं। आप "
+"उन्हें चरण 2 में बदल सकते हैं।"
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"वे पहले से ही जांचे हुए हैं। आप टीमों को हटा या जोड़ सकते हैं: 3 से 10 टीमों"
+" तक।"
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"एल्गोरिदम खोजते समय सीजन किलोमीटर, आधिकारिक कैलेंडर और यादृच्छिक प्रारंभ "
+"कैलेंडर की तुलना में"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "{total} का चरण {gen}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"ऊर्ध्वाधर अक्ष: {min} से {अधिकतम} मिलियन किमी तक। क्षैतिज अक्ष: खोज चरण, 0 "
+"से {ultima} तक।"
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "मेजर लीग बेसबॉल (MLB), संयुक्त राज्य अमेरिका, और कनाडा"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "वह लीग जो अपने प्रूफ्स के लिए थीसिस का उपयोग करती है।"
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "मेक्सिकन पैसिफिक लीग (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "उत्तर-पश्चिम मेक्सिको से 10 टीमें। दो हिस्सों में 3-गेम सीरीज।"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "थीसिस, परिशिष्ट I.2।"
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "मेक्सिकन बेसबॉल लीग (LMB), दक्षिणी क्षेत्र"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 टीमें, मध्य मेक्सिको से युकाटन प्रायद्वीप तक।"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "थीसिस, परिशिष्ट I.1।"
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "वेनेजुएला प्रोफेशनल बेसबॉल लीग (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 टीमें एक-दूसरे के करीब हैं। प्रत्येक प्रतिद्वंद्वी के खिलाफ कई खेल।"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "थीसिस, परिशिष्ट I.3।"
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "जापान प्रोफेशनल बेसबॉल (NPB), पैसिफिक लीग"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 टीमें, फुकुओका से होक्काइडो तक।"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "थीसिस, परिशिष्ट I.4।"
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "कोरियाई बेसबॉल संगठन (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 टीमें। सियोल में दो एक ही बॉलपार्क साझा करती हैं।"
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "थीसिस में किम (2019) के इस लीग पर किए गए काम का हवाला दिया गया है।"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"सभी मान पहले से चुने जा चुके हैं। आप उन्हें बदल सकते हैं या कैलेंडर देखने के"
+" लिए \"Next\" पर क्लिक कर सकते हैं।"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2988,155 +3019,169 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"एल्गोरिदम टूर्नामेंट के लिए एक शेड्यूल बनाता है और उस टूर्नामेंट को देखता है"
+" जिसमें सबसे कम यात्रा हो। हर टूर्नामेंट के साथ पहले से ही अपनी टीमें और "
+"नियम आते हैं। अगर आप चाहें, तो बिना कुछ बदले \"Next\" दबाएं।"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"नया पेड़, \"बच्चा,\" प्रत्येक माता-पिता से एक हिस्सा लेता है। यह अच्छे "
+"विचारों को जोड़ता है।"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"कभी-कभी पेड़ का कोई हिस्सा अपने आप बदल जाता है। यहाँ, \"SEA–NYA\" श्रृंखला "
+"\"SEA–OAK\" में बदल जाती है।"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "कैलेंडर %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s टूर्नामेंट शेड्यूल %(torneo)s: सभी मैच, महीने-दर-महीने।"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "कैलेंडर"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "सहेजा गया कैलेंडर"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "सेटिंग्स:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "अनुसूची सारांश"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "खेल"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "श्रृंखला"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "टीमें"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "पहला गेम; आखिरी %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "गेम्स, महीने दर महीने"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"बटन के साथ महीने को बदलें। ऐसी टीम चुनें जो केवल उसके मैच देखे और यह कि वह "
+"घर पर खेलेगी या बाहर।"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
-msgstr ""
+msgstr "इस व्यू के लिए JavaScript आवश्यक है। नीचे सभी गेम्स की तालिका है।"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "सभी खेल एक बोर्ड पर"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "%(n)s गेम टेबल देखें"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "समय"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "श्रृंखला"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "इस कैलेंडर में अभी भी कोई गेम नहीं है।"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "5-चरणीय गाइड में कैलेंडर बनाएं"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "आप और क्या कर सकते हैं"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "सभी कैलेंडर देखें"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "टूर्नामेंट देखें"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "इस कैलेंडर को संपादित करें"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "इस कैलेंडर को हटाएं"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>ध्यान दें:</strong> यह पृष्ठ थीसिस एल्गोरिदम का उपयोग करता है। वह "
+"एल्गोरिदम कैलेंडर चुनने से बेहतर नहीं था।"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"नया, टर्न-आधारित एल्गोरिदम बेहतर है: %(resultado)s, प्रारंभिक परीक्षण में।"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "इसे मुख्य डेमो में आज़माएं"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "सभी खेलों की तालिका देखें"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "इस कैलेंडर को इसके अपने पेज पर खोलें"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "समय-सारणी: %(t)s खेल"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "तालिका में सभी खेल देखें"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"GP इंजन रैंडम को हराता है: %(resultado)s, प्रारंभिक टेस्ट में (%(corridas)s "
+"रन %(equipos)s टीम)।"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3144,229 +3189,249 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"कोज़ा-टीटीपी का जन्म ITAM में मेरी थीसिस के रूप में हुआ था। वह पहला पायलट "
+"संयोग से पास नहीं हुआ। पीजी इंजन इसे पास करता है: %(resultado)s, प्रारंभिक "
+"परीक्षणों में। यहाँ मैं आपको दिखाता हूँ कि यह कैसे काम करता है।"
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "पीजी इंजन (बेहतर संस्करण)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "पिछला महीना"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "अगले महीने"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "और अधिक"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "एक टीम देखें"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "सभी टीमें"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "आगंतुक"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "{प्रतिद्वंद्वी} के खिलाफ"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "{rival} में"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} प्राप्त करता है {visit}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "होम टीम पहले आती है।"
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "हर मैच यह बताता है कि टीम घर पर खेलेगी या बाहर।"
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "पीजी इंजन"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"दूरी बनाम यादृच्छिक: PG इंजन {ब्लॉक्स}, यादृच्छिक रूप से 100 चुनें, थीसिस "
+"इंजन {थीसिस}।"
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "पीजी इंजन (वर्तमान)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "कैलेंडर देखें"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "सप्ताह"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "वर्ष"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "पिछला सप्ताह"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "अगले सप्ताह"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "पिछला वर्ष"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "अगले साल"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "महीने पर जाएं"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} खेल {period} में।"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} खेल {periodo}, {casa} घर पर और {visita} बाहर।"
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "वर्ष {वर्ष}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} गेम्स"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "कोई गेम नहीं"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "उस सप्ताह खुला"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"एक बॉक्स में गिने गए दिनों में गेम्स होते हैं। किसी दिन पर टैप करें ताकि "
+"उसका सप्ताह देखा जा सके।"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"फुल बोर्ड: घर पर खेलता है। डॉटेड बोर्ड: बाहर खेलता है। उनका सप्ताह देखने के "
+"लिए एक दिन टैप करें।"
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "इन तारीखों के दौरान कोई मैच नहीं होता।"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "स्टेडियम और यात्राएं"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"किसी बॉलपार्क पर टैप करें और देखें कि वह टीम एल्गोरिदम के शेड्यूल के साथ "
+"कैसे यात्रा करती है।"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "{start} से {end} तक का सप्ताह"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "इस सप्ताह"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "टूर्नामेंट स्टेडियमों का नक्शा"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "एक टीम की यात्राएँ दिखाएँ"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "केवल स्टेडियम"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {n} यात्राओं में {km} किमी।"
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"किसी बॉलपार्क को टैप करें या सीजन के दौरान उसकी यात्राओं को देखने के लिए टीम"
+" चुनें।"
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "मार्ग क्रम में"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "घर लौटना"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"प्रत्येक बिंदु एक बॉलपार्क है। लाइन टीम के साथ शहर से शहर तक निर्धारित क्रम "
+"में चलती है।"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG मोटर नियम, एक पेड़ के रूप में"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"यह पेड़ तय करता है कि एल्गोरिदम हर चरण में कितना खराब होने को स्वीकार करता "
+"है। यह आनुवंशिक प्रोग्रामिंग द्वारा डिज़ाइन किया गया था, किसी व्यक्ति द्वारा"
+" नहीं।"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "देखें कि यह पीढ़ी दर पीढ़ी कैसे सीखा गया"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "अंदर से पीजी इंजन: इसका पेड़ और इसकी पीढ़ियाँ"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "वास्तविक विकास देखें, पीढ़ी दर पीढ़ी"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "अंदर का पीजी इंजन"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"जेनेटिक प्रोग्रामिंग ट्री कोज़ा-TTP एल्गोरिदम और वास्तविक विकास का उपयोग "
+"करता है, पीढ़ी दर पीढ़ी।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "आनुवंशिक प्रोग्रामिंग · पेड़ · पीढ़ियाँ"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3376,10 +3441,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"एल्गोरिदम कैलेंडर में लाखों बदलावों का परीक्षण करता है। कुछ बदलाव यात्रा को "
+"थोड़ा खराब कर देते हैं, लेकिन बाद में कुछ बेहतर खोजने में मदद करते हैं। "
+"<strong>नियम</strong> तय करता है कि हर कदम पर कितनी बिगड़ावट स्वीकार की "
+"जाएगी। जेनेटिक प्रोग्रामिंग उस नियम को हाथ से नहीं लिखती: यह इसे एक पेड़ की "
+"तरह <strong>विकसित करती है</strong> ।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "आज एल्गोरिदम द्वारा उपयोग किया जाने वाला नियम"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3387,52 +3457,57 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"इसे नीचे से ऊपर तक पढ़ा जाता है। प्रत्येक बॉक्स नीचे दिए गए बॉक्स से परिणाम "
+"प्राप्त करता है और एक ऑपरेशन करता है। शीर्ष पर तापमान आता है: कितने किलोमीटर"
+" की बिगड़ावट स्वीकार की जाती है।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "आगे बढ़ना"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "खोज में कितना समय लगता है: शुरुआत में 0 और अंत में 1।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "स्वीकृत"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "हाल के बदलावों का कौन सा हिस्सा स्वीकार किया गया: 0 से 1 तक।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "योग, घटाव, बीच, बीच में"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "सामान्य चार क्रियाएँ। यदि 0 से विभाजित किया जाए, तो परिणाम 1 होता है।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "न्यूनतम, अधिकतम"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "दो संख्याओं में से छोटा या बड़ा।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "क्षय"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"एक संख्या जो नीचे वाला बढ़ने पर जल्दी गिर जाती है (e माइनस x तक बढ़ जाती "
+"है)।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "यह कैसे सीखा जाता है: पीढ़ी दर पीढ़ी"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3441,12 +3516,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"यह एक वास्तविक विकास है, जिसे आप बिना इंतजार किए देख सकते हैं: %(n)s पेड़ "
+"प्रति पीढ़ी, %(total)s पीढ़ियाँ, %(equipos)s मेजर लीग टीमों के साथ। प्रत्येक"
+" पेड़ को 2 अभ्यास कार्यक्रमों पर परीक्षण किया जाता है। इसकी "
+"<strong>लागत</strong> वह यात्रा है जो यह प्राप्त करता है: कम होना बेहतर है।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"सबसे अच्छा पेड़ %(a)s से %(b)s मिलियन किलोमीटर तक गया। हस्तनिर्मित रूलर भी "
+"उसी प्रयास से %(m)s हासिल करता है।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3454,142 +3535,147 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"यह रन एक उदाहरण है जिसमें वही टुकड़े हैं। आपका सबसे अच्छा पेड़ डेमो में "
+"इस्तेमाल किए गए पेड़ से अलग हो सकता है, क्योंकि हर विकास यादृच्छिक वृक्षों "
+"से शुरू होता है।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "सभी पीढ़ियों को एक तालिका में देखें"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "सबसे अच्छी लागत (लाखों किलोमीटर)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "माध्यिका"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "सबसे अच्छा पेड़"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "टूर्नामेंट के साथ डेमो आज़माएं"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "बीच में"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "द्वारा"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "शेष"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "योग"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "अधिकतम"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "न्यूनतम"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "नियम वृक्ष: प्रत्येक बॉक्स एक ऑपरेशन है और शीट्स डेटा या संख्याएँ हैं"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "प्रत्येक पीढ़ी में प्रत्येक पेड़ की लागत"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "लागत (मिलियन किमी)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "हर पीढ़ी का सबसे अच्छा पेड़"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "आधे पेड़ इस रेखा के नीचे हैं"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "हस्तनिर्मित रूलर (संदर्भ)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "एक जनसंख्या वृक्ष"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "शीर्ष किनारे से अधिक कीमत वाले पेड़"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} कुल की जनरेशन। सबसे अच्छी लागत: {सर्वश्रेष्ठ} मिलियन किमी। मध्यम: "
+"{मध्यम}।"
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "आपके {n} पेड़ कहाँ से आते हैं: {list}।"
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} एलीट (शीर्ष 2 भी इसी तरह जाते हैं)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} पार करने के लिए"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} उत्परिवर्तन"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} प्रति टूर्नामेंट कॉपी किया गया"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} यादृच्छिक रूप से नया"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "वह एलीट है: वह पहले से ही सबसे अच्छा था और फिर भी ऐसा हुआ।"
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "यह दो पेड़ों के बीच के क्रॉस से जन्मा था।"
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "यह एक उत्परिवर्तन से जन्मा था।"
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "यह एक पेड़ की नकल है जिसने टूर्नामेंट जीता था।"
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "यह एक नया पेड़ है, जो यादृच्छिक रूप से बनाया गया है।"
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "पीढ़ी {gen} का सर्वश्रेष्ठ वृक्ष: {nodes} pieces।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "परिवार वृक्ष"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3598,86 +3684,92 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"प्रत्येक पंक्ति एक पीढ़ी होती है और प्रत्येक वृत्त एक पेड़ होता है, सबसे "
+"अच्छा (बाएं) से सबसे खराब (दाएं) तक। रेखाएं प्रत्येक पेड़ को उसके पिछले "
+"पीढ़ी के माता-पिता से जोड़ती हैं। एक वृत्त पर टैप करें ताकि वह पेड़ और उसका "
+"पूरा परिवार देख सकें।"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "इस पीढ़ी के पेड़ को देखें"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "{gen} पीढ़ी के {pos}: {nodes} टुकड़ों का स्थान पर वृक्ष।"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{n} की स्थिति {pos} को जनरेशन {gen} में"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "स्थान {pos}: {लागत} मिलियन किलोमीटर"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "लागत: {लागत} मिलियन किलोमीटर।"
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "उसके पिता {a} पीढ़ी {gen} के स्थान पर पेड़ थे।"
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "इसके माता-पिता {gen} पीढ़ी के {a} और {b} स्थलों पर पेड़ थे।"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"परिवार वृक्ष: प्रत्येक पीढ़ी में एक पंक्ति और प्रत्येक पेड़ से उसके "
+"माता-पिता तक एक पंक्ति"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "हस्तनिर्मित रूलर से बेहतर"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "1% तक खराब"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "5% तक खराब"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "5% से अधिक खराब"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "चुना गया वृक्ष परिवार"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "हमें यह पेज नहीं मिला"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "पता गलत वर्तनी में हो सकता है या पेज अब मौजूद नहीं हो सकता।"
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "मुख्य पृष्ठ पर जाएं"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "डेमो देखें"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "एक टूर्नामेंट चुनें"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3685,37 +3777,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"एल्गोरिदम ने प्रत्येक टूर्नामेंट के लिए एक शेड्यूल बनाया और सबसे कम यात्रा "
+"वाले टूर्नामेंट की खोज की। एक चुनें ताकि उसका शेड्यूल, उसके बॉलपार्क का "
+"नक्शा और प्रत्येक टीम की यात्राएं देख सकें।"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "कैलेंडर देखें"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s शेड्यूल कोज़ा-TTP के नवीनतम एल्गोरिदम द्वारा बनाया गया है, जिसमें "
+"स्टेडियम और यात्रा मानचित्र शामिल हैं।"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"परिणाम पहले ही गणना किया जा चुका है: एल्गोरिदम ने कंप्यूटर पर परिवर्तनों "
+"%(pasos)s परीक्षण किया और जो पाया उसे यहाँ संग्रहीत किया।"
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 मिनट"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"एक बेसबॉल टूर्नामेंट चुनें और एल्गोरिदम का शेड्यूल, उसके बॉलपार्क का नक्शा "
+"और प्रत्येक टीम की यात्राएं देखें।"
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "डेमो खोलें"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "30 में से 10 टीमें, तट से तट तक।"
