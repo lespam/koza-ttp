@@ -2805,55 +2805,59 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: mga koponan at mga patakaran"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Hakbang 2: mga koponan at mga patakaran"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Torneo:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Pumili ng ibang torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: pumili ng torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Hakbang 1: pumili ng torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Susunod: mga koponan at mga patakaran"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Palitan ang mga koponan o patakaran at tumakbo muli"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Ang pinakabagong, turn-based na algorithm ay mas malayo: %(resultado)s, sa "
+"isang paunang pagsusuri."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Tingnan ang buong season ng 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023 Season: ang algorithm laban sa totoong kalendaryo"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Replay ng pinakabagong algorithm kasama ang 30 Major League Baseball teams "
+"noong 2023, kumpara sa opisyal na schedule at may random na schedule."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2862,10 +2866,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Ginagamit namin ang 30 Major League Baseball teams, ang kanilang totoong "
+"ballparks, at ang parehong series structure tulad ng 2023. Ang opisyal na "
+"schedule ng taon na iyon ang reference. Ang pinakabagong algorithm, base sa "
+"turns, ay bumubuo ng season na mas kaunti ang biyahe."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Paano bumababa ang kilometro habang hinahanap ang algorithm"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2873,34 +2881,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Ito ay totoong run ng algorithm, naka-save para mapanood mo nang hindi "
+"naghihintay. Nagsisimula ito sa random na kalendaryo na lumalabag sa mga "
+"patakaran at sumusubok %(pasos)s pagbabago."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Hakbang sa paghahanap"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Turn-based na algoritmo"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Random na kalendaryo ng pagsisimula"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Lumalabag pa rin siya sa ilang patakaran sa kalendaryo."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Ang algorithm ay <strong>%(pct)s%% mas maikli</strong> kaysa sa opisyal na "
+"iskedyul ng Major League."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Mas kaunti rin ang biyahe nito ng <strong>%(pct)s%%</strong> kumpara sa "
+"random na kalendaryo na ginamit nito."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2908,142 +2923,164 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Sumusunod ito sa mga patakaran ng totoong season: road trips na umaabot ng "
+"hanggang %(gira)s sunod-sunod na laro (ang opisyal ay may %(oficial)s), 162 "
+"laro kada koponan, at ang season ay kasya sa 186 na araw."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Ito ay paunang pagsubok: ang opisyal na kalendaryo ay hindi lang tungkol sa "
+"paglalakbay, tulad ng telebisyon at mga pista."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmo"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmo (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Turn-based algorithm: simulated annealing gamit ang temperature rule na "
+"natutunan ang genetic programming. %(pasos)s mga pagbabago ang sinubukan."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Paano gumagana ang algorithm"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Turn-based na algorithm (ang pinakabago)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
 msgstr ""
+"11% mas kaunting biyahe kaysa sa opisyal na iskedyul ng 2023 Major League"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Mga koponan at mga patakaran"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Bawat torneo ay may mga koponan at patakarang napili na. Maaari mo itong "
+"baguhin sa hakbang 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Naka-check na ang mga ito. Maaari mong tanggalin o idagdag ang mga koponan: "
+"mula 3 hanggang 10 koponan."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Season kilometers habang naghahanap sa algorithm, kumpara sa opisyal na "
+"kalendaryo at random start calendar"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Step {gen} ng {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Patayong axis: mula {min} hanggang {max} milyong km. Pahalang na axis: mga "
+"hakbang sa paghahanap, mula 0 hanggang {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), Estados Unidos, at Canada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Ang liga na gumagamit ng tesis para sa mga patunay."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Mexican Pacific League (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"10 koponan mula sa hilagang-kanlurang Mexico. 3-laro na serye sa dalawang "
+"kalahati."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Tesis, apendiks I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Mexican Baseball League (LMB), timog na sona"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 na koponan, mula gitnang Mexico hanggang Yucatán Peninsula."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Tesis, apendiks I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Liga ng Propesyonal na Baseball ng Venezuela (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
 msgstr ""
+"8 koponan na malapit sa isa't isa. Maraming laro laban sa bawat karibal."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Tesis, apendiks I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Propesyonal na Baseball ng Japan (NPB), Pacific League"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 na koponan, mula Fukuoka hanggang Hokkaido."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Tesis, apendiks I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Organisasyon ng Baseball ng Korea (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 koponan. Dalawa ang nagbabahagi ng ballpark sa Seoul."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
 msgstr ""
+"Binanggit ng tesis ang pag-aaral ni Kim (2019) tungkol sa liga na ito."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Lahat ng halaga ay napili na. Maaari mo silang baguhin o i-click ang "
+"\"Next\" para makita ang kalendaryo."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3051,155 +3088,174 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Gumagawa ang algorithm ng iskedyul para sa torneo at hinahanap ang may "
+"pinakakaunting paglalakbay. Bawat torneo ay may kasamang mga koponan at "
+"patakaran. Kung gusto mo, pindutin ang \"Next\" nang hindi binabago ang "
+"anuman."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Ang bagong puno, ang \"bata,\" ay may bahagi mula sa bawat magulang. "
+"Pinagsasama nito ang magagandang ideya."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Minsan, ang isang bahagi ng puno ay nagbabago nang kusa. Dito, ang seryeng "
+"\"SEA–NYA\" ay nagbabago sa \"SEA–OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalendaryo %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s iskedyul ng torneo %(torneo)s: lahat ng laro, buwan-buwan."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Mga Kalendaryo"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Naka-save na kalendaryo"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Mga Setting:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Buod ng iskedyul"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Mga laro"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "serye"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Mga koponan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "unang laro; ang huli ay ang %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Ang mga laro, buwan-buwan"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Baguhin ang buwan gamit ang mga button. Pumili ng koponan upang makita "
+"lamang ang kanilang mga laro at kung ito ay maglalaro sa bahay o sa labas."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Ang view na ito ay nangangailangan ng JavaScript. Nasa ibaba ang talahanayan"
+" ng lahat ng laro."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Lahat ng laro sa isang board"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Tingnan ang %(n)s game table"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Oras"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Serye"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Wala pa ring laro sa kalendaryo na ito."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Gumawa ng kalendaryo sa 5-hakbang na gabay"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Ano pa ang maaari mong gawin"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Tingnan ang lahat ng kalendaryo"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Panoorin ang torneo"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "I-edit ang kalendaryo na ito"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Burahin ang kalendaryo na ito"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Tandaan:</strong> ginagamit ng pahinang ito ang thesis algorithm. "
+"Ang algorithm na iyon ay hindi mas maganda kaysa sa pagpili ng kalendaryo "
+"nang random."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Mas maganda ang mas bagong turn-based na algorithm: %(resultado)s, sa isang "
+"paunang pagsubok."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Subukan mo sa main demo"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Tingnan ang talahanayan ng lahat ng laro"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Buksan ang kalendaryo na ito sa sarili nitong pahina"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Ang iskedyul: %(t)s laro"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Tingnan ang lahat ng laro sa isang talahanayan"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"Tinalo ng GP engine ang random: %(resultado)s, sa preliminary tests "
+"(%(corridas)s runs, %(equipos)s teams)."
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3207,229 +3263,248 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"Ipinanganak ang Koza-TTP bilang thesis ko sa ITAM. Hindi basta-basta pumasa "
+"ang unang piloto. Pumasa ang PG engine: %(resultado)s, sa preliminary tests."
+" Dito ko ipapakita kung paano ito gumagana."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG engine (pinahusay na bersyon)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Nakaraang buwan"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Sa susunod na buwan"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Higit pa"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Tingnan ang isang koponan"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Lahat ng koponan"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Pagbisita"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "laban sa {karibal}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "sa {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} tumatanggap ng {visit}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Ang home team ang nauuna."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Bawat laro ay nagsasabi kung maglalaro ang koponan sa home o away."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG engine"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Distansya laban sa random: PG engine {blocks}, random na pumili ng 100, "
+"thesis engine {thesis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG engine (kasalukuyan)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Tingnan ang kalendaryo sa pamamagitan ng"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Linggo"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Taon"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Nakaraang linggo"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Sa susunod na linggo"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Nakaraang taon"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Susunod na taon"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Pumunta sa buwan"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} mga laro sa {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} laro sa {periodo}, {casa} sa bahay at {visita} sa away."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Taon {taon}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} Mga laro"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Walang laro"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Bukas sa linggong iyon"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Ang mga araw na may bilang sa kahon ay may mga laro. I-tap ang isang araw "
+"para makita ang linggo nito."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Full board: naglalaro sa bahay. Dotted board: naglalaro sa labas. I-tap ang "
+"isang araw para makita ang kanilang linggo."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Walang laro sa mga petsang ito."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Ang mga istadyum at mga biyahe"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"I-tap ang ballpark para makita kung paano sumusunod ang team sa schedule ng "
+"algorithm."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Linggo mula {start} hanggang {end}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "ngayong linggo"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Mapa ng mga stadium ng torneo"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Ipakita ang mga biyahe ng isang koponan"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Para lamang sa mga istadyum"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km ng paglalakbay sa {n} biyahe."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"I-tap ang ballpark o pumili ng koponan para makita ang kanilang mga biyahe "
+"sa buong season."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Ayos ang ruta"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "pag-uwi"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Bawat tuldok ay isang ballpark. Ang linya ay sumusunod sa koponan mula "
+"lungsod hanggang lungsod, ayon sa iskedyul."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "Ang PG motor rule, bilang isang puno"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Ang punong ito ang nagtatakda kung gaano kalaki ang paglala ng algorithm sa "
+"bawat hakbang. Dinisenyo ito ng genetic programming, hindi ng tao."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Tingnan kung paano ito natutunan, henerasyon pagkatapos ng henerasyon"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "Ang PG engine mula sa loob: ang puno nito at ang mga henerasyon nito"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Masdan ang tunay na ebolusyon, henerasyon kada henerasyon"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "Ang PG engine sa loob"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Ang genetic programming tree ay gumagamit ng Koza-TTP algorithm at isang "
+"tunay na ebolusyon, henerasyon kada henerasyon."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Genetic programming · Mga puno · Mga Henerasyon"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3439,10 +3514,16 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Sinusubukan ng algorithm ang milyun-milyong pagbabago sa kalendaryo. May "
+"ilang pagbabago na nagpapahirap sa paglalakbay, pero nakakatulong ito para "
+"makahanap ng mas maganda sa hinaharap. Ang <strong>patakaran</strong> ang "
+"nagtatakda kung gaano karaming paglala ang tinatanggap sa bawat hakbang. "
+"Hindi mano-mano isinusulat ng genetic programming ang patakarang iyon: "
+"<strong>pinapaunlad nito ito</strong> tulad ng puno."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Ang patakaran na ginagamit ng algorithm ngayon"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3450,52 +3531,58 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Binabasa ito mula ibaba hanggang itaas. Bawat kahon ay tumatanggap ng "
+"resulta mula sa mga kahon sa ibaba at nagsasagawa ng operasyon. Sa itaas ay "
+"ang temperatura: ilang kilometro ng paglala ang tinatanggap."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "umusad"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Gaano katagal ang paghahanap: 0 sa simula at 1 sa dulo."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "tinanggap"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
 msgstr ""
+"Anong bahagi ng mga kamakailang pagbabago ang tinanggap: mula 0 hanggang 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "sumama, ibawas, ng, sa pagitan ng"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Ang karaniwang apat na operasyon. Kung hinati sa 0, ang resulta ay 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimum, maximum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Ang mas maliit o mas malaki sa dalawang numero."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "pagkabulok"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Isang numerong mabilis bumababa kapag lumaki ang nasa ibaba (e itinaas sa "
+"minus x)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Paano ito natututo: henerasyon pagkatapos ng henerasyon"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3504,12 +3591,19 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Ito ay isang tunay na ebolusyon, na naka-save para mapanood mo ito nang "
+"hindi na naghihintay: %(n)s puno kada henerasyon, %(total)s henerasyon, "
+"kasama ang %(equipos)s Major League teams. Bawat puno ay sinusubukan sa 2 "
+"iskedyul ng pagsasanay. Ang <strong>gastos</strong> nito ay ang dami ng "
+"biyahe na nakukuha nito: mas mababa, mas mabuti."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Ang pinakamahusay na puno ay umabot mula %(a)s hanggang %(b)s milyong km. "
+"Ang handmade ruler ay nakakamit ang %(m)s sa parehong pagsisikap."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3517,142 +3611,148 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Ang run na ito ay isang halimbawa gamit ang parehong mga piraso. Maaaring "
+"iba ang iyong pinakamahusay na puno sa ginamit sa demo, dahil bawat "
+"ebolusyon ay nagsisimula sa mga random na puno."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Tingnan ang lahat ng henerasyon sa isang talahanayan"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Pinakamagandang gastos (milyon-milyong km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "Median"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Pinakamagandang puno"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Subukan ang demo na may torneo"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "sa pagitan ng"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "ni"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "natitirang bahagi"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "kabuuan"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "pinakamataas"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimum"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Rule tree: bawat kahon ay isang operasyon at ang mga sheet ay data o numero"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Gastos ng bawat puno sa bawat henerasyon"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Gastos (milyong km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Ang pinakamahusay na puno ng bawat henerasyon"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Kalahati ng mga puno ay nasa ibaba ng linyang ito"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Gawang-kamay na ruler (sanggunian)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Isang puno ng populasyon"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Mga puno na may mas mataas na gastos kaysa sa itaas na gilid"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} generation ng {total}. Pinakamagandang gastos: {best} milyong km. "
+"Medium: {medium}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Saan nanggaling ang iyong {n} trees: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} elite (ang top 2 ay pupunta rin sa parehong paraan)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} para sa pagtawid"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutation"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} kinopya kada torneo"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} bago nang random"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Elite siya: siya na ang pinakamahusay at nangyari pa rin iyon."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Ipinanganak ito mula sa pagsasanib ng dalawang puno."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Ipinanganak ito mula sa isang mutasyon."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Ito ay kopya ng puno na nanalo sa isang torneo."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Ito ay isang bagong puno, na ginawa nang random."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Pinakamahusay na puno ng henerasyon {gen}: {nodes} na mga piraso."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Puno ng Pamilya"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3661,86 +3761,95 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Ang bawat hanay ay isang henerasyon at bawat bilog ay isang puno, mula sa "
+"pinakamahusay (kaliwa) hanggang sa pinakamasama (kanan). Ang mga linya ay "
+"nag-uugnay sa bawat puno sa mga magulang nito mula sa nakaraang henerasyon. "
+"I-tap ang isang bilog upang makita ang punong iyon at ang buong pamilya "
+"nito."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Tingnan ang puno ng henerasyon na ito"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Puno sa lugar {pos} ng henerasyon {gen}: {nodes} na mga piraso."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "Posisyon {pos} ng {n} sa generation {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Lugar {pos}: {gastos} milyong km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Gastos: {gastos} milyong km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Ang kanyang ama ang punong nasa lugar {a} ng henerasyon {gen}."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
 msgstr ""
+"Ang mga magulang nito ay ang mga puno sa mga site {a} at {b} ng {gen} "
+"generation."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"puno ng pamilya: isang hilera kada henerasyon at isang linya mula sa bawat "
+"puno hanggang sa mga magulang nito"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Mas maganda kaysa sa handmade ruler"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Hanggang 1% na mas masahol"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Hanggang 5% na mas malala"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Higit sa 5% mas masahol"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Ang napiling pamilya ng puno"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Hindi namin nahanap ang pahinang ito"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "Maaaring mali ang baybay ng address o maaaring wala na ang pahina."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Pumunta sa pangunahing pahina"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Panoorin ang demo"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Pumili ng torneo"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3748,37 +3857,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Gumawa ang algorithm ng iskedyul para sa bawat torneo at hinanap ang may "
+"pinakakaunting paglalakbay. Pumili ng isa upang makita ang iskedyul nito, "
+"mapa ng mga ballpark, at mga biyahe ng bawat koponan."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Tingnan ang kalendaryo"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s iskedyul na ginawa ng pinakabagong algorithm ng Koza-TTP, na may mga "
+"mapa ng istadyum at paglalakbay."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Nakalkula na ang resulta: sinubukan ng algorithm ang %(pasos)s pagbabago sa "
+"isang computer at iniimbak ang mga natuklasan dito."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 minuto"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Pumili ng baseball tournament at tingnan ang iskedyul ng algorithm, ang mapa"
+" ng mga ballpark nito, at ang mga biyahe ng bawat koponan."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Buksan ang demo"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "10 sa 30 koponan, mula baybayin hanggang baybayin."

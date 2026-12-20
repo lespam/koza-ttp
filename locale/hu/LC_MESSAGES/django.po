@@ -2746,55 +2746,60 @@ msgstr "Jobb MLB <span class=\"clave\">menetrend genetikai programozással.</spa
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demó: csapatok és szabályok"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "2. lépés: csapatok és szabályok"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Torna:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Válasszon másik versenyt"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demó: válassz versenyt"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "1. lépés: válassz egy versenyt"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Következő: csapatok és szabályok"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Csapat vagy szabály módosítása, majd újra indulás"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"A legújabb, körökre osztott algoritmus tovább megy: %(resultado)s, egy "
+"előzetes tesztben."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Tekintse meg a teljes 2023-as szezont"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023-as szezon: az algoritmus a valódi naptár ellen"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"A legújabb algoritmus 2023-as 30 Major League Baseball-csapatával készült "
+"sorozat újrajátszása, összehasonlítva a hivatalos menetrenddel és egy "
+"véletlenszerű menetrenddel."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2803,10 +2808,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"A 30 Major League Baseball csapatot, a valódi stadionjaikat és ugyanazt a "
+"sorozatstruktúrát használjuk, mint 2023-ban. Az adott év hivatalos "
+"menetrendje a referencia. A legújabb algoritmus, amely a körökön alapul, "
+"kevesebb utazással épít egy szezont."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Hogyan csökken a kilométerek az algoritmus keresése közben"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2814,34 +2823,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Ez egy valódi algoritmus futás, amelyet várakozás nélkül megnézhetsz. Egy "
+"véletlenszerű naptárral kezdődik, amely megszegi a szabályokat és %(pasos)s "
+"változtatásokat próbál ki."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Keresési lépés"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Körökre osztott algoritmus"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Véletlenszerű kezdő naptár"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Még mindig megszeg néhány naptárszabályt."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Az algoritmus <strong>%(pct)s%%-kal kevesebbet</strong> halad, mint a "
+"hivatalos Major League menetrend."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Emellett <strong>%(pct)s%%-kal kevesebbet</strong> utazik, mint a "
+"véletlenszerű naptár, amivel indult."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2849,142 +2865,161 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"A szezon szabályait követi: akár %(gira)s egymást követő mérkőzésből álló "
+"idegenbeli túrák (a hivatalos meccsen %(oficial)svan), csapatonként 162 "
+"mérkőzés, és a szezon 186 napba fér el."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Ez egy előzetes próba: a hivatalos naptár nemcsak az utazásról gondoskodik, "
+"hanem a televízióról és az ünnepekről."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmus"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmus (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Körökre osztott algoritmus: szimulált lágyítás a hőmérsékleti szabállyal, "
+"amely megtanulta a genetikai programozást. %(pasos)s módosításokat "
+"teszteltek."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Hogyan működik az algoritmus"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Körökre osztott algoritmus (a legújabb)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
 msgstr ""
+"11%-kal kevesebb utazás, mint a hivatalos 2023-as Major League menetrend"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Csapatok és szabályok"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Minden versenyhez már kiválasztott csapatok és szabályok tartoznak. Ezeket a"
+" 2. lépésben módosíthatod."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
 msgstr ""
+"Már be vannak jelölve. Eltávolíthat vagy hozzáadhat csapatokat: 3-tól 10-ig "
+"terjedő csapatok esetén."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Az algoritmus keresése során az évszak kilométerei összehasonlítva a "
+"hivatalos naptárral és a véletlenszerű kezdési naptárral"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "{gen} lépés {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Függőleges tengely: {min}-től {max} millió km-ig. Vízszintes tengely: "
+"keresési lépések, 0-tól {ultima}-ig."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), az Egyesült Államok és Kanada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Az a liga, amely a tézist használja a bizonyításokhoz."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Mexikói Csendes-óceáni Liga (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "10 csapat Északnyugat-Mexikóból. 3 mérkőzéses sorozat két félidőben."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Értekezés, I.2. függelék."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Mexikói Baseball Liga (LMB), déli zóna"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 csapat, Közép-Mexikótól a Yucatán-félszigetig."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Értekezés, I.1. melléklet."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Venezuelai Profi Baseball Liga (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 csapat közel egymáshoz. Sok mérkőzés mindkét rivális ellen."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Értekezés, I.3. melléklet."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Japán Profi Baseball (NPB), Pacific League"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 csapat, Fukuokától Hokkaidóig."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Értekezés, I.4. melléklet."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Koreai Baseball Szervezet (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 csapat. Kettő osztozik egy stadionon Szöulban."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "A dolgozat Kim (2019) munkájára hivatkozik erről a ligáról."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Minden érték már ki van választva. Megváltoztathatja őket, vagy kattintson a"
+" \"Tovább\" gombra a naptár megtekintéséhez."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2992,155 +3027,174 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Az algoritmus elkészíti a verseny menetrendjét, és kiválasztja azt, amelyik "
+"a legkevesebb utazást végzi. Minden versenyhez már megvannak a saját "
+"csapatai és szabályai. Ha szeretnéd, nyomd meg a \"Tovább\" gombot anélkül, "
+"hogy bármit is változtatnál."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Az új fa, a \"gyermek\", mindkét szülőtől kap egy részt. Ez ötvözi a jó "
+"ötleteket."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Néha a fa egy darabja magától is elváltozik. Itt a \"SEA–NYA\" sorozat "
+"\"SEA–Oak\"-ra változik."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Naptár %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s versenynaptár %(torneo)s: minden mérkőzés, hónapról hónapra."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Naptárak"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Mentett naptár"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Beállítások:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Menetrend összefoglaló"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Játékok"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "sorozat"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Csapatok"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "az első játék; az utolsó a %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "A játékok, hónapról hónapra"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"A hónapot a gombokkal módosíthatod. Válassz egy csapatot, hogy csak a "
+"meccseket lásd, és hogy hazai vagy idegenben játszik-e."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
 msgstr ""
+"Ez a nézet JavaScriptet igényel. Az alábbi táblázat az összes játékot "
+"tartalmazza."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Minden játék egy táblán"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Lásd a %(n)s játéktáblázatot"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Idő"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Sorozat"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Ebben a naptárban még mindig nincsenek meccsek."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Naptár generálása az 5 lépéses útmutatóban"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Mit tehetsz még"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Tekintse meg az összes naptárt"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Nézd meg a tornát"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Szerkessze ezt a naptárt"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Törölje ezt a naptárt"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Megjegyzés:</strong> ez az oldal a szakdolgozati algoritmust "
+"használja. Ez az algoritmus nem volt jobb, mint véletlenszerűen választani a"
+" naptárakat."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Az újabb, körökre osztott algoritmus jobb: %(resultado)s, egy előzetes "
+"teszten."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Próbáld ki a fő demóban"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Lásd a táblázatot az összes játékkal"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Nyissa meg ezt a naptárt a saját oldalán"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "A menetrend: %(t)s mérkőzés"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Nézze meg az összes játékot egy táblázatban"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"A GP motor véletlenszerűen veri a %(resultado)selőkészítő teszteken "
+"(%(corridas)s futam, %(equipos)s csapat)."
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3148,229 +3202,250 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"A Koza-TTP az ITAM-on született meg a szakdolgozatom. Az első pilóta nem "
+"véletlenül ment át. A PG motor %(resultado)sátmegy rajta az előzetes "
+"teszteken. Itt megmutatom, hogyan működik."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG motor (továbbfejlesztett változat)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Előző hónap"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Jövő hónapban"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Tovább"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Egy csapat megtekintése"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Minden csapat"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Látogatás"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "{rivális} ellen"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "{rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} fogadja a {visit}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "A hazai csapat az első."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
 msgstr ""
+"Minden mérkőzés azt mutatja, hogy a csapat hazai vagy idegenben játszik-e."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG motor"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Távolság vagy véletlenszerű: PG motor {blokkol}, véletlenszerűen válassz "
+"100-at, tézismotor {tézis}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG motor (jelenlegi)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Tekintse meg a naptárt"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Hét"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Év"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Előző hét"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Jövő héten"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Előző év"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Jövőre"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Hónap ugrása"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} játék a {period} alatt."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
 msgstr ""
+"{equipo}: {n} mérkőzések a {periodo}, {casa} hazai és {visita} idegenben."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Év {év}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} játék"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Nincsenek játékok"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "A héten nyitva van"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"A dobozban számozott napokon játékok találhatók. Koppints egy napra, hogy "
+"megnézd a hetet."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Teljes deszkát: otthon játszik. Pontozott tábla: idegenben játszik. Érints "
+"egy napot, hogy lásd a hetet."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Ezeken a napokon nincsenek mérkőzések."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "A stadionok és az utazások"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Érints meg egy körülbelüli kört, hogy lásd, hogyan halad az adott csapat az "
+"algoritmus menetrendjével."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Hét {start}-tól {end}-ig"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "ezen a héten"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "A torna stadionjainak térképe"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Mutasd meg egy csapat utazásait"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Csak stadionok"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km utazás {n} utazásban."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Válassz egy stadiont vagy válassz egy csapatot, hogy megnézd a szezon során "
+"tett utazásaikat."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Útvonal sorrendben"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "hazatér"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Minden pont egy stadion. A vonal követi a csapatot városról városra, "
+"menetrendben."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "A PG motor szabály, mint fa"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Ez a fa dönti el, hogy az algoritmus mennyi romlást fogad el minden "
+"lépésnél. Genetikai programozás tervezte, nem személy."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Nézd meg, hogyan tanulták meg generációról generációra"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "A PG motor belülről: a fa és generációi"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Nézze meg a valódi fejlődést, generációról generációra"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "A PG motor a belsejében"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"A genetikai programozási fa a Koza-TTP algoritmust és egy valós evolúciót "
+"használ, generációról generációra."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Genetikai programozás · Fák · Generációk"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3380,10 +3455,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Az algoritmus milliónyi változást tesztel a naptárban. Néhány változtatás "
+"kicsit nehezíti az utat, de később segít valami jobbat találni. A "
+"<strong>szabály</strong> dönt arról, hogy mennyi romlást fogadnak el minden "
+"lépésnél. A genetikai programozás nem kézzel írja ezt a szabályt: úgy "
+"<strong>fejleszti</strong> , mint egy fa."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Az algoritmus által ma használt szabály"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3391,52 +3471,56 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Alulról felfelé olvasható. Minden doboz megkapja az alábbi dobozokból "
+"származó eredményeket, és végrehajt egy műveletet. A tetején jön a "
+"hőmérséklet: hány kilométernyi romlást fogadnak el."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "előrehaladás"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "A keresés időtartama: 0 a kezdetén, 1 a végén."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "elfogadott"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "A legutóbbi változások melyik részét fogadták el: 0-ról 1-re."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "összeg, kivonás, -, között."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "A szokásos négy művelet. Ha elosztjuk 0-val, az eredmény 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimum, maximum"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "A két szám közül a kisebb vagy nagyobb."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "bomlás"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Ez a szám gyorsan csökken, amikor az alatta lévő nő (e mínusz x-re nő)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Hogyan tanulják meg: generációról generációra"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3445,12 +3529,18 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Ez egy valódi fejlődés, amit úgy tárolunk, hogy várakozás nélkül nézhesd: "
+"%(n)s fa generációnként, %(total)s generációnként, a %(equipos)s Major "
+"League csapattal. Minden fa két edzéstervben van tesztelve. Az "
+"<strong>ára</strong> az utazás, amit elér: annál kevesebb, annál jobb."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"A legjobb fa %(a)s -ról %(b)s millió km-re nőtt. A kézzel készített vonalzó "
+"ugyanezzel az erőfeszítéssel éri el %(m)s ."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3458,142 +3548,146 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Ez a futam egy példa ugyanazokkal a darabokkal. A legjobb fád eltérhet a "
+"demóban használttól, mert minden evolúció véletlenszerű fával kezdődik."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Az összes generáció megtekintése egy táblában"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Legjobb ár (millió km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "középső"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Legjobb fa"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Próbáld ki a demót egy versenyzel"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "között"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "írta"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "maradék"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "összeg"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "maximum"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimum"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "Szabályfa: minden doboz egy művelet, a lapok pedig adat vagy számok"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Minden fa költsége minden generációban"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Költség (millió km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Minden generáció legjobb fája"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "A fák fele ezen a vonalon belül helyezkedik el"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Kézzel készített vonalzó (hivatkozás)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Egy populációs fa"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Fák, amelyek költsége magasabb, mint a felső él"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} generálás {összesen}. Legjobb költség: {legjobb} millió km. Közepes: "
+"{közepes}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Honnan származnak a {n} fáid: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} Elite (a top 2 is így jár)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} az átkeléshez"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutáció"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} tornánként másolva"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} véletlenszerűen új"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Elit: már eleve ő volt a legjobb, és mégis megtörtént."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Két fa keresztezéséből született."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Egy mutációból született."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Ez egy fa másolata, amely megnyert egy tornát."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Ez egy új fa, véletlenszerűen készítve."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "A {gen} generáció legjobb fája: {nodes} darabok."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Családfa"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3602,86 +3696,89 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Minden sor egy generáció, minden kör pedig egy fa, a legjobbtól (balra) a "
+"legrosszabbig (jobbra). A vonalak összekötik a fát az előző generáció "
+"szülőivel. Érints egy kört, hogy lásd azt a fát és annak teljes családját."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Nézz meg egy generációs fát"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "A {gen} generáció {pos} helyén fa {gen}: {nodes} darabok."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{n} pozíciója {pos} a {gen} generációban"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Hely {pos}: {cost} millió km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Költség: {költség} millió km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Az apja volt a {gen} generáció {a} helyén álló fa."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Szülői a {gen} generáció {a} és {b} helyein lévő fák voltak."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
-msgstr ""
+msgstr "Családfa: egy sor generációnként és egy sor minden fáról a szülőkig"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Jobb, mint a kézzel készített vonalzó"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Akár 1%-kal rosszabb"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Akár 5%-kal rosszabb"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Több mint 5%-kal rosszabb"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "A kiválasztott facsalád"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Nem találtuk meg ezt az oldalt"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "A cím helytelenül írható el, vagy az oldal már nem létezik."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Ugrás a főoldalra"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Nézze meg a demót"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Válassz egy versenyt"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3689,37 +3786,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Az algoritmus minden versenyhez készített egy menetrendet, és megkereste "
+"azt, amelyik a legkevesebb utazást tartalmazott. Válassz egyet, hogy megnézd"
+" a menetrendjét, a stadionok térképét és az egyes csapatok utazásait."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Nézze meg a naptárt"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s ütemtervet a Koza-TTP legújabb algoritmusa készítette, stadion- és "
+"utazástérképekkel."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Az eredmény már kiszámítva: az algoritmus %(pasos)s változtatásokat "
+"tesztelte egy számítógépen, és elmentette, amit talált."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 perc"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Válassz egy baseball tornát, és nézd meg az algoritmus menetrendjét, a "
+"stadionok térképét és az egyes csapatok utazásait."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Nyissa meg a demót"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "A 30 csapatból 10, parttól partig."

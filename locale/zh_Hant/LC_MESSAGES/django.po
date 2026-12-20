@@ -2491,55 +2491,55 @@ msgstr "更好的大聯盟賽程 <span class=\"clave\">，並結合基因程式�
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "示範：隊伍與規則"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "步驟二：隊伍與規則"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "錦標賽："
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "選擇其他錦標賽"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "試玩版：選擇一場錦標賽"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "步驟一：選擇一場錦標賽"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "接下來：球隊與規則"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "換隊伍或換規則再跑一次"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
-msgstr ""
+msgstr "最新的回合制演算法更進一步： %(resultado)s，在初步測試中。"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "查看完整 2023 賽季"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "2023賽季：演算法與真實賽曆的對比"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
-msgstr ""
+msgstr "2023年對30支大聯盟球隊進行最新演算法的重播，與官方賽程及隨機賽程進行比較。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2548,45 +2548,47 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"我們使用 30 支美國職棒大聯盟球隊、他們的真實球場，以及與 2023 "
+"年相同的系列賽結構。該年度的官方賽程是參考資料。最新的演算法以回合為基礎，建立出較少旅行的賽季。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "搜尋演算法時公里數如何下降"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Esta es una corrida real del algoritmo, guardada para que la veas sin "
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
-msgstr ""
+msgstr "這是演算法的真實運行，讓你不用等待就能觀看。它從一個隨機行事曆開始，打破規則並嘗試 %(pasos)s 變更。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "搜尋步驟"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "回合制演算法"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "隨機開始行事曆"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "他還是會違反一些行事曆規則。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
-msgstr ""
+msgstr "演算法的傳播距離比官方大聯盟賽程<strong>少%(pct)s%%。</strong>"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
-msgstr ""
+msgstr "它的行程也比起最初隨機的曆<strong>法少了%(pct)s%%。</strong>"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2594,298 +2596,299 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"它遵循真實賽季的規則：連續最多 %(gira)s 場客場之旅（官方賽季有 %(oficial)s場），每隊162場比賽，整個賽季涵蓋186天。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
-msgstr ""
+msgstr "這只是初步測試：官方行事曆不僅涵蓋旅遊，還包括電視和假期。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "演算法"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "演算法（公里）"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
-msgstr ""
+msgstr "回合制演算法：模擬退火，並使用溫度規則學習遺傳程式設計。 %(pasos)s 變更測試。"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "演算法的運作方式"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "回合制演算法（最新型）"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
-msgstr ""
+msgstr "比官方2023年大聯盟賽程少11%的旅行"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "隊伍與規則"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
-msgstr ""
+msgstr "每場比賽都附帶已選定的隊伍和規則。你可以在第二步更改它們。"
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
-msgstr ""
+msgstr "它們已經勾選完成。你可以移除或新增隊伍：從 3 到 10 隊不等。"
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
-msgstr ""
+msgstr "搜尋演算法時的賽季公里數，並與官方日曆及隨機開賽日曆進行比較"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "步驟 {gen} {total}：{km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
-msgstr ""
+msgstr "垂直軸：從 {min} 到 {max} 百萬公里。水平軸：搜尋步驟，從 0 到 {ultima}。"
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "美國職棒大聯盟（MLB）、美國與加拿大"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "那個用論文作為證明的聯盟。"
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "墨西哥太平洋聯盟（LMP）"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
-msgstr ""
+msgstr "來自墨西哥西北部的10支球隊。兩半場三場系列賽。"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "論文附錄 I.2。"
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "墨西哥棒球聯盟（LMB），南部區域"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 支隊伍，從墨西哥中部到尤卡坦半島。"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "論文附錄 I.1。"
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "委內瑞拉職業棒球聯盟（LVBP）"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
-msgstr ""
+msgstr "8 支隊伍彼此接近。與各對手進行多場比賽。"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "論文，附錄 I.3。"
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "日本職棒（NPB）、太平洋聯盟"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 支隊伍，從福岡到北海道。"
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "論文附錄 I.4。"
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "韓國棒球組織（KBO）"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 支球隊。其中兩支共用首爾的球場。"
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "論文引用了 Kim（2019）對這個聯盟的研究成果。"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
-msgstr ""
+msgstr "所有數值都已選擇。您可以更改它們，或點擊「下一步」以檢視行事曆。"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
 "El algoritmo arma un calendario para el torneo y busca el que tenga menos "
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
-msgstr ""
+msgstr "演算法會為比賽建立賽程，並尋找出差最少的那一場。每場比賽都已經附有自己的隊伍和規則。如果你願意，可以按「下一步」而不更改任何內容。"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
-msgstr ""
+msgstr "新樹，也就是「孩子」，是來自父母的每一部分。這結合了許多好點子。"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
-msgstr ""
+msgstr "有時樹的一部分會自行改變。此處，「SEA–NYA」系列會變成「SEA–OAK」。"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "行事曆 %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
-msgstr ""
+msgstr "%(n)s錦標賽賽程%(torneo)s：所有比賽，逐月進行。"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "行事曆"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "已儲存行事曆"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "設定："
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "賽程摘要"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "遊戲"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "系列"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "球隊"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "第一場遊戲;最後一場是 %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "遊戲逐月進行"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
-msgstr ""
+msgstr "用按鈕更改月份。選擇一支球隊，只看到比賽以及是主場還是客場。"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
-msgstr ""
+msgstr "此檢視需要啟用 JavaScript。以下為包含所有遊戲的表格。"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "所有棋盤上的遊戲"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "查看 %(n)s 遊戲表"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "時間"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "系列"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "這場行事曆仍然沒有比賽。"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "在五步驟指南中產生行事曆"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "你還能做些什麼"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "查看所有行事曆"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "觀看比賽"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "編輯此行事曆"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "刪除此行事曆"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
-msgstr ""
+msgstr "<strong>注意：</strong> 本頁採用論文演算法。那個演算法跟隨機選行事曆沒什麼分別。"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
-msgstr ""
+msgstr "較新的回合制演算法較好： %(resultado)s，初步測試中。"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "試試看主試玩版"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "查看所有遊戲的表格"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "在獨立頁面開啟此行事曆"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "賽程： %(t)s 場比賽"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "以表格查看所有遊戲"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
-msgstr ""
+msgstr "GP 引擎確實能在初步測試中擊敗 Random：%(resultado)s，%(corridas)s%(equipos)s 隊。"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -2893,229 +2896,231 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"Koza-TTP 就是我在 ITAM 的論文誕生的。那個第一位試飛員並不是偶然通過的。PG 引擎確實通過了： "
+"%(resultado)s，在初步測試中。在這裡我示範它是怎麼運作的。"
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG 引擎（改良版）"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "上個月"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "下個月"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "更多"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "觀看一支球隊"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "所有隊伍"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "參觀"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "對陣 {對手}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "在 {rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} 接收 {訪問}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "主場隊伍永遠是第一位。"
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "每場比賽都會說明球隊是主場還是客場。"
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG 引擎"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
-msgstr ""
+msgstr "距離與隨機：PG 引擎 {blocks}，隨機選 100，論文引擎 {thesis}。"
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG 引擎（現行）"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "請參閱行事曆"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "一週"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "年份"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "上週"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "下週"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "前一年"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "明年"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "前往月份"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} 場比賽。"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}：{n} 場比賽分別在 {periodo}、{casa} 主場及 {visita} 客場。"
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "年份 {year}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} 遊戲"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "沒有遊戲"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "當週開放"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
-msgstr ""
+msgstr "以框內編號的天數代表遊戲。點選某一天即可查看該週。"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
-msgstr ""
+msgstr "全盤：主場作戰。虛線：客場作戰。點擊某一天即可查看他們的一週。"
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "這些日期期間沒有比賽。"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "球場與行程"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
-msgstr ""
+msgstr "點擊一個大致的球場，看看該隊伍如何配合演算法的行程。"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "從{開始}到{結束}的一週"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "本週"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "賽事球場地圖"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "顯示一隊的行程"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "僅限體育場"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}：{km} 公里，每趟 {n} 次。"
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
-msgstr ""
+msgstr "點擊球場或選擇一支球隊，在球季期間觀看其客場紀錄。"
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "路線依序排列"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "回家"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
-msgstr ""
+msgstr "每個點代表一個球場。這條線會依照行程順序，從一個城市到另一個城市。"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG 馬達規則，作為一棵樹"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
-msgstr ""
+msgstr "這棵樹決定演算法在每個步驟接受多少惡化。它是由基因程式設計，而非由人類設計。"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "看看它是如何一代又一代地學習的"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "PG 引擎從內部看：它的樹與世代"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "親眼見證真正的演變，一代又一代"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "內部的PG引擎"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
-msgstr ""
+msgstr "遺傳程式設計樹採用 Koza-TTP 演算法，並進行世代間的真實演化。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "基因程式設計 ·樹木 ·世代"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3125,63 +3130,65 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"演算法會測試數百萬次對行事曆的變更。有些改變會讓旅程變得更糟，但之後能幫助找到更好的選擇。 <strong>規則</strong> "
+"決定了每一步能接受多少惡化。基因程式設計不是手工寫這條規則：它 <strong>會像樹一樣演化</strong> 。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "演算法目前使用的規則"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Se lee de abajo hacia arriba. Cada caja recibe los resultados de las cajas "
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
-msgstr ""
+msgstr "它是從下而上讀取的。每個箱子接收下方箱子的結果，並執行一項操作。最上方是溫度：可接受多少公里的惡化。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "前進"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "搜尋所需時間：開始時為 0，結束時為 1。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "接受"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "最近哪些變更被接受：從 0 到 1。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "總和、減去、由、介於"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "通常的四個運算。若除以 0，結果為 1。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "最小，最大"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "兩個數字中較小或較大的。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "衰敗"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
-msgstr ""
+msgstr "當下方的數值增加時（e升為負x），該數值會迅速下降。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "學習方式：一代又一代"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3190,155 +3197,157 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"這是真正的進化，保存下來讓你不用等就能觀看：每代 %(n)s 棵樹， %(total)s 代， %(equipos)s "
+"大聯盟球隊。每棵樹都經過兩次練習計畫測試。 <strong>它的代價</strong> 是所帶來的旅行：越低越好。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
-msgstr ""
+msgstr "最好的樹從 %(a)s 公里變成 %(b)s 百萬公里。手工尺子也能以同樣的努力達成 %(m)s 。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Esta corrida es un ejemplo con las mismas piezas. Su mejor árbol puede ser "
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
-msgstr ""
+msgstr "這次遊戲就是用相同零件的例子。你最好的樹可能和試玩版用的不一樣，因為每次進化都是從隨機樹開始。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "在表格中檢視所有世代"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "最佳成本（數百萬公里）"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "中位數"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "最佳樹"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "試帶錦標賽的示範版"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "在"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "作者"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "其餘"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "總和"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "最大值"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "最低限度"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
-msgstr ""
+msgstr "規則樹：每個欄位是一個運算，工作表是資料或數字"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "每代樹木的成本"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "成本（百萬公里）"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "每一代最棒的樹"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "一半的樹都在這條線以下"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "手工尺（參考資料）"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "族群樹"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "成本高於頂緣的樹木"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
-msgstr ""
+msgstr "{gen} 產生 {total}。最佳成本：{best} 百萬公里。中等：{medium}。"
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "你的{n}棵樹是從哪裡來的：{list}。"
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} 精英（前兩名同樣走向）"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} 用於交叉"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} 突變"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} 每場比賽複製次數"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} 隨機新增"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "他是菁英：他本來就是最棒的，但這事還是發生了。"
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "它是由兩棵樹的雜交品種誕生的。"
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "它是由突變而生的。"
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "它是一棵曾贏得比賽的樹的複製品。"
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "這是一棵新樹，是隨機製作的。"
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "最佳生成樹 {gen}：{節點}片段。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "家譜"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3347,124 +3356,125 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"每一列代表一個世代，每個圓圈代表一棵樹，從最佳（左）到最差（右）。這些線條將每棵樹與上一代的父樹連結起來。點擊圓圈即可查看該樹及其整個家族。"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "看看這一代的家譜"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "生成 {gen} 的 {pos} 位置樹：{節點} 片段。"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{n} 在 {gen} 世代中的位置 {pos}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "地點 {pos}：{成本}百萬公里"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "成本：{cost} 百萬公里。"
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "他的父親是那棵樹，是那個世代{a}的那棵樹。"
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "它的父本是{gen}世代{a}與{b}地點的樹木。"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
-msgstr ""
+msgstr "家譜：每代一行，每棵家譜到其父母各有一行"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "比手工尺還好"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "最多可差 1%"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "最多可差 5%"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "比 5% 還差"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "被選中的樹家族"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "我們找不到這個頁面"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
-msgstr ""
+msgstr "地址可能拼錯，或該頁面已不存在。"
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "前往主頁"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "觀看示範"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "選擇一場錦標賽"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
 "El algoritmo armó un calendario para cada torneo y buscó el que tiene menos "
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
-msgstr ""
+msgstr "演算法為每場賽事建立賽程，並搜尋出旅途最少的那一場。選擇其中一項，即可查看其賽程、球場地圖及各隊行程。"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "請參閱行事曆"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
-msgstr ""
+msgstr "%(t)s由 Koza-TTP 最新演算法製作的賽程表，包含球場與旅遊地圖。"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
-msgstr ""
+msgstr "結果已經計算好：演算法在電腦上測試了 %(pasos)s 變更，並存入此處。"
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5分鐘"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
-msgstr ""
+msgstr "選擇一場棒球錦標賽，查看演算法的賽程、球場地圖以及各隊的行程。"
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "開啟示範"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "30支隊伍中的10支，從東岸到西岸。"

@@ -2749,55 +2749,59 @@ msgstr ""
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Demo: equipos y reglas"
-msgstr ""
+msgstr "Demo: joukkueet ja säännöt"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Paso 2: equipos y reglas"
-msgstr ""
+msgstr "Vaihe 2: joukkueet ja säännöt"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Torneo:"
-msgstr ""
+msgstr "Turnaus:"
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid "Elegir otro torneo"
-msgstr ""
+msgstr "Valitse toinen turnaus"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Demo: elige un torneo"
-msgstr ""
+msgstr "Demo: valitse turnaus"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Paso 1: elige un torneo"
-msgstr ""
+msgstr "Vaihe 1: valitse turnaus"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Siguiente: equipos y reglas"
-msgstr ""
+msgstr "Seuraavaksi: joukkueet ja säännöt"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Cambiar equipos o reglas y volver a correr"
-msgstr ""
+msgstr "Vaihda joukkueita tai sääntöjä ja juokse uudelleen"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Uusin, vuoropohjainen algoritmi menee pidemmälle: %(resultado)s, alustavassa"
+" testissä."
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver la temporada 2023 completa"
-msgstr ""
+msgstr "Katso koko kausi 2023"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Temporada 2023: el algoritmo contra el calendario real"
-msgstr ""
+msgstr "Kausi 2023: algoritmi todellista kalenteria vastaan"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
 "Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
 msgstr ""
+"Uusinta uusinta algoritmia 30 Major League Baseball -joukkueen kanssa vuonna"
+" 2023, verrattuna viralliseen aikatauluun ja satunnaiseen otteluohjelmaan."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2806,10 +2810,14 @@ msgid ""
 "referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
 " viaje."
 msgstr ""
+"Käytämme 30 Major League Baseball -joukkuetta, heidän oikeita stadiontejaan "
+"ja samaa sarjarakennetta kuin vuonna 2023. Kyseisen vuoden virallinen "
+"aikataulu on vertailukohta. Uusin algoritmi, joka perustuu vuoroihin, "
+"rakentaa kauden, jossa matkustaa vähemmän."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
-msgstr ""
+msgstr "Kuinka kilometrit laskevat algoritmia etsiessäsi"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2817,34 +2825,41 @@ msgid ""
 "esperar. Empieza con un calendario al azar que rompe reglas y prueba "
 "%(pasos)s cambios."
 msgstr ""
+"Tämä on todellinen algoritmin suoritus, tallennettuna katsottavaksi ilman "
+"odottamista. Se alkaa satunnaisella kalenterilla, joka rikkoo sääntöjä ja "
+"yrittää %(pasos)s muutoksia."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Paso de búsqueda"
-msgstr ""
+msgstr "Hakuvaihe"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo por turnos"
-msgstr ""
+msgstr "Vuoropohjainen algoritmi"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Calendario al azar del inicio"
-msgstr ""
+msgstr "Satunnainen aloituskalenteri"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Todavía rompe alguna regla del calendario."
-msgstr ""
+msgstr "Hän rikkoo silti joitakin kalenterisääntöjä."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
 "oficial de las Grandes Ligas."
 msgstr ""
+"Algoritmi kulkee <strong>%(pct)s %% vähemmän</strong> kuin virallinen Major "
+"League -otteluohjelma."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
 "con el que empezó."
 msgstr ""
+"Se kulkee <strong> myös%(pct)s %% vähemmän</strong> kuin satunnainen "
+"kalenteri, jolla se alkoi."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
@@ -2852,142 +2867,162 @@ msgid ""
 "seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
 "la temporada cabe en 186 días."
 msgstr ""
+"Se noudattaa oikean kauden sääntöjä: vierasmatkoja, joissa on jopa %(gira)s "
+"ottelua peräkkäin (virallisessa ottelussa on %(oficial)s), 162 ottelua per "
+"joukkue, ja kausi mahtuu 186 päivään."
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Es una prueba preliminar: el calendario oficial cuida más cosas que el "
 "viaje, como la televisión y los días festivos."
 msgstr ""
+"Se on alustava testi: virallinen kalenteri huolehtii muustakin kuin pelkästä"
+" matkustamisesta, kuten televisiosta ja lomista."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo"
-msgstr ""
+msgstr "Algoritmi"
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Algoritmo (km)"
-msgstr ""
+msgstr "Algoritmi (km)"
 
 #: tesis/templates/tesis/repeticion.html
 msgid ""
 "Algoritmo por turnos: recocido simulado con la regla de temperatura que "
 "aprendió la programación genética. %(pasos)s cambios probados."
 msgstr ""
+"Vuoropohjainen algoritmi: simuloitu annealointi lämpötilasäännöllä, joka "
+"oppi geneettisen ohjelmoinnin. %(pasos)s muutokset testattu."
 
 #: tesis/templates/tesis/repeticion.html
 msgid "Cómo funciona el algoritmo"
-msgstr ""
+msgstr "Miten algoritmi toimii"
 
 #: project/estado_motor.py
 msgid "Algoritmo por turnos (el más nuevo)"
-msgstr ""
+msgstr "Vuoropohjainen algoritmi (uusin)"
 
 #: project/estado_motor.py
 msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
 msgstr ""
+"11 % vähemmän matkustamista kuin virallinen vuoden 2023 Major League "
+"-otteluohjelma"
 
 #: tesis/demo.py
 msgid "Equipos y reglas"
-msgstr ""
+msgstr "Joukkueet ja säännöt"
 
 #: tesis/demo.py
 msgid ""
 "Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
 "cambiarlos."
 msgstr ""
+"Jokaisessa turnauksessa on jo valittuja joukkueita ja sääntöjä. Voit muuttaa"
+" niitä vaiheessa 2."
 
 #: tesis/demo.py
 msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
-msgstr ""
+msgstr "Ne on jo valittu. Voit poistaa tai lisätä joukkueita: 3–10 tiimiä."
 
 #: tesis/repeticion.py
 msgid ""
 "Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
 "calendario oficial y con el calendario al azar del inicio"
 msgstr ""
+"Sesonkikilometrit algoritmin haun aikana verrattuna viralliseen kalenteriin "
+"ja satunnaisaloituskalenteriin"
 
 #: tesis/repeticion.py
 msgid "Paso {gen} de {total}: {km} km"
-msgstr ""
+msgstr "Askel {gen} {total}: {km} km"
 
 #: tesis/repeticion.py
 msgid ""
 "Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
 "búsqueda, de 0 a {ultima}."
 msgstr ""
+"Pystyakseli: {min} - {max} miljoona km. Vaakasuora akseli: hakuvaiheet, "
+"0:sta {ultima}."
 
 #: tesis/torneos.py
 msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
-msgstr ""
+msgstr "Major League Baseball (MLB), Yhdysvallat ja Kanada"
 
 #: tesis/torneos.py
 msgid "La liga que usa la tesis para sus pruebas."
-msgstr ""
+msgstr "Liiga, joka käyttää väitettä todistuksiinsa."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana del Pacífico (LMP)"
-msgstr ""
+msgstr "Meksikon Tyynenmeren liiga (LMP)"
 
 #: tesis/torneos.py
 msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
 msgstr ""
+"10 joukkuetta Luoteis-Meksikosta. Kolmen ottelun sarja kahdessa puoliskossa."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.2."
-msgstr ""
+msgstr "Väitöskirja, liite I.2."
 
 #: tesis/torneos.py
 msgid "Liga Mexicana de Béisbol (LMB), zona sur"
-msgstr ""
+msgstr "Meksikon baseball-liiga (LMB), eteläinen vyöhyke"
 
 #: tesis/torneos.py
 msgid "9 equipos, del centro de México a la península de Yucatán."
-msgstr ""
+msgstr "9 joukkuetta, Keski-Meksikosta Yucatánin niemimaalle."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.1."
-msgstr ""
+msgstr "Väitöskirja, liite I.1."
 
 #: tesis/torneos.py
 msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
-msgstr ""
+msgstr "Venezuelan ammattilaisbaseball-liiga (LVBP)"
 
 #: tesis/torneos.py
 msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
 msgstr ""
+"8 joukkuetta lähellä toisiaan. Monia otteluita kumpaakin kilpailijaa "
+"vastaan."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.3."
-msgstr ""
+msgstr "Väitöskirja, liite I.3."
 
 #: tesis/torneos.py
 msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
-msgstr ""
+msgstr "Japanin ammattilaisbaseball (NPB), Pacific League"
 
 #: tesis/torneos.py
 msgid "6 equipos, de Fukuoka a Hokkaido."
-msgstr ""
+msgstr "6 joukkuetta, Fukuokasta Hokkaidoon."
 
 #: tesis/torneos.py
 msgid "Tesis, apéndice I.4."
-msgstr ""
+msgstr "Väitöskirja, liite I.4."
 
 #: tesis/torneos.py
 msgid "Organización Coreana de Béisbol (KBO)"
-msgstr ""
+msgstr "Korean baseball-järjestö (KBO)"
 
 #: tesis/torneos.py
 msgid "10 equipos. Dos comparten estadio en Seúl."
-msgstr ""
+msgstr "10 joukkuetta. Kaksi jakaa stadionin Soulissa."
 
 #: tesis/torneos.py
 msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
-msgstr ""
+msgstr "Väitöskirjassa viitataan Kimin (2019) työhön tästä liigasta."
 
 #: tesis/templates/tesis/demo/configuracion.html
 msgid ""
 "Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
 "para ver el calendario."
 msgstr ""
+"Kaikki arvot on jo valittu. Voit muuttaa niitä tai napsauttaa \"Seuraava\" "
+"nähdäksesi kalenterin."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -2995,155 +3030,171 @@ msgid ""
 "viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
 "\"Siguiente\" sin cambiar nada."
 msgstr ""
+"Algoritmi rakentaa turnauksen aikataulun ja etsii sen, jolla on vähiten "
+"matkustamista. Jokaisessa turnauksessa on omat joukkueensa ja sääntönsä. Jos"
+" haluat, paina \"Seuraava\" muuttamatta mitään."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
 "buenas ideas."
 msgstr ""
+"Uudessa puussa, \"lapsessa\", on osa kummaltakin vanhemmalta. Tämä yhdistää "
+"hyviä ideoita."
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
 "por \"SEA–OAK\"."
 msgstr ""
+"Joskus osa puusta muuttuu itsestään. Tässä \"SEA–NYA\"-sarja muuttuu muotoon"
+" \"SEA–OAK\"."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s"
-msgstr ""
+msgstr "Kalenteri %(n)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
 msgstr ""
+"%(n)s turnausaikataulu %(torneo)s: kaikki ottelut kuukausi kerrallaan."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendarios"
-msgstr ""
+msgstr "Kalenterit"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Calendario guardado"
-msgstr ""
+msgstr "Tallennettu kalenteri"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Configuración:"
-msgstr ""
+msgstr "Asetukset:"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Resumen del calendario"
-msgstr ""
+msgstr "Aikataulun yhteenveto"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "juegos"
-msgstr ""
+msgstr "Pelit"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "series"
-msgstr ""
+msgstr "Sarja"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "equipos"
-msgstr ""
+msgstr "Joukkueet"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "primer juego; el último es el %(fin)s"
-msgstr ""
+msgstr "ensimmäinen peli; viimeinen on %(fin)s"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Los juegos, mes por mes"
-msgstr ""
+msgstr "Pelit, kuukausi kuukaudelta"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
 "saber si juega en casa o de visita."
 msgstr ""
+"Vaihda kuukautta painikkeilla. Valitse joukkue nähdäksesi vain sen ottelut "
+"ja pelatko se kotona vai vieraissa."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid ""
 "Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
-msgstr ""
+msgstr "Tämä näkymä vaatii JavaScriptin. Alla on taulukko kaikista peleistä."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Todos los juegos en una tabla"
-msgstr ""
+msgstr "Kaikki pelit laudalla"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver la tabla de %(n)s juegos"
-msgstr ""
+msgstr "Katso %(n)s pelitaulukko"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Hora"
-msgstr ""
+msgstr "Aika"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Serie"
-msgstr ""
+msgstr "Sarja"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Este calendario todavía no tiene juegos."
-msgstr ""
+msgstr "Tässä kalenterissa ei vieläkään ole pelejä."
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Genera un calendario en la guía de 5 pasos"
-msgstr ""
+msgstr "Luo kalenteri viiden vaiheen oppaassa"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Qué más puedes hacer"
-msgstr ""
+msgstr "Mitä muuta voit tehdä"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver todos los calendarios"
-msgstr ""
+msgstr "Katso kaikki kalenterit"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Ver el torneo"
-msgstr ""
+msgstr "Katso turnaus"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Editar este calendario"
-msgstr ""
+msgstr "Muokkaa tätä kalenteria"
 
 #: tesis/templates/tesis/calendario_detail.html
 msgid "Eliminar este calendario"
-msgstr ""
+msgstr "Poista tämä kalenteri"
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
 "algoritmo no fue mejor que elegir calendarios al azar."
 msgstr ""
+"<strong>Huomautus:</strong> tällä sivulla käytetään opinnäytetyöalgoritmia. "
+"Tuo algoritmi ei ollut parempi kuin kalenterien satunnainen valinta."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
 "El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
 "prueba preliminar."
 msgstr ""
+"Uudempi, vuoropohjainen algoritmi on parempi: %(resultado)salustavassa "
+"testissä."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Pruébalo en la demo principal"
-msgstr ""
+msgstr "Kokeile sitä päädemossa"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver la tabla con todos los juegos"
-msgstr ""
+msgstr "Katso taulukko kaikista peleistä"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Abrir este calendario en su propia página"
-msgstr ""
+msgstr "Avaa tämä kalenteri omalla sivullaan"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El calendario: %(t)s juegos"
-msgstr ""
+msgstr "Otteluohjelma: %(t)s ottelua"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver todos los juegos en una tabla"
-msgstr ""
+msgstr "Katso kaikki pelit taulukossa"
 
 #: tesis/templates/tesis/historia.html
 msgid ""
 "El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
 "(%(corridas)s corridas, %(equipos)s equipos)."
 msgstr ""
+"GP-moottori päihittää satunnaiset: %(resultado)s, alkutesteissä "
+"(%(corridas)s ajot %(equipos)s tiimit)."
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
@@ -3151,229 +3202,248 @@ msgid ""
 "azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
 " te muestro cómo funciona."
 msgstr ""
+"Koza-TTP syntyi väitöskirjanani ITAMissa. Ensimmäinen lentäjä ei läpäissyt "
+"sattumalta. PG-moottori läpäisee sen: %(resultado)s, alkutesteissä. Tässä "
+"näytän sinulle, miten se toimii."
 
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
-msgstr ""
+msgstr "PG-moottori (parannettu versio)"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes anterior"
-msgstr ""
+msgstr "Edellinen kuukausi"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes siguiente"
-msgstr ""
+msgstr "Ensi kuussa"
 
 #: tesis/calendario_dinamico.py
 msgid "Mes"
-msgstr ""
+msgstr "Lisää"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver un equipo"
-msgstr ""
+msgstr "Katso yksi joukkue"
 
 #: tesis/calendario_dinamico.py
 msgid "Todos los equipos"
-msgstr ""
+msgstr "Kaikki joukkueet"
 
 #: tesis/calendario_dinamico.py
 msgid "De visita"
-msgstr ""
+msgstr "Vierailu"
 
 #: tesis/calendario_dinamico.py
 msgid "contra {rival}"
-msgstr ""
+msgstr "vastaan {kilpailija}"
 
 #: tesis/calendario_dinamico.py
 msgid "en {rival}"
-msgstr ""
+msgstr "Sarjassa {Rival}"
 
 #: tesis/calendario_dinamico.py
 msgid "{casa} recibe a {visita}"
-msgstr ""
+msgstr "{home} vastaanottaa {visit}"
 
 #: tesis/calendario_dinamico.py
 msgid "Primero va el equipo que juega en casa."
-msgstr ""
+msgstr "Kotijoukkue tulee ensin."
 
 #: tesis/calendario_dinamico.py
 msgid "Cada juego dice si el equipo juega en casa o de visita."
-msgstr ""
+msgstr "Jokainen ottelu kertoo, pelaako joukkue kotona vai vieraissa."
 
 #: tesis/historia.py
 msgid "Motor PG"
-msgstr ""
+msgstr "PG-moottori"
 
 #: tesis/historia.py
 msgid ""
 "Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
 "la tesis {tesis}."
 msgstr ""
+"Etäisyys vs. satunnainen: PG-moottori {lohkoja}, valitse satunnaisesti 100, "
+"opinnäytetyömoottori {teesi}."
 
 #: tesis/historia.py
 msgid "Motor PG (actual)"
-msgstr ""
+msgstr "PG-moottori (nykyinen)"
 
 #: tesis/calendario_dinamico.py
 msgid "Ver el calendario por"
-msgstr ""
+msgstr "Katso kalenteri"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana"
-msgstr ""
+msgstr "Viikko"
 
 #: tesis/calendario_dinamico.py
 msgid "Año"
-msgstr ""
+msgstr "Vuosi"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana anterior"
-msgstr ""
+msgstr "Edellinen viikko"
 
 #: tesis/calendario_dinamico.py
 msgid "Semana siguiente"
-msgstr ""
+msgstr "Ensi viikolla"
 
 #: tesis/calendario_dinamico.py
 msgid "Año anterior"
-msgstr ""
+msgstr "Edellinen vuosi"
 
 #: tesis/calendario_dinamico.py
 msgid "Año siguiente"
-msgstr ""
+msgstr "Ensi vuonna"
 
 #: tesis/calendario_dinamico.py
 msgid "Ir al mes"
-msgstr ""
+msgstr "Siirry kuukauteen"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos en {periodo}."
-msgstr ""
+msgstr "{n} peliä jaksossa {period}."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
-msgstr ""
+msgstr "{equipo}: {n} ottelua {periodo}, {casa} kotona ja {visita} vieraissa."
 
 #: tesis/calendario_dinamico.py
 msgid "Año {anio}"
-msgstr ""
+msgstr "Vuosi {vuosi}"
 
 #: tesis/calendario_dinamico.py
 msgid "{n} juegos"
-msgstr ""
+msgstr "{n} pelejä"
 
 #: tesis/calendario_dinamico.py
 msgid "Sin juegos"
-msgstr ""
+msgstr "Ei pelejä"
 
 #: tesis/calendario_dinamico.py
 msgid "Abrir esa semana"
-msgstr ""
+msgstr "Avoinna sinä viikkona"
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Los días con número en un cuadro tienen juegos. Toca un día para ver su "
 "semana."
 msgstr ""
+"Laatikossa numeroitut päivät sisältävät pelejä. Napauta päivää nähdäksesi "
+"sen viikon."
 
 #: tesis/calendario_dinamico.py
 msgid ""
 "Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
 "Toca un día para ver su semana."
 msgstr ""
+"Täysi hoito: pelaa kotona. Pistetaulu: pelaa vieraissa. Napauta päivää "
+"nähdäksesi heidän viikkonsa."
 
 #: tesis/calendario_dinamico.py
 msgid "No hay juegos en estas fechas."
-msgstr ""
+msgstr "Näillä päivillä ei ole pelejä."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Los estadios y los viajes"
-msgstr ""
+msgstr "Stadionit ja matkat"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Toca un estadio para ver cómo viaja ese equipo con el calendario del "
 "algoritmo."
 msgstr ""
+"Napauta lähialuetta nähdäksesi, miten joukkue etenee algoritmin aikataulun "
+"mukaan."
 
 #: tesis/calendario_dinamico.py
 msgid "Semana del {inicio} al {fin}"
-msgstr ""
+msgstr "Viikko {alusta} {loppuun}"
 
 #: tesis/calendario_dinamico.py
 msgid "esta semana"
-msgstr ""
+msgstr "tällä viikolla"
 
 #: tesis/mapa_torneo.py
 msgid "Mapa de los estadios del torneo"
-msgstr ""
+msgstr "Turnauksen stadionien kartta"
 
 #: tesis/mapa_torneo.py
 msgid "Ver los viajes de un equipo"
-msgstr ""
+msgstr "Näytä yhden joukkueen matkat"
 
 #: tesis/mapa_torneo.py
 msgid "Solo los estadios"
-msgstr ""
+msgstr "Vain stadionit"
 
 #: tesis/mapa_torneo.py
 msgid "{equipo}: {km} km de viaje en {n} traslados."
-msgstr ""
+msgstr "{equipo}: {km} km matkaa {n} matkalla."
 
 #: tesis/mapa_torneo.py
 msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
 msgstr ""
+"Valitse stadion tai valitse joukkue nähdäksesi sen matkat kauden aikana."
 
 #: tesis/mapa_torneo.py
 msgid "Recorrido en orden"
-msgstr ""
+msgstr "Reitti järjestyksessä"
 
 #: tesis/mapa_torneo.py
 msgid "regreso a casa"
-msgstr ""
+msgstr "palata kotiin"
 
 #: tesis/mapa_torneo.py
 msgid ""
 "Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
 "el orden del calendario."
 msgstr ""
+"Jokainen piste on pelikenttä. Viiva seuraa joukkuetta kaupungista toiseen "
+"aikataulujärjestyksessä."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "La regla del motor PG, como árbol"
-msgstr ""
+msgstr "PG-moottorisääntö, puuna"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid ""
 "Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
 "diseñó la programación genética, no una persona."
 msgstr ""
+"Tämä puu päättää, kuinka paljon pahenemista algoritmi hyväksyy kussakin "
+"vaiheessa. Se on suunniteltu geneettisen ohjelmoinnin toimesta, ei ihmisen "
+"toimesta."
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "Ver cómo se aprendió, generación por generación"
-msgstr ""
+msgstr "Katso, miten se on opittu sukupolvelta"
 
 #: tesis/templates/tesis/demo/resultado.html
 msgid "El motor PG por dentro: su árbol y sus generaciones"
-msgstr ""
+msgstr "PG-moottori sisältäpäin: sen puu ja sukupolvet"
 
 #: tesis/templates/tesis/historia.html
 msgid "Ver una evolución real, generación por generación"
-msgstr ""
+msgstr "Katso todellinen kehitys, sukupolvi sukupolvelta"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El motor PG por dentro"
-msgstr ""
+msgstr "PG-moottori sisällä"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
 "evolución real, generación por generación."
 msgstr ""
+"Geneettinen ohjelmointipuu käyttää Koza-TTP-algoritmia ja todellista "
+"evoluutiota, sukupolvi sukupolvelta."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Programación genética · Árboles · Generaciones"
-msgstr ""
+msgstr "Geneettinen ohjelmointi · Puut · Sukupolvet"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3383,10 +3453,15 @@ msgid ""
 "La programación genética no escribe esa regla a mano: la <strong>hace "
 "evolucionar</strong> como un árbol."
 msgstr ""
+"Algoritmi testaa miljoonia muutoksia kalenteriin. Jotkut muutokset tekevät "
+"matkasta hieman huonomman, mutta auttavat löytämään jotain parempaa "
+"myöhemmin. <strong>Sääntö</strong> päättää, kuinka paljon pahentumista "
+"hyväksytään kussakin vaiheessa. Geneettinen ohjelmointi ei kirjoita tätä "
+"sääntöä käsin: se <strong>saa sen kehittymään</strong> kuin puu."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "La regla que usa el algoritmo hoy"
-msgstr ""
+msgstr "Algoritmin nykyinen sääntö"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3394,52 +3469,57 @@ msgid ""
 "de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
 "empeoramiento se aceptan."
 msgstr ""
+"Se luetaan alhaalta ylöspäin. Jokainen laatikko vastaanottaa tulokset alla "
+"olevista laatikoista ja suorittaa toimenpiteen. Ylhäällä tulee lämpötila: "
+"kuinka monta kilometriä pahenemista hyväksytään."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "avance"
-msgstr ""
+msgstr "eteneä"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
-msgstr ""
+msgstr "Haun kesto: 0 alussa ja 1 lopussa."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "aceptados"
-msgstr ""
+msgstr "hyväksytty"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
-msgstr ""
+msgstr "Mikä osa viimeaikaisista muutoksista hyväksyttiin: 0:sta 1:een."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "suma, resta, por, entre"
-msgstr ""
+msgstr "summa, vähennys, pois, väliin"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
-msgstr ""
+msgstr "Tavalliset neljä operaatiota. Jos jaetaan nollalla, tulos on 1."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "mínimo, máximo"
-msgstr ""
+msgstr "minimi, maksimi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "El menor o el mayor de dos números."
-msgstr ""
+msgstr "Pienempi tai suurempi kahdesta numerosta."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "decae"
-msgstr ""
+msgstr "mädäntyä"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
 msgstr ""
+"Luku, joka laskee nopeasti, kun alapuolella oleva kasvaa (e nousee miinus "
+"x:ään)."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Cómo se aprende: generación tras generación"
-msgstr ""
+msgstr "Miten se opitaan: sukupolvi toisensa jälkeen"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3448,12 +3528,19 @@ msgid ""
 "de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
 "<strong>costo</strong> es el viaje que logra: menos es mejor."
 msgstr ""
+"Tämä on todellinen kehitys, tallennettu, jotta voit katsoa sen ilman "
+"odottamista: %(n)s puuta sukupolvea kohden, %(total)s sukupolvea %(equipos)s"
+" Major League -joukkueiden kanssa. Jokainen puu testataan kahdessa "
+"harjoitusohjelmassa. Sen <strong>hinta</strong> on matka, jonka se "
+"saavuttaa: pienempi on parempi."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
 "El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
 "logra %(m)s con el mismo esfuerzo."
 msgstr ""
+"Paras puu kasvoi %(a)s :sta %(b)s miljoonaan kilometriin. Käsintehty "
+"viivaimin saavuttaa %(m)s samalla vaivalla."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3461,142 +3548,148 @@ msgid ""
 "distinto del que usa la demo, porque cada evolución empieza con árboles al "
 "azar."
 msgstr ""
+"Tämä kierros on esimerkki samoilla osilla. Paras puusi voi olla erilainen "
+"kuin demossa käytetty, koska jokainen kehitys alkaa satunnaisilla puilla."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver todas las generaciones en una tabla"
-msgstr ""
+msgstr "Näytä kaikki sukupolvet taulukossa"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor costo (millones de km)"
-msgstr ""
+msgstr "Paras hinta (miljoonia km)"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mediana"
-msgstr ""
+msgstr "mediaani"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Mejor árbol"
-msgstr ""
+msgstr "Paras kuusi"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Probar la demo con un torneo"
-msgstr ""
+msgstr "Kokeile demoa turnauksen kanssa"
 
 #: tesis/motor_pg.py
 msgid "entre"
-msgstr ""
+msgstr "välillä"
 
 #: tesis/motor_pg.py
 msgid "por"
-msgstr ""
+msgstr "kirjoittanut"
 
 #: tesis/motor_pg.py
 msgid "resta"
-msgstr ""
+msgstr "jäännös"
 
 #: tesis/motor_pg.py
 msgid "suma"
-msgstr ""
+msgstr "summa"
 
 #: tesis/motor_pg.py
 msgid "máximo"
-msgstr ""
+msgstr "maksimi"
 
 #: tesis/motor_pg.py
 msgid "mínimo"
-msgstr ""
+msgstr "minimi"
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol de la regla: cada caja es una operación y las hojas son datos o "
 "números"
 msgstr ""
+"Sääntöpuu: jokainen laatikko on operaatio ja taulukot ovat dataa tai "
+"numeroita"
 
 #: tesis/motor_pg.py
 msgid "Costo de cada árbol en cada generación"
-msgstr ""
+msgstr "Jokaisen puun hinta jokaisessa sukupolvessa"
 
 #: tesis/motor_pg.py
 msgid "Costo (millones de km)"
-msgstr ""
+msgstr "Kustannukset (miljoonaa km)"
 
 #: tesis/motor_pg.py
 msgid "El mejor árbol de cada generación"
-msgstr ""
+msgstr "Jokaisen sukupolven paras puu"
 
 #: tesis/motor_pg.py
 msgid "La mitad de los árboles está por debajo de esta línea"
-msgstr ""
+msgstr "Puolet puista on tämän viivan alapuolella"
 
 #: tesis/motor_pg.py
 msgid "Regla hecha a mano (referencia)"
-msgstr ""
+msgstr "Käsintehty viivotin (viite)"
 
 #: tesis/motor_pg.py
 msgid "Un árbol de la población"
-msgstr ""
+msgstr "Populaatiopuu"
 
 #: tesis/motor_pg.py
 msgid "Árboles con costo más alto que el borde de arriba"
-msgstr ""
+msgstr "Puut, joiden kustannukset ovat korkeammat kuin yläreuna"
 
 #: tesis/motor_pg.py
 msgid ""
 "Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
 "{mediana}."
 msgstr ""
+"{gen} tuotanto {total}. Paras kustannus: {paras} miljoonaa km. Keskitaso: "
+"{keskitaso}."
 
 #: tesis/motor_pg.py
 msgid "De dónde vienen sus {n} árboles: {lista}."
-msgstr ""
+msgstr "Mistä {n} puusi tulevat: {list}."
 
 #: tesis/motor_pg.py
 msgid "{n} de élite (los 2 mejores pasan igual)"
-msgstr ""
+msgstr "{n} Elite (kaksi parasta kulkevat samalla tavalla)"
 
 #: tesis/motor_pg.py
 msgid "{n} de cruce"
-msgstr ""
+msgstr "{n} ylitystä varten"
 
 #: tesis/motor_pg.py
 msgid "{n} de mutación"
-msgstr ""
+msgstr "{n} mutaatio"
 
 #: tesis/motor_pg.py
 msgid "{n} copiados por torneo"
-msgstr ""
+msgstr "{n} kopioitu turnauksessa"
 
 #: tesis/motor_pg.py
 msgid "{n} nuevos al azar"
-msgstr ""
+msgstr "{n} uutta satunnaisesti"
 
 #: tesis/motor_pg.py
 msgid "Es de élite: ya era el mejor y pasó igual."
-msgstr ""
+msgstr "Hän on eliitti: hän oli jo paras ja se tapahtui joka tapauksessa."
 
 #: tesis/motor_pg.py
 msgid "Nació de un cruce entre dos árboles."
-msgstr ""
+msgstr "Se syntyi kahden puun risteytyksestä."
 
 #: tesis/motor_pg.py
 msgid "Nació de una mutación."
-msgstr ""
+msgstr "Se syntyi mutaatiosta."
 
 #: tesis/motor_pg.py
 msgid "Es la copia de un árbol que ganó un torneo."
-msgstr ""
+msgstr "Se on kopio puusta, joka voitti turnauksen."
 
 #: tesis/motor_pg.py
 msgid "Es un árbol nuevo, hecho al azar."
-msgstr ""
+msgstr "Se on uusi puu, joka on tehty satunnaisesti."
 
 #: tesis/motor_pg.py
 msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Sukupolven {gen}: {nodes} paras puu."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Árbol genealógico"
-msgstr ""
+msgstr "Sukupuu"
 
 #: tesis/templates/tesis/motor_pg.html
 msgid ""
@@ -3605,86 +3698,93 @@ msgid ""
 "de la generación anterior. Toca un círculo para ver ese árbol y toda su "
 "familia."
 msgstr ""
+"Jokainen rivi on sukupolvi ja jokainen ympyrä on puu, parhaasta (vasemmalla)"
+" huonoimpaan (oikea). Viivat yhdistävät jokaisen puun edellisen sukupolven "
+"vanhempiinsa. Napauta ympyrää nähdäksesi kyseisen puun ja koko sen perheen."
 
 #: tesis/templates/tesis/motor_pg.html
 msgid "Ver un árbol de esta generación"
-msgstr ""
+msgstr "Katso tämän sukupolven puu"
 
 #: tesis/motor_pg.py
 msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
-msgstr ""
+msgstr "Puu paikalla {pos} generoinnissa {gen}: {nodes} paloista."
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos} de {n} en la generación {gen}"
-msgstr ""
+msgstr "{n}:n sijainti {pos} sukupolvessa {gen}"
 
 #: tesis/motor_pg.py
 msgid "Lugar {pos}: {costo} millones de km"
-msgstr ""
+msgstr "Paikka {pos}: {kustannus} miljoonaa km"
 
 #: tesis/motor_pg.py
 msgid "Costo: {costo} millones de km."
-msgstr ""
+msgstr "Kustannus: {kustannus} miljoonaa km."
 
 #: tesis/motor_pg.py
 msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
-msgstr ""
+msgstr "Hänen isänsä oli sukupolven {gen} puu, joka oli paikallaan."
 
 #: tesis/motor_pg.py
 msgid ""
 "Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
 "{gen}."
-msgstr ""
+msgstr "Sen vanhemmat olivat puut paikoissa {a} ja {b} {gen}-sukupolvessa."
 
 #: tesis/motor_pg.py
 msgid ""
 "Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
 "padres"
 msgstr ""
+"Sukupuu: yksi rivi sukupolvea kohden ja yksi rivi jokaisesta puusta sen "
+"vanhempiin"
 
 #: tesis/motor_pg.py
 msgid "Gen {gen}"
-msgstr ""
+msgstr "Gen {gen}"
 
 #: tesis/motor_pg.py
 msgid "Mejor que la regla hecha a mano"
-msgstr ""
+msgstr "Parempi kuin käsintehty viivain"
 
 #: tesis/motor_pg.py
 msgid "Hasta 1 % peor"
-msgstr ""
+msgstr "Jopa 1 % huonompi"
 
 #: tesis/motor_pg.py
 msgid "Hasta 5 % peor"
-msgstr ""
+msgstr "Jopa 5 % huonompi"
 
 #: tesis/motor_pg.py
 msgid "Más de 5 % peor"
-msgstr ""
+msgstr "Yli 5 % huonompi"
 
 #: tesis/motor_pg.py
 msgid "La familia del árbol elegido"
-msgstr ""
+msgstr "Valittu puuperhe"
 
 #: documentacion/templates/404.html
 msgid "No encontramos esta página"
-msgstr ""
+msgstr "Emme löytäneet tätä sivua"
 
 #: documentacion/templates/404.html
 msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
 msgstr ""
+"Osoite voi olla kirjoitettu väärin tai sivu ei välttämättä enää ole "
+"olemassa."
 
 #: documentacion/templates/404.html
 msgid "Ir a la portada"
-msgstr ""
+msgstr "Siirry pääsivulle"
 
 #: documentacion/templates/404.html
 msgid "Ver la demo"
-msgstr ""
+msgstr "Katso demo"
 
 #: tesis/templates/tesis/demo/_base.html
 msgid "Elige un torneo"
-msgstr ""
+msgstr "Valitse turnaus"
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid ""
@@ -3692,37 +3792,46 @@ msgid ""
 "viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
 "viajes de cada equipo."
 msgstr ""
+"Algoritmi laati aikataulun jokaiselle turnaukselle ja etsi sen, jolla oli "
+"vähiten matkustamista. Valitse yksi nähdäksesi sen aikataulun, kenttien "
+"kartan ja kunkin joukkueen matkat."
 
 #: tesis/templates/tesis/demo/equipos.html
 msgid "Ver el calendario"
-msgstr ""
+msgstr "Katso kalenteri"
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
 "de estadios y viajes."
 msgstr ""
+"%(t)s aikataulu Koza-TTP:n uusimman algoritmin toimesta, jossa on stadion- "
+"ja matkustuskarttoja."
 
 #: tesis/templates/tesis/demo/torneo.html
 msgid ""
 "Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
 "computadora y aquí se guardó lo que encontró."
 msgstr ""
+"Jo laskettu tulos: algoritmi testasi %(pasos)s muutokset tietokoneella ja "
+"tallensi löytämänsä tänne."
 
 #: tesis/templates/tesis/inicio.html
 msgid "5 minutos"
-msgstr ""
+msgstr "5 minuuttia"
 
 #: tesis/templates/tesis/inicio.html
 msgid ""
 "Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
 "estadios y los viajes de cada equipo."
 msgstr ""
+"Valitse baseball-turnaus ja katso algoritmin aikataulu, sen stadionien "
+"kartta sekä kunkin joukkueen matkot."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Abrir la demo"
-msgstr ""
+msgstr "Avaa demo"
 
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
-msgstr ""
+msgstr "10 kolmekymmenestä joukkueesta, rannikolta rannikolle."
