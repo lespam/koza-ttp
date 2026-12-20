@@ -1021,10 +1021,6 @@ msgid "Preliminar"
 msgstr "Preliminarno razdoblje"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Poboljšani motor"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "U recenziji"
 
@@ -1120,12 +1116,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Pogledajte rezultate svakog izdanja"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"U testiranju: %(resultado)s, u %(corridas)s se natječe s %(equipos)s timova."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3162,16 +3152,6 @@ msgstr ""
 "GP motor pobjeđuje nasumično: %(resultado)s, u preliminarnim testovima "
 "(%(corridas)s vožnji, %(equipos)s timovima)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP je nastao kao moj diplomski rad na ITAM-u. Taj prvi pilot nije "
-"prošao slučajno. PG motor ga prolazi: %(resultado)s, u preliminarnim "
-"testovima. Ovdje ću vam pokazati kako radi."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG engine (poboljšana verzija)"
@@ -3800,3 +3780,29 @@ msgstr "Otvorite demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 od 30 timova, od obale do obale."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP je nastao kao moj diplomski rad na ITAM-u. Taj prvi pilot nije "
+"prošao slučajno. Noviji algoritam je bolji: %(resultado)s. Ovdje vam "
+"pokazujem kako to funkcionira."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Pogledajte test sa sezonom 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Noviji algoritam"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Za sezonu 2023.: %(oficial)s. Također %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% manje putovanja nego kalendar s nasumičnim početkom"

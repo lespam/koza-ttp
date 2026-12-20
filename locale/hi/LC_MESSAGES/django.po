@@ -1024,10 +1024,6 @@ msgid "Preliminar"
 msgstr "प्रारंभिक"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "बेहतर इंजन"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "समीक्षा में"
 
@@ -1126,12 +1122,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "प्रत्येक रिलीज़ के परिणाम देखें"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"परीक्षण में: %(resultado)s, %(equipos)s टीमों के साथ %(corridas)s रन में।"
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3183,16 +3173,6 @@ msgstr ""
 "GP इंजन रैंडम को हराता है: %(resultado)s, प्रारंभिक टेस्ट में (%(corridas)s "
 "रन %(equipos)s टीम)।"
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"कोज़ा-टीटीपी का जन्म ITAM में मेरी थीसिस के रूप में हुआ था। वह पहला पायलट "
-"संयोग से पास नहीं हुआ। पीजी इंजन इसे पास करता है: %(resultado)s, प्रारंभिक "
-"परीक्षणों में। यहाँ मैं आपको दिखाता हूँ कि यह कैसे काम करता है।"
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "पीजी इंजन (बेहतर संस्करण)"
@@ -3820,3 +3800,29 @@ msgstr "डेमो खोलें"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "30 में से 10 टीमें, तट से तट तक।"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP का जन्म ITAM में मेरी थीसिस के रूप में हुआ था। वह पहला पायलट संयोग "
+"से नहीं गुजरा। नया एल्गोरिदम बेहतर है: %(resultado)s। यहाँ मैं आपको दिखाता "
+"हूँ कि यह कैसे काम करता है।"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "2023 सीज़न के साथ टेस्ट देखें"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "नया एल्गोरिदम"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "2023 सीज़न के साथ: %(oficial)s. साथ ही %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "यादृच्छिक प्रारंभ कैलेंडर की तुलना में 26% कम यात्रा"

@@ -1018,10 +1018,6 @@ msgid "Preliminar"
 msgstr "Mbido"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Enwekwu injin"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Na nyochaa"
 
@@ -1119,12 +1115,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Lelee nsonaazụ nke ntọhapụ ọ bụla."
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Na ule: %(resultado)s, na %(corridas)s na-agba ọsọ na %(equipos)s ìgwè."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3172,16 +3162,6 @@ msgstr ""
 "The GP engine na-eti random: %(resultado)s, na mbụ ule (%(corridas)s na-agba"
 " ọsọ, %(equipos)s ìgwè)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"A mụrụ Koza-TTP dị ka akwụkwọ edemede m na ITAM. Onye ọkwọ ụgbọ elu mbụ ahụ "
-"agafeghị na mberede. Injin PG gafere ya: %(resultado)s, na ule mbụ. N'ebe a,"
-" m na-egosi gị otu o si arụ ọrụ."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG engine (nsụgharị ka mma)"
@@ -3813,3 +3793,29 @@ msgstr "Mepee ngosi ngosi"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 n'ime ìgwè 30, site n'ụsọ oké osimiri ruo n'ụsọ oké osimiri."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"A mụrụ Koza-TTP dị ka akwụkwọ edemede m na ITAM. Onye ọkwọ ụgbọ elu mbụ ahụ "
+"agafeghị na mberede. Algọridim ọhụrụ ka mma: %(resultado)s. N'ebe a, m na-"
+"egosi gị otu o si arụ ọrụ."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Lelee ule na oge 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algọridim ọhụrụ"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Na oge 2023: %(oficial)sỌzọkwa %(azar)s"
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% obere njem karịa kalenda mmalite random"

@@ -951,10 +951,6 @@ msgid "Preliminar"
 msgstr "予備"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "改良型エンジン"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "レビュー"
 
@@ -1041,11 +1037,6 @@ msgstr "学校のプロジェクトとしては、基準値と改善を測定で
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "各リリースの結果を見る"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "テストでは、%(resultado)s%(corridas)s%(equipos)sチームでプレイしています。"
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2946,15 +2937,6 @@ msgid ""
 msgstr ""
 "GPエンジンは予備テスト(%(corridas)s回の走行、%(equipos)sチーム)でランダムな%(resultado)sを倒しています。"
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTPはITAMでの私の卒業論文として生まれました。最初のパイロットは偶然合格したわけではありません。PGエンジンは予備試験で合格しました "
-"%(resultado)s。ここではその仕組みをお見せします。"
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PGエンジン(改良版)"
@@ -3540,3 +3522,28 @@ msgstr "デモを開く"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "30チーム中10チームが、東海岸から西海岸まで。"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTPはITAMでの私の論文として生まれました。最初のパイロット版は偶然合格したわけではありません。新しいアルゴリズムの方が優れています: "
+"%(resultado)s。ここでは、その仕組みをお見せします。"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "2023年シーズンのテストをご覧ください"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "新しいアルゴリズム"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "2023年シーズンとともに: %(oficial)s。 %(azar)s。"
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "ランダムスタートカレンダーより26%少ない移動"

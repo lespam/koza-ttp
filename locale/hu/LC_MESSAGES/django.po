@@ -1028,10 +1028,6 @@ msgid "Preliminar"
 msgstr "Előkészítő"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Továbbfejlesztett motor"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Áttekintésben"
 
@@ -1130,11 +1126,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Minden kiadás eredményei megtekintése"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "Tesztek: %(resultado)s, %(corridas)s futamok %(equipos)s csapattal."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3196,16 +3187,6 @@ msgstr ""
 "A GP motor véletlenszerűen veri a %(resultado)selőkészítő teszteken "
 "(%(corridas)s futam, %(equipos)s csapat)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"A Koza-TTP az ITAM-on született meg a szakdolgozatom. Az első pilóta nem "
-"véletlenül ment át. A PG motor %(resultado)sátmegy rajta az előzetes "
-"teszteken. Itt megmutatom, hogyan működik."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG motor (továbbfejlesztett változat)"
@@ -3829,3 +3810,29 @@ msgstr "Nyissa meg a demót"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "A 30 csapatból 10, parttól partig."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"A Koza-TTP az ITAM-nál született a szakdolgozatom. Az első pilot nem "
+"véletlenül ment át. Az újabb algoritmus jobb: %(resultado)s. Itt megmutatom,"
+" hogyan működik."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Nézd meg a tesztet a 2023-as szezonról"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Újabb algoritmus"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "A 2023-as szezonról: %(oficial)s. Szintén %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26%-kal kevesebb utazás, mint a véletlenszerű kezdési naptár"

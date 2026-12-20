@@ -998,10 +998,6 @@ msgid "Preliminar"
 msgstr "التمهيدية"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "المحرك المحسن"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "في المراجعة"
 
@@ -1095,12 +1091,6 @@ msgstr "بالنسبة لمشروع مدرسي، هذا ميزة: لديك خط 
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "عرض نتائج كل إصدار"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"في الاختبار: %(resultado)s، في %(corridas)s الجولات مع %(equipos)s الفرق."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3110,15 +3100,6 @@ msgstr ""
 "محرك GP يتفوق على العشوائي: %(resultado)s، في الاختبارات الأولية "
 "(%(corridas)s الجولات، %(equipos)s الفرق)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"ولدت Koza-TTP كأطروحتي في ITAM. ذلك الطيار الأول لم ينجح بالصدفة. محرك PG "
-"يجتازها: %(resultado)s، في الاختبارات الأولية. هنا أريك كيف يعمل."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "محرك PG (نسخة محسنة)"
@@ -3723,3 +3704,28 @@ msgstr "افتح العرض التجريبي"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 من أصل 30 فريقا، من الساحل إلى الساحل."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"ولدت Koza-TTP كأطروحتي في ITAM. لم تمر التجربة الأولى بالصدفة. الخوارزمية "
+"الأحدث أفضل: %(resultado)s. هنا أريك كيف تعمل."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "شاهد الاختبار مع موسم 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "خوارزمية أحدث"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "مع موسم 2023: %(oficial)s. أيضا %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "رحلة أقل بنسبة 26٪ من تقويم البدء العشوائي"

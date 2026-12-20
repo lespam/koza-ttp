@@ -1003,10 +1003,6 @@ msgid "Preliminar"
 msgstr "เบื้องต้น"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "เครื่องยนต์ที่ได้รับการปรับปรุง"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "กําลังทบทวน"
 
@@ -1102,11 +1098,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "ดูผลลัพธ์ของแต่ละการปล่อย"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "จากการทดสอบ: %(resultado)s, ใน %(corridas)s ครั้งกับ %(equipos)s ทีม"
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3117,16 +3108,6 @@ msgstr ""
 "เครื่องยนต์ GP จะชนะการสุ่ม: %(resultado)s, ในการทดสอบเบื้องต้น "
 "(%(corridas)s รอบ, %(equipos)s ทีม)"
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP เกิดขึ้นจากวิทยานิพนธ์ของผมที่ ITAM "
-"นักบินคนแรกไม่ได้ผ่านโดยบังเอิญเครื่องยนต์ PG ผ่านการทดสอบเบื้องต้นได้: "
-"%(resultado)sที่นี่ผมจะแสดงให้คุณเห็นว่ามันทํางานอย่างไร"
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "เครื่องยนต์ PG (เวอร์ชันปรับปรุง)"
@@ -3737,3 +3718,29 @@ msgstr "เปิดเดโม"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 จาก 30 ทีม จากฝั่งหนึ่งถึงอีกฝั่งหนึ่ง"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP เกิดขึ้นจากวิทยานิพนธ์ของผมที่ ITAM "
+"ตอนนําร่องครั้งแรกไม่ได้ผ่านโดยบังเอิญอัลกอริทึมใหม่ดีกว่า: "
+"%(resultado)sที่นี่ผมจะแสดงให้คุณเห็นว่ามันทํางานอย่างไร"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "รับชมการทดสอบกับฤดูกาล 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "อัลกอริทึมใหม่"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "สําหรับฤดูกาล 2023: %(oficial)sและ%(azar)s"
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "เดินทางน้อยกว่าปฏิทินเริ่มต้นแบบสุ่มถึง 26%"

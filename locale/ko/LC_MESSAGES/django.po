@@ -963,10 +963,6 @@ msgid "Preliminar"
 msgstr "예비"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "개선된 엔진"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "리뷰 중"
 
@@ -1055,11 +1051,6 @@ msgstr "학교 과제라면 그게 장점이에요: 기준선과 측정할 수 �
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "각 릴리스의 결과를 확인하세요"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "테스트에서는 %(resultado)s, %(equipos)s 팀과 함께 %(corridas)s 번 플레이했습니다."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -2979,15 +2970,6 @@ msgid ""
 msgstr ""
 "GP 엔진은 예비 테스트(%(corridas)s 주행, %(equipos)s팀)에서 랜덤 팀을 %(resultado)s이깁니다."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP는 ITAM에서의 제 논문으로 탄생했습니다. 그 첫 번째 파일럿이 우연히 통과한 것이 아닙니다. PG 엔진은 예비 시험에서"
-" %(resultado)s통과했습니다. 여기서는 어떻게 작동하는지 보여드릴게요."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG 엔진 (개선된 버전)"
@@ -3579,3 +3561,28 @@ msgstr "데모를 여세요"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "30개 팀 중 10개가 전국 전역에서 출발합니다."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP는 ITAM에서 제 논문으로 탄생했습니다. 첫 번째 파일럿은 우연히 통과한 것이 아닙니다. 최신 알고리즘이 더 낫습니다: "
+"%(resultado)s. 여기서 어떻게 작동하는지 보여드릴게요."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "2023 시즌 테스트 영상을 시청하세요"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "더 새로운 알고리즘"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "2023 시즌과 함께: %(oficial)s. 또한 %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "랜덤 시작 캘린더보다 26% 적은 이동"

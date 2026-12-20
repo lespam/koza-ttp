@@ -1039,10 +1039,6 @@ msgid "Preliminar"
 msgstr "Okokuqala"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Injini ethuthukisiwe"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Ukubuyekezwa"
 
@@ -1141,12 +1137,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Bheka imiphumela yokukhishwa ngakunye"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Ekuhlolweni: %(resultado)s, ku- %(corridas)s egijima namaqembu %(equipos)s ."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3246,16 +3236,6 @@ msgstr ""
 "Injini ye-GP ishaya ngokungahleliwe: %(resultado)s, ezivivinyweni zokuqala "
 "(%(corridas)s runs, %(equipos)s amaqembu)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"I-Koza-TTP yazalwa njengethisisi yami e-ITAM. Lowo mshayeli wokuqala "
-"akazange adlule ngengozi. Injini ye-PG iyadlula: %(resultado)s, "
-"ezivivinyweni zokuqala. Lapha ngikukhombisa ukuthi isebenza kanjani."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "Injini ye-PG (inguqulo ethuthukisiwe)"
@@ -3894,3 +3874,29 @@ msgstr "Vula idemo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "Amaqembu ayi-10 kwangama-30, ukusuka ogwini kuya ogwini."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"I-Koza-TTP yazalwa njengethisisi yami e-ITAM. Lowo mshayeli wokuqala "
+"akazange adlule ngengozi. I-algorithm entsha ingcono: %(resultado)s. Lapha "
+"ngikukhombisa ukuthi isebenza kanjani."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Bheka isivivinyo sesizini ka-2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "I-algorithm entsha"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Ngesizini ka-2023: %(oficial)sFuthi %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "Ukuhamba okungaphansi kwe-26% kunekhalenda lokuqala okungahleliwe"

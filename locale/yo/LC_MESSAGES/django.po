@@ -1013,10 +1013,6 @@ msgid "Preliminar"
 msgstr "Iṣaaju"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Ilọsiwaju engine"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Ni Atunwo"
 
@@ -1114,13 +1110,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Wo awọn abajade ti imudojuiwọn kọọkan."
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Ni idanwo: %(resultado)s, ni %(corridas)s gbalaye pẹlu awọn ẹgbẹ %(equipos)s"
-" ."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3164,16 +3153,6 @@ msgstr ""
 "Awọn GP engine ko lu laileto: %(resultado)s, ni iṣaaju igbeyewo "
 "(%(corridas)s runs, %(equipos)s egbe)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP ni a bi iwe-ẹkọ mi ni ITAM. Awakọ akọkọ yẹn ko kọja nipasẹ "
-"airotẹlẹ. Ẹrọ PG kọja rẹ: %(resultado)s, ni awọn idanwo akọkọ. Nibi Mo fihan"
-" ọ bi o ṣe n ṣiṣẹ."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG engine (ti o dara julọ)"
@@ -3794,3 +3773,29 @@ msgstr "Ṣí àdéhùn náà"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 ninu awọn ẹgbẹ 30, lati etikun si etikun."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP ni a bi iwe-ẹkọ mi ni ITAM. Awakọ akọkọ yẹn ko kọja nipasẹ "
+"airotẹlẹ. Algorithm tuntun dara julọ: %(resultado)s. Nibi Mo fihan ọ bi o ṣe"
+" n ṣiṣẹ."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Wo idanwo pẹlu akoko 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algorithm tuntun"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Pẹlu akoko 2023: %(oficial)sTun %(azar)s"
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% kere si irin-ajo ju kalẹnda ibẹrẹ laileto lọ"

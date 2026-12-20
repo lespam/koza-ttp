@@ -1028,10 +1028,6 @@ msgid "Preliminar"
 msgstr "Preliminar"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Motor îmbunătățit"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "În recapitulare"
 
@@ -1130,12 +1126,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Vezi rezultatele fiecărei versiuni"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"În testare: %(resultado)s, în %(corridas)s rulează cu %(equipos)s echipe."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3196,16 +3186,6 @@ msgstr ""
 "Motorul GP învinge random: %(resultado)s, în testele preliminare "
 "(%(corridas)s run-uri, %(equipos)s echipe)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP s-a născut ca teza mea la ITAM. Primul pilot nu a trecut din "
-"întâmplare. Motorul PG chiar o trece: %(resultado)s, în testele preliminare."
-" Aici îți arăt cum funcționează."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "Motor PG (versiune îmbunătățită)"
@@ -3838,3 +3818,29 @@ msgstr "Deschide demo-ul"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 din cele 30 de echipe, de la o coastă la alta."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP s-a născut ca teza mea la ITAM. Primul pilot nu a trecut din "
+"întâmplare. Algoritmul mai nou este mai bun: %(resultado)s. Aici îți arăt "
+"cum funcționează."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Urmăriți testul cu sezonul 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algoritm mai nou"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Cu sezonul 2023: %(oficial)s. De asemenea %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "Cu 26% mai puține călătorii decât calendarul de start aleatoriu"

@@ -1019,10 +1019,6 @@ msgid "Preliminar"
 msgstr "Sơ bộ"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Động cơ được cải tiến"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Đang xem xét"
 
@@ -1120,13 +1116,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Xem kết quả của mỗi lần phát hành"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Trong thử nghiệm: %(resultado)s, trong %(corridas)s lần chạy với %(equipos)s"
-" đội."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3175,16 +3164,6 @@ msgstr ""
 "Công cụ GP vượt trội hơn ngẫu nhiên: %(resultado)s, trong các bài kiểm tra "
 "sơ bộ (%(corridas)s lần chơi, %(equipos)s đội)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP ra đời như luận văn của tôi tại ITAM. Thử nghiệm đầu tiên đó không "
-"phải là may rủi. Động cơ PG thì vượt qua: %(resultado)s, trong các bài kiểm "
-"tra sơ bộ. Ở đây tôi sẽ cho bạn thấy cách nó hoạt động."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "Động cơ PG (phiên bản cải tiến)"
@@ -3811,3 +3790,29 @@ msgstr "Mở bản demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 trong số 30 đội, từ bờ này sang bờ kia."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP ra đời như luận văn của tôi tại ITAM. Thí điểm đầu tiên đó không "
+"phải ngẫu nhiên. Thuật toán mới tốt hơn: %(resultado)s. Ở đây tôi sẽ cho bạn"
+" thấy cách nó hoạt động."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Xem bài kiểm tra với mùa giải 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Thuật toán mới hơn"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Với mùa giải 2023: %(oficial)s. Cũng %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "Ít đi lại hơn 26% so với lịch xuất phát ngẫu nhiên"

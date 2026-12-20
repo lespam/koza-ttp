@@ -1049,10 +1049,6 @@ msgid "Preliminar"
 msgstr "Paunang"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Pinahusay na makina"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Sa Pagsusuri"
 
@@ -1153,13 +1149,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Tingnan ang mga resulta ng bawat release"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Sa testing: %(resultado)s, sa %(corridas)s ay tumatakbo kasama ang "
-"%(equipos)s teams."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3257,16 +3246,6 @@ msgstr ""
 "Tinalo ng GP engine ang random: %(resultado)s, sa preliminary tests "
 "(%(corridas)s runs, %(equipos)s teams)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Ipinanganak ang Koza-TTP bilang thesis ko sa ITAM. Hindi basta-basta pumasa "
-"ang unang piloto. Pumasa ang PG engine: %(resultado)s, sa preliminary tests."
-" Dito ko ipapakita kung paano ito gumagana."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG engine (pinahusay na bersyon)"
@@ -3900,3 +3879,29 @@ msgstr "Buksan ang demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 sa 30 koponan, mula baybayin hanggang baybayin."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Ipinanganak ang Koza-TTP bilang aking tesis sa ITAM. Ang unang pilot na iyon"
+" ay hindi dumaan nang basta-basta. Mas maganda ang mas bagong algorithm: "
+"%(resultado)s. Ipinapakita ko sa iyo kung paano ito gumagana."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Panoorin ang pagsubok para sa season ng 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Mas bagong algorithm"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Sa 2023 season: %(oficial)s. Pati %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% mas kaunting paglalakbay kaysa sa random start calendar"

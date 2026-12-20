@@ -1045,10 +1045,6 @@ msgid "Preliminar"
 msgstr "Preliminar"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Kisbuuts'o' mejorado"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Tu revisión"
 
@@ -1151,13 +1147,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Wil ya'ala'al máaxo'ob máano'ob Amal versión"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Ti' pruebas: %(resultado)s, ti' %(corridas)s ku ejecuta yéetel nu'ukulo'ob "
-"%(equipos)s ."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3251,16 +3240,6 @@ msgstr ""
 "Le kisbuuts'o' GP je'el vence ti' le k'a'atik: %(resultado)s, ti' pruebas "
 "preliminares (%(corridas)s ejecuciones, %(equipos)s nu'ukulil)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP síijil bey in tesis ti' ITAM. Le yáax piloto ma' úuch tumen "
-"casualidad. Le kisbuuts'o' PG je'el u máan: %(resultado)s, ti' pruebas "
-"preliminares. Way teech we'esik bix u meyaj."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "PG kisbuuts'o' (versión mejorada)"
@@ -3897,3 +3876,30 @@ msgstr "Je'ebeke' le demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 ti' le 30 nu'ukulilo'ob, k'a'ax k'a'nabo'."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP síijil bey in tesis ITAM. Le yáax piloto ma' úuch tumen casualidad."
+" Le túumben algoritmo asab utsil: %(resultado)s. Way teech we'esik bix u "
+"meyaj."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Wil le prueba yéetel u k'iinil 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Algoritmo asab túumben"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Yéetel u k'iinil 2023: %(oficial)s. Xan %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr ""
+"26 ti chúumuk menos viajes u le calendario Chúunul u béeytal in k'a'atik"

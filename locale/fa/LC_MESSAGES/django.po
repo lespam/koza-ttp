@@ -1019,10 +1019,6 @@ msgid "Preliminar"
 msgstr "مقدماتی"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "موتور بهبود یافته"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "در بررسی"
 
@@ -1117,11 +1113,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "نتایج هر انتشار را مشاهده کنید"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr "در تست: %(resultado)sو در اجرای %(corridas)s با %(equipos)s تیم."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3147,16 +3138,6 @@ msgstr ""
 "موتور GP در تست های مقدماتی (%(corridas)s دویدن، %(equipos)s تیم) را شکست می"
 " دهد: %(resultado)sرا شکست می دهد."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Koza-TTP به عنوان پایان نامه من در ITAM متولد شد. آن خلبان اول به طور تصادفی"
-" قبول نشد. موتور PG در آزمایش های اولیه %(resultado)sقبول می شود. اینجا به "
-"شما نشان می دهم چگونه کار می کند."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "موتور PG (نسخه بهبود یافته)"
@@ -3778,3 +3759,29 @@ msgstr "دمو را باز کنید"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "۱۰ تیم از ۳۰ تیم، از ساحل تا ساحل."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Koza-TTP به عنوان پایان نامه من در ITAM متولد شد. آن پایلوت اول تصادفی نبود."
+" الگوریتم جدیدتر بهتر است: %(resultado)s. اینجا به شما نشان می دهم چگونه کار"
+" می کند."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "تست فصل ۲۰۲۳ را تماشا کنید"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "الگوریتم جدیدتر"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "با فصل ۲۰۲۳: %(oficial)s. همچنین %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "۲۶٪ سفر کمتر از تقویم شروع تصادفی"

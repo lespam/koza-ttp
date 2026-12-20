@@ -1042,10 +1042,6 @@ msgid "Preliminar"
 msgstr "Προκαταρκτικά"
 
 #: tesis/templates/tesis/inicio.html
-msgid "Motor mejorado"
-msgstr "Βελτιωμένος κινητήρας"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Σε ανασκόπηση"
 
@@ -1146,12 +1142,6 @@ msgstr ""
 #: tesis/templates/tesis/dashboard.html
 msgid "Ver los resultados de cada versión"
 msgstr "Δείτε τα αποτελέσματα κάθε έκδοσης"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
-msgstr ""
-"Σε δοκιμές: %(resultado)s, σε %(corridas)s τρεξίματα με %(equipos)s ομάδες."
 
 #: project/estado_motor.py
 msgid "Versión de la tesis (2026)"
@@ -3237,16 +3227,6 @@ msgstr ""
 "Ο κινητήρας GP ξεπερνά το random: %(resultado)s, στις προκαταρκτικές δοκιμές"
 " (%(corridas)s προσπάθειες, %(equipos)s ομάδες)."
 
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
-"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
-" te muestro cómo funciona."
-msgstr ""
-"Το Koza-TTP γεννήθηκε ως η διπλωματική μου εργασία στο ITAM. Αυτός ο πρώτος "
-"πιλότος δεν πέρασε τυχαία. Ο κινητήρας PG το περνάει: %(resultado)s, στις "
-"προκαταρκτικές δοκιμές. Εδώ σας δείχνω πώς λειτουργεί."
-
 #: project/estado_motor.py
 msgid "Motor PG (versión mejorada)"
 msgstr "Κινητήρας PG (βελτιωμένη έκδοση)"
@@ -3880,3 +3860,29 @@ msgstr "Ανοίξτε το demo"
 #: tesis/torneos.py
 msgid "10 de los 30 equipos, de costa a costa."
 msgstr "10 από τις 30 ομάδες, από ακτή σε ακτή."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El algoritmo más nuevo sí es mejor: %(resultado)s. Aquí te muestro "
+"cómo funciona."
+msgstr ""
+"Το Koza-TTP γεννήθηκε ως η διατριβή μου στο ITAM. Αυτό το πρώτο πιλοτικό δεν"
+" πέρασε τυχαία. Ο νεότερος αλγόριθμος είναι καλύτερος: %(resultado)s. Εδώ "
+"σας δείχνω πώς λειτουργεί."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Ver la prueba con la temporada 2023"
+msgstr "Παρακολουθήστε το τεστ με τη σεζόν 2023"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Algoritmo más nuevo"
+msgstr "Νεότερος αλγόριθμος"
+
+#: tesis/templates/tesis/inicio.html
+msgid "Con la temporada 2023: %(oficial)s. También %(azar)s."
+msgstr "Με τη σεζόν 2023: %(oficial)s. Επίσης %(azar)s."
+
+#: project/estado_motor.py
+msgid "26 % menos viaje que el calendario al azar del inicio"
+msgstr "26% λιγότερα ταξίδια σε σχέση με το ημερολόγιο τυχαίας έναρξης"
