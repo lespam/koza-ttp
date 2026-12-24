@@ -56,18 +56,6 @@ msgid "Resultados de optimización"
 msgstr "Imiphumela yokuthuthukisa"
 
 #: tesis/templates/tesis/dashboard.html
-msgid "Haz clic en el árbol para expandir"
-msgstr "Chofoza isihlahla ukunweba"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Costo de viaje total:"
-msgstr "Izindleko Eziphelele Zokuhamba:"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Violaciones de reglas:"
-msgstr "Ukwephulwa komthetho:"
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Ejecutar optimización"
 msgstr "Sebenzisa ukwenza kahle"
 
@@ -117,18 +105,6 @@ msgid "Estado"
 msgstr "Isimo"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Distancia total (30 equipos)"
-msgstr "Ibanga eliphelele (amaqembu angama-30)"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "¿Supera al azar?"
-msgstr "Ngabe ishaya ngokungahleliwe?"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Tesis (2026)"
-msgstr "Ithisisi (2026)"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Congelada"
 msgstr "Frozen"
 
@@ -137,32 +113,12 @@ msgid "No"
 msgstr "Cha"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Versión mejorada"
-msgstr "Inguqulo ethuthukisiwe"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "En desarrollo"
-msgstr "Ekuthuthukisweni"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Sin resultados todavía"
-msgstr "Ayikho imiphumela okwamanje"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Por medir"
-msgstr "Ukulinganiswa"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Registro de avances"
 msgstr "Irekhodi Lenqubekela Phambili"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Del más reciente al más antiguo."
 msgstr "Kusukela kwabamuva kuya kwabadala kunabo bonke."
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Planeado"
-msgstr "Kuhleliwe"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Operadores contextuales para el motor"
@@ -195,24 +151,8 @@ msgid "3 de noviembre de 2026"
 msgstr "Novemba 3, 2026"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "En curso"
-msgstr "Kuyaqhubeka"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Diagnóstico del motor"
 msgstr "Ukuxilongwa kwenjini"
-
-#: documentacion/templates/documentacion/avances.html
-msgid ""
-"Revisión del código para confirmar por qué la PG no supera al azar. El cruce"
-" y la mutación rompen la viabilidad de los calendarios, y los pesos de la "
-"aptitud hacen que los hijos pierdan contra los padres de la generación "
-"inicial."
-msgstr ""
-"Ukubuyekezwa kwekhodi ukuqinisekisa ukuthi kungani i-PG ingadluli ithuba. "
-"I-Crossover nokuguqulwa kwephula ukusebenza kwamakhalenda, futhi isisindo "
-"sokuqina kubangela ukuthi inzalo ilahlekelwe kubazali besizukulwane "
-"sokuqala."
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Hecho"
@@ -389,8 +329,8 @@ msgid ""
 "visitante) y <code>obtener_calendario</code>, que une dos listas de juegos."
 msgstr ""
 "<strong>Ukumelwa:</strong> Ikhalenda ngalinye liyisihlahla. Ama-node ayo "
-"yimisebenzi efana <code>crear_juego</code> (usuku, iqembu lasekhaya, iqembu "
-"elikude) kanye <code>obtener_calendario</code>ne-, ejoyina uhlu olubili "
+"ayimisebenzi efana <code>crear_juego</code> (usuku, iqembu lasekhaya, iqembu"
+" elikude) kanye <code>obtener_calendario</code>ne-, ejoyina uhlu olubili "
 "lwemidlalo."
 
 #: documentacion/templates/documentacion/historico.html
@@ -661,10 +601,6 @@ msgstr ""
 "iqembu ngalinye lihamba kangakanani."
 
 #: tesis/templates/tesis/dashboard.html
-msgid "Demo · Viaje justo entre equipos"
-msgstr "Demo · Ukuhamba okulungile phakathi kwamaqembu"
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Genera un calendario y"
 msgstr "Yakha ikhalenda futhi"
 
@@ -678,6 +614,9 @@ msgid ""
 "parejo. ¿Quieres tus propios equipos? Usa la <a href=\"%(guia)s\">guía de 5 "
 "pasos</a>."
 msgstr ""
+"I-AI (uhlelo lwezakhi zofuzo) ibheka amashejuli lapho ukuhamba kufushane "
+"futhi kulingana. Ufuna amaqembu akho? Sebenzisa <a "
+"href=\"%(guia)s\">umhlahlandlela wezinyathelo ezi-5</a>."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Todavía no hay ninguna configuración"
@@ -712,22 +651,8 @@ msgid "Tarda unos segundos."
 msgstr "Kuthatha imizuzwana embalwa."
 
 #: tesis/templates/tesis/dashboard.html
-msgid ""
-"<strong>Ojo:</strong> la versión de la tesis no le ganó a un calendario al "
-"azar. El motor nuevo sí, en pruebas preliminares. Para un proyecto escolar, "
-"eso es una ventaja: tienes una línea base y una mejora que puedes medir."
-msgstr ""
-"<strong>Qaphela:</strong> inguqulo ye-thesis ayizange ishaye ikhalenda "
-"elingahleliwe. Injini entsha yenzile, ezivivinyweni zokuqala. Ngephrojekthi "
-"yesikole, lokho kuyinzuzo: unesisekelo kanye nokuthuthuka ongakulinganisa."
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Calendario: %(torneo)s"
 msgstr "Isheduli: %(torneo)s"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Configuración %(id)s"
-msgstr "Ukumiswa %(id)s"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Para presentarlo a tu equipo"
@@ -804,14 +729,6 @@ msgstr "Yisebenzise kukhompyutha yakho"
 #: tesis/templates/tesis/dashboard.html
 msgid "Pídele ayuda a tu asistente de IA"
 msgstr "Cela umsizi wakho we-AI ukuze akusize"
-
-#: tesis/templates/tesis/dashboard.html
-msgid ""
-"Copia esta pregunta y pégala en el asistente que uses, junto con el archivo "
-"programa_genetico/programagenetico.py."
-msgstr ""
-"Kopisha lo mbuzo bese unamathisela kwiseluleki osisebenzisayo, kanye "
-"nefayela le-programa_genetico/programagenetico.py."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
@@ -939,7 +856,7 @@ msgstr "Ungasebenzisa amathuluzi akhona noma ungeze entsha."
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Ver los últimos equipos registrados"
-msgstr "Buka Amaqembu Akamuva Abhalisiwe"
+msgstr "Buka amaqembu akamuva abhalisiwe"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar un equipo"
@@ -947,7 +864,7 @@ msgstr "Engeza ithimba"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar equipo"
-msgstr "Engeza imishini"
+msgstr "Engeza ithimba"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Seguir al paso 2: liga"
@@ -955,7 +872,7 @@ msgstr "Qhubeka Isinyathelo 2: Iligi"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Necesitas al menos 2 equipos para seguir."
-msgstr "Udinga okungenani amaqembu ama-2 ukulandela."
+msgstr "Udinga okungenani amaqembu ama-2 ukuze uqhubeke."
 
 #: tesis/templates/tesis/guia/inicio.html
 msgid "Guía: del registro al calendario"
@@ -1027,7 +944,7 @@ msgid ""
 "El torneo usa los equipos de la liga «%(liga)s». Los juegos se programan de "
 "lunes a jueves y los sábados, entre el primer y el último día."
 msgstr ""
-"Lo mqhudelwano usebenzisa amaqembu eligi \"%(liga)s\". Imidlalo ihlelelwe "
+"Lo mqhudelwano usebenzisa amaqembu \"%(liga)sleague\". Imidlalo ihlelelwe "
 "kusukela ngoMsombuluko kuya kuLwesine nangoMgqibelo, phakathi kosuku "
 "lokuqala nokugcina."
 
@@ -1040,34 +957,8 @@ msgid "Programación genética para calendarios de béisbol"
 msgstr "Uhlelo lwezakhi zofuzo lwamakhalenda e-baseball"
 
 #: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP: la tesis de Leslie Dickinson (ITAM) sobre programación genética "
-"para calendarios de béisbol, con su resultado honesto y el motor mejorado."
-msgstr ""
-"I-Koza-TTP: Ithisisi kaLeslie Dickinson (ITAM) ngezinhlelo zofuzo "
-"zamakhalenda e-baseball, ngomphumela wayo othembekile nenjini ethuthukisiwe."
-
-#: tesis/templates/tesis/inicio.html
 msgid "Tesis ITAM · Programación genética · Béisbol"
 msgstr "ITAM Thesis · Genetic Programming · Baseball"
-
-#: tesis/templates/tesis/inicio.html
-msgid "Mi tesis dijo la verdad:"
-msgstr "I-thesis yami yakhuluma iqiniso:"
-
-#: tesis/templates/tesis/inicio.html
-msgid "el algoritmo no le ganó al azar."
-msgstr "I-algorithm ayizange imshaye ngokungahleliwe."
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP retoma esa tesis para hacer calendarios de temporadas de béisbol "
-"con programación genética. Aquí verás qué falló, por qué, y cómo lo estoy "
-"corrigiendo en público."
-msgstr ""
-"I-Koza-TTP ithatha leyo thiyori ukwenza amakhalenda wesizini ye-baseball "
-"ngohlelo lwezakhi zofuzo. Lapha uzobona ukuthi yini engahambanga kahle, "
-"kungani, nokuthi ngiyilungisa kanjani esidlangalaleni."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Ingeniería en Computación, ITAM"
@@ -1084,14 +975,6 @@ msgstr "Amaminithi we-2"
 #: tesis/templates/tesis/inicio.html
 msgid "Entender la idea"
 msgstr "Ukuqonda umqondo"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Qué es la programación genética y por qué un calendario de béisbol es un "
-"problema difícil."
-msgstr ""
-"Kuyini uhlelo lwezakhi zofuzo nokuthi kungani ikhalenda le-baseball "
-"liyinkinga enzima?"
 
 #: tesis/templates/tesis/inicio.html
 msgid "Empezar aquí"
@@ -1160,10 +1043,6 @@ msgid "Motor mejorado"
 msgstr "Injini ethuthukisiwe"
 
 #: tesis/templates/tesis/inicio.html
-msgid "En pruebas: 31 %% menos distancia en 3 corridas."
-msgstr "Ezivivinyweni: 31%% ibanga elingaphansi 3 runs."
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Ukubuyekezwa"
 
@@ -1174,3 +1053,2720 @@ msgstr "Ukuhumusha"
 #: tesis/templates/tesis/inicio.html
 msgid "Automáticas, incluidas maya y otomí. Puedes corregirlas."
 msgstr "Ngokuzenzakalelayo, kufaka phakathi uMaya no-Otomí. Ungazilungisa."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Frente a la búsqueda aleatoria"
+msgstr "Ngokumelene nokusesha okungahleliwe"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "¿Es mejor que elegir al azar?"
+msgstr "Ingabe kungcono kunokukhetha ngokungahleliwe?"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "En pruebas"
+msgstr "Ekuhlolweni"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "%(resultado)s, en %(corridas)s corridas con %(equipos)s equipos"
+msgstr "%(resultado)s, in %(corridas)s runs with %(equipos)s teams"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Sí, en pruebas preliminares"
+msgstr "Yebo, ekuhlolweni kwangaphambili"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"La demo todavía usa la versión de la tesis. El motor mejorado se comparó con"
+" una búsqueda aleatoria que revisa el mismo número de calendarios."
+msgstr ""
+"I-demo isasebenzisa inguqulo ye-thesis. Injini ethuthukisiwe iqhathaniswa "
+"nokusesha okungahleliwe okubuyekeza inani elifanayo lamakhalenda."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "8 de noviembre de 2026"
+msgstr "Novemba 8, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Motor por bloques"
+msgstr "Block motor"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Cada parte del calendario (división, liga e interliga) se arma con bloques "
+"en los que todos juegan contra todos. Así las reglas de MLB se cumplen "
+"siempre. La programación genética elige y ordena los bloques para reducir el"
+" viaje."
+msgstr ""
+"Ingxenye ngayinye yesheduli (ukuhlukana, iligi kanye ne-interleague) yakhiwa"
+" ngamabhlogo lapho wonke umuntu edlala khona ngokumelene nawo wonke umuntu. "
+"Ngakho-ke, imithetho ye-MLB ilandelwa njalo. Uhlelo lwezakhi zofuzo lukhetha"
+" futhi luyale amabhlogo ukunciphisa ukuhamba."
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Resultado preliminar: %(resultado)s, en %(corridas)s corridas con "
+"%(equipos)s equipos."
+msgstr ""
+"Umphumela wokuqala: %(resultado)s, ku- %(corridas)s egijima namaqembu "
+"%(equipos)s ."
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Revisión del código para confirmar por qué la PG no fue mejor que elegir "
+"calendarios al azar. El cruce y la mutación rompen la viabilidad de los "
+"calendarios, y los pesos de la aptitud hacen que los hijos pierdan contra "
+"los padres de la generación inicial."
+msgstr ""
+"Ukubuyekezwa kwekhodi ukuqinisekisa ukuthi kungani i-PG ibingekho ngcono "
+"kunokukhetha amakhalenda ngokungahleliwe. I-Crossover nokuguqulwa kwephula "
+"ukusebenza kwamakhalenda, futhi izisindo zokuqina kubangela ukuthi izingane "
+"zilahlekelwe ngabazali besizukulwane sokuqala."
+
+#: documentacion/templates/documentacion/base.html
+msgid "Modo claro"
+msgstr "Indlela ecacile"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Motor: %(motor_demo)s"
+msgstr "Injini: %(motor_demo)s"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Para un proyecto escolar, eso es una ventaja: tienes una línea base y una "
+"mejora que puedes medir."
+msgstr ""
+"Ngephrojekthi yesikole, lokho kuyi-plus: unesisekelo kanye nokuthuthuka "
+"ongakulinganisa."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver los resultados de cada versión"
+msgstr "Bheka imiphumela yokukhishwa ngakunye"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
+msgstr ""
+"Ekuhlolweni: %(resultado)s, ku- %(corridas)s egijima namaqembu %(equipos)s ."
+
+#: project/estado_motor.py
+msgid "Versión de la tesis (2026)"
+msgstr "Inguqulo ye-thesis (2026)"
+
+#: project/estado_motor.py
+msgid "19.5 % más distancia que elegir calendarios al azar"
+msgstr "Ibanga elingu-19.5% ngaphezulu kokukhetha amakhalenda angahleliwe"
+
+#: project/estado_motor.py
+msgid "13 % menos viaje que elegir calendarios al azar"
+msgstr "Ukuhamba okungu-13% okungaphansi kokukhetha amakhalenda angahleliwe"
+
+#: tesis/guia.py
+msgid "Abreviatura (por ejemplo, SEA)"
+msgstr "Isifinyezo (isib. SEA)"
+
+#: tesis/guia.py
+msgid "Nombre del equipo"
+msgstr "Igama leqembu"
+
+#: tesis/guia.py
+msgid "Ciudad"
+msgstr "Idolobha"
+
+#: tesis/guia.py
+msgid "Latitud del estadio"
+msgstr "I-Stadium Latitude"
+
+#: tesis/guia.py
+msgid "Longitud del estadio"
+msgstr "Ubude benkundla"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: 47.59"
+msgstr "Ngama-decimal degrees. Isibonelo: 47.59"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: -122.33"
+msgstr "Ngama-decimal degrees. Isibonelo: -122.33"
+
+#: tesis/guia.py
+msgid "Equipos de la liga"
+msgstr "Amaqembu e-League"
+
+#: tesis/guia.py
+msgid "Nombre de la liga"
+msgstr "Igama leligi"
+
+#: tesis/guia.py
+msgid "Elige al menos 2 equipos."
+msgstr "Khetha okungenani amaqembu ama-2."
+
+#: tesis/guia.py
+msgid "Nombre del torneo"
+msgstr "Igama lomqhudelwano"
+
+#: tesis/guia.py
+msgid "Primer día"
+msgstr "Usuku lokuqala"
+
+#: tesis/guia.py
+msgid "Último día"
+msgstr "Usuku lokugcina"
+
+#: tesis/guia.py
+msgid "Juegos por serie"
+msgstr "Imidlalo ngochungechunge"
+
+#: tesis/guia.py
+msgid "Series por equipo"
+msgstr "Uchungechunge ngeqembu ngalinye"
+
+#: tesis/guia.py
+msgid "El último día debe ser igual o posterior al primero."
+msgstr "Usuku lokugcina kufanele lube lufana noma ngemuva kosuku lokuqala."
+
+#: tesis/guia.py
+msgid "Debe ser 1 o más."
+msgstr "Kufanele kube ngu-1 noma ngaphezulu."
+
+#: tesis/guia.py
+msgid "Nombre de la configuración"
+msgstr "Igama lokumiswa"
+
+#: tesis/guia.py
+msgid "Tamaño de la población"
+msgstr "Usayizi wabantu"
+
+#: tesis/guia.py
+msgid "Número de generaciones"
+msgstr "Inani lezizukulwane"
+
+#: tesis/guia.py
+msgid "Probabilidad de cruce (0 a 1)"
+msgstr "Amathuba okuwela (0 kuya ku-1)"
+
+#: tesis/guia.py
+msgid "Probabilidad de mutación (0 a 1)"
+msgstr "Amathuba okuguqulwa (0 kuya ku-1)"
+
+#: tesis/guia.py
+msgid "Debe estar entre 0 y 1."
+msgstr "Kufanele kube phakathi kuka-0 no-1."
+
+#: tesis/guia.py
+msgid "Equipos"
+msgstr "Amaqembu"
+
+#: tesis/guia.py
+msgid "Liga"
+msgstr "Iligi"
+
+#: tesis/guia.py
+msgid "Torneo"
+msgstr "Umqhudelwano"
+
+#: tesis/guia.py
+msgid "Configuración"
+msgstr "Izimiso"
+
+#: tesis/guia.py
+msgid "Calendario"
+msgstr "Ikhalenda"
+
+#: tesis/guia.py
+msgid "Primero completa este paso."
+msgstr "Qedela lesi sinyathelo kuqala."
+
+#: tesis/guia.py
+msgid "Equipo agregado."
+msgstr "Iqembu lanezela."
+
+#: tesis/guia.py
+msgid "Juegos generados."
+msgstr "Imidlalo ekhiqizwayo."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "14 de noviembre de 2026"
+msgstr "Novemba 14, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Algoritmo por turnos: le gana al calendario oficial de MLB 2023"
+msgstr ""
+"I-algorithm esekwe ekujikeni: ishaya uhlelo olusemthethweni lwe-MLB 2023"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Quitamos la regla de que los 30 equipos jueguen series de 3 días al mismo "
+"tiempo. Con series de 2, 3 y 4 juegos y descansos, el mejor algoritmo viaja "
+"1.57 millones de km. El calendario oficial viaja 1.74 millones. Los dos "
+"cumplen las mismas reglas de realismo."
+msgstr ""
+"Sikhiphe umthetho wokuthi wonke amaqembu angama-30 adlale uchungechunge "
+"lwezinsuku ezi-3 ngasikhathi sinye. Ngochungechunge lwemidlalo engu-2, 3 "
+"no-4 namakhefu, i-algorithm engcono kakhulu ihamba amakhilomitha ayizigidi "
+"eziyi-1.57. Ikhalenda elisemthethweni lihamba izigidi eziyi-1.74. Bobabili "
+"bahlangabezana nemithetho efanayo ye-realism."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la investigación actual, con diagramas animados"
+msgstr "Buka ucwaningo lwamanje, ngemidwebo ye-animated"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "12 de noviembre de 2026"
+msgstr "Novemba 12, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "La demo muestra la temporada 2023 real"
+msgstr "I-demo ikhombisa isizini yangempela ka-2023"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Puedes ver el calendario real de las Grandes Ligas de 2023 sin esperar a que"
+" corra el motor."
+msgstr ""
+"Ungabona uhlelo lwangempela lwe-2023 Major League Baseball ngaphandle "
+"kokulinda injini ukuthi isebenze."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la temporada 2023"
+msgstr "Buka isizini ka-2023"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "9 de noviembre de 2026"
+msgstr "Novemba 9, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Historia paso a paso"
+msgstr "Indaba yesinyathelo ngesinyathelo"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Una explicación con el mapa de los 30 estadios, los árboles y la evolución, "
+"paso por paso."
+msgstr ""
+"Incazelo ngemephu yezigaba ezingama-30, izihlahla nokuziphendukela kwemvelo,"
+" isinyathelo ngesinyathelo."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Leer la historia"
+msgstr "Funda indaba"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Segunda auditoría de la experiencia"
+msgstr "Ukuhlolwa kwesibili kokuhlangenwe nakho"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Se repitió la revisión de accesibilidad, usabilidad e interacción humano-IA."
+" De los 28 puntos de la primera, 13 quedaron resueltos. La mayoría de los "
+"puntos nuevos ya se corrigieron."
+msgstr ""
+"Ukubuyekezwa kokufinyeleleka, ukusebenziseka nokusebenzisana komuntu-AI "
+"kwaphindwa. Kumaphuzu angama-28 kowokuqala, ayi-13 axazululiwe. Iningi "
+"lamaphuzu amasha asevele alungisiwe."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Se hizo con el motor por series y después con el motor por bloques."
+msgstr "Wathola injini ochungechungeni bese ephethe amabhlogo enjini."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "5 de noviembre de 2026"
+msgstr "Novemba 5, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Abrir la guía de 5 pasos"
+msgstr "Vula umhlahlandlela wezinyathelo ezi-5"
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Programación genética para hacer calendarios de béisbol. La tesis de Leslie "
+"Dickinson (ITAM), con resultados honestos."
+msgstr ""
+"Uhlelo lwezakhi zofuzo ukwenza amakhalenda e-baseball. I-thesis kaLeslie "
+"Dickinson (ITAM), ngemiphumela eqotho."
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Koza-TTP: mapa de los estadios de béisbol con la ruta de un equipo y un "
+"árbol de programación genética."
+msgstr ""
+"I-Koza-TTP: imephu yezinkundla ze-baseball ezinomzila weqembu kanye "
+"nesihlahla sohlelo lwezakhi zofuzo."
+
+#: documentacion/templates/documentacion/base.html
+msgid "Ir al sitio principal"
+msgstr "Iya kusayithi eliyinhloko"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Menú"
+msgstr "Imenyu"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Cómo funciona"
+msgstr "Isebenza kanjani"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Leslie Dickinson"
+msgstr "ULeslie Dickinson"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Sitio principal"
+msgstr "Isayithi eliyinhloko"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Contacto"
+msgstr "Xhumana"
+
+#: documentacion/templates/documentacion/historico.html
+msgid "Mi tesis dijo la verdad"
+msgstr "I-thesis yami yakhuluma iqiniso"
+
+#: documentacion/templates/documentacion/historico.html
+msgid ""
+"El piloto de la tesis no fue mejor que elegir calendarios al azar: "
+"%(resultado)s. Reportarlo así, sin esconderlo, fue la decisión correcta. Ese"
+" resultado mostró qué había que corregir para hacer el motor mejorado."
+msgstr ""
+"Umshayeli we-thesis wayengekho ongcono kunokukhetha amakhalenda "
+"ngokungahleliwe: %(resultado)s. Ukubika kanjena, ngaphandle kokuyifihla, "
+"kwakuyisinqumo esifanele. Lo mphumela wabonisa ukuthi yini okudingeka "
+"ilungiswe ukuze injini ithuthukiswe."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual"
+msgstr "Ucwaningo lwamanje"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Todo lo que probamos para ganarle al calendario oficial de MLB 2023, con "
+"diagramas animados."
+msgstr ""
+"Konke esikuzama ukushaya uhlelo olusemthethweni lwe-MLB 2023, ngemidwebo ye-"
+"animated."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual: ganarle al calendario oficial"
+msgstr "Ucwaningo lwamanje: ukushaya ikhalenda elisemthethweni"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Meta: un calendario de la temporada 2023 de las Grandes Ligas que viaje "
+"menos que el oficial y que cumpla las mismas reglas. El oficial viaja 1.74 "
+"millones de km."
+msgstr ""
+"Umgomo: Isheduli yesizini ye-2023 Major League Baseball ehamba kancane "
+"kunaleyo esemthethweni futhi ihambisana nemithetho efanayo. Esemthethweni "
+"ihamba amakhilomitha ayizigidi eziyi-1.74."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Actualizado el 14 de noviembre de 2026 (tarde). Estos algoritmos están en "
+"pruebas: el sitio y la demo todavía no los usan."
+msgstr ""
+"Kubuyekeziwe ngoNovemba 14, 2026 (ntambama). La ma-algorithms "
+"asekuvivinyweni: isayithi nedemo aziwasebenzisi okwamanje."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1. Resultados de todas las pruebas"
+msgstr "1. Imiphumela yazo zonke izivivinyo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Cada barra es el viaje total de los 30 equipos en una temporada, en millones"
+" de km. Menos es mejor. Todas las cifras se midieron igual: cada equipo sale"
+" de su casa, va de estadio en estadio y regresa al final."
+msgstr ""
+"Ibha ngayinye uhambo oluphelele lwamaqembu angama-30 ngesizini, ngezigidi "
+"zamakhilomitha. Okuncane kungcono. Zonke izibalo zalinganiswa ngokufanayo: "
+"iqembu ngalinye lishiya ikhaya lalo, lisuka enkundleni liye enkundleni futhi"
+" libuyele ekugcineni."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total por versión del algoritmo"
+msgstr "Uhambo oluphelele ngenguqulo ye-algorithm"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmos de Koza-TTP"
+msgstr "Ama-algorithms we-Koza-TTP"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial 2023"
+msgstr "Ikhalenda elisemthethweni 2023"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Los dos algoritmos por turnos con recocido le ganan al oficial por cerca de "
+"9 %%. La tabla de abajo tiene los mismos datos."
+msgstr ""
+"Ama-algorithms amabili we-annealing asuselwa ekujikeni ashaya isikhulu cishe"
+" ngo-9%%. Ithebula elingezansi linedatha efanayo."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Todas las pruebas, de la más antigua a la más reciente"
+msgstr "Zonke izivivinyo, kusukela ezindala kuya zakamuva"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total"
+msgstr "Uhambo oluphelele"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "¿Cumple las reglas?"
+msgstr "Ngabe idlala ngemithetho?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Qué aprendimos"
+msgstr "Esikufundile"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, sin reglas de realismo"
+msgstr "I-algorithm ye-block, ayikho imithetho ye-realism"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.85 millones de km"
+msgstr "Amakhilomitha ayizigidi eziyi-1.85"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No: giras de hasta 36 juegos seguidos"
+msgstr "OLUNYE UDABA: Abadlali beChiefs badlala imidlalo engu-36 ilandelana"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Parecía cerca del oficial, pero hacía trampa."
+msgstr "Wayebonakala esondelene nephoyisa, kodwa wayekhohlisa."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, con reglas"
+msgstr "I-algorithm ye-block, enemithetho"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.19 millones de km"
+msgstr "Amakhilomitha ayizigidi ezingu-2.19"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No logra cumplirlas"
+msgstr "Yehluleka ukuhlangana nabo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Los bloques fijos no dejan ordenar bien las giras."
+msgstr "Amabhlogo ahleliwe awakuvumeli ukuthi uhlele kahle izinkambo."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Bloques mezclados, con reglas"
+msgstr "Amabhlogo ahlanganisiwe, nababusi"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.00 millones de km"
+msgstr "Amakhilomitha ayizigidi ezingu-2.00"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí"
+msgstr "Yebo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Mejor, pero los 30 equipos siguen jugando al mismo tiempo."
+msgstr "Kungcono kodwa wonke amaqembu angama-30 asadlala ngasikhathi sinye."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos con series de 2, 3 y 4 juegos + recocido simulado"
+msgstr "Ukushintsha ngamasethi we-2, 3 no-4 amasethi + ukulingisa i-annealing"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.52 a 1.60 millones de km"
+msgstr "Amakhilomitha ayi-1.52 kuya ku-1.60 million"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3 de 4 corridas (una duró un día de más)"
+msgstr "Ama-runs ama-3 kwayi-4 (eyodwa yathatha usuku olwengeziwe)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Quitar la regla de \"todos al mismo tiempo\" es lo que le gana al oficial."
+msgstr ""
+"Ukususa umthetho othi \"konke ngasikhathi sinye\" yilokho okunqoba isikhulu."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana como MLB + PG que solo acepta mejoras"
+msgstr "Shifts + isonto njenge-MLB + PG eyamukela kuphela ukuthuthukiswa"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.70 millones de km (promedio)"
+msgstr "Amakhilomitha ayizigidi eziyi-1.70 (isilinganiso)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 4 de 4"
+msgstr "Yebo, 4 kwabangu-4"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Le gana al oficial por poco, pero casi empata con movimientos al azar."
+msgstr ""
+"Ushaya kancane iphoyisa, kepha ucishe alinganise ngokunyakaza okungahleliwe."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Movimientos al azar, mismo esfuerzo que la PG"
+msgstr "Ukunyakaza okungahleliwe, umzamo ofanayo ne-PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Línea base justa para medir a la PG."
+msgstr "Isisekelo esifanele sokulinganisa i-PG."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + recocido hecho a mano"
+msgstr "Ama-shifts + isonto + i-annealing eyenziwe ngezandla"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.567 millones de km (promedio de 8 calendarios)"
+msgstr "Amakhilomitha ayizigidi eziyi-1.567 (isilinganiso samakhalenda ayi-8)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Aceptar cambios peores al principio ayuda mucho."
+msgstr "Ukwamukela izinguquko ezimbi kakhulu ekuqaleni kusiza kakhulu."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + PG que aprende la temperatura"
+msgstr "Ama-shifts + isonto + izinga lokushisa lokufunda le-PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.571 millones de km (promedio de 8 calendarios)"
+msgstr "Amakhilomitha ayizigidi eziyi-1.571 (isilinganiso samakhalenda ayi-8)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG diseña su propia regla y casi empata con la hecha a mano (0.3 %% más)."
+msgstr ""
+"I-PG yakha umbusi wayo futhi icishe ihlanganise naleyo eyenziwe ngezandla "
+"(0.3%% ngaphezulu)."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "La misma PG, con más variedad y más práctica"
+msgstr "I-PG efanayo, enezinhlobonhlobo ezengeziwe nokuzijwayeza okwengeziwe"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.583 millones de km (promedio de 8 calendarios)"
+msgstr "Amakhilomitha ayizigidi eziyi-1.583 (isilinganiso samakhalenda ayi-8)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 8 de 8"
+msgstr "Yebo, 8 kwabangu-8"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Practicar con corridas cortas no enseña la mejor regla para corridas largas."
+msgstr ""
+"Ukuzivocavoca ngama-runs amafushane akufundi umthetho omuhle kakhulu "
+"wokugijima okude."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial MLB 2023"
+msgstr "Isheduli esemthethweni ye-MLB 2023"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.74 millones de km"
+msgstr "Amakhilomitha ayizigidi eziyi-1.74"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La meta. Además cumple reglas que no modelamos, como fechas de estadios y "
+"televisión."
+msgstr ""
+"Umgomo. Iphinde ihambisane nemithetho esingayilingisayo, njengezinsuku "
+"zenkundla nethelevishini."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Reglas de realismo: máximo 12 juegos seguidos en casa o de visita, no "
+"repetir rival en series seguidas, máximo 20 días seguidos con juego y una "
+"temporada de 186 días. Del calendario oficial solo guardamos las cifras "
+"calculadas, por los términos de uso de MLB."
+msgstr ""
+"Imithetho yeqiniso: imidlalo eyi-12 elandelanayo ekhaya noma kude, akukho "
+"mphikisi ophindayo ochungechungeni olulandelanayo, izinsuku ezingama-20 "
+"ezilandelanayo ngokudlala kanye nesizini yezinsuku eziyi-186. Kusuka "
+"ekhalendeni elisemthethweni sigcina kuphela izibalo ezibaliwe, ngokwemigomo "
+"yokusetshenziswa kwe-MLB."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2. El cambio grande: turnos con series de 2, 3 y 4 juegos"
+msgstr ""
+"2. Ushintsho olukhulu: uphenduka ngamasethi emidlalweni engu-2, 3 no-4"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Antes, los 30 equipos jugaban series de 3 días al mismo tiempo, sin "
+"descansos. Ahora la temporada se divide en turnos de entre semana (4 días) y"
+" de fin de semana (3 días), como hace MLB. Cada equipo juega una serie de 2,"
+" 3 o 4 juegos, o descansa."
+msgstr ""
+"Ngaphambili, wonke amaqembu angama-30 adlala uchungechunge lwezinsuku ezi-3 "
+"ngasikhathi sinye, ngaphandle kwamakhefu. Manje isizini ihlukaniswe "
+"ngezinyawo zesonto (izinsuku ezi-4) nezimpelasonto (izinsuku ezi-3), "
+"njengoba kwenza i-MLB. Iqembu ngalinye lidlala uchungechunge lwemidlalo "
+"engu-2, 3 noma i-4, noma iphumule."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Modelo anterior contra modelo por turnos"
+msgstr "Imodeli yangaphambilini vs. imodeli esekelwe ekujikeni"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Pausar"
+msgstr "Ikhefu"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie (el número dice cuántos juegos)"
+msgstr "Uchungechunge (inombolo ithi zingaki imidlalo)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Descanso"
+msgstr "Ikhefu"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Seis equipos en ocho turnos. En el modelo anterior todos juegan 3 días en "
+"cada turno. En el modelo por turnos las series duran 2, 3 o 4 días y hay "
+"descansos, así las giras se pueden armar con más libertad."
+msgstr ""
+"Amaqembu ayisithupha kumashifti ayisishiyagalombili. Kumodeli "
+"yangaphambilini wonke umuntu udlala izinsuku ezi-3 ku-shift ngayinye. "
+"Kumodeli ye-shift uchungechunge luhlala izinsuku ezi-2, 3 noma ezi-4 futhi "
+"kukhona amakhefu, ngakho-ke izinkambo zingahlanganiswa ngenkululeko ethe "
+"xaxa."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3. El movimiento principal: la cadena de Kempe"
+msgstr "3. Ukunyakaza okuyinhloko: uchungechunge lweKempe"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para cambiar el calendario sin que un equipo juegue dos series a la vez, se "
+"toman dos turnos y una cadena de series que se alternan entre ellos. Todas "
+"las series de la cadena cambian de turno al mismo tiempo. El calendario "
+"sigue siendo válido."
+msgstr ""
+"Ukushintsha isheduli ngaphandle kweqembu elidlala uchungechunge olubili "
+"ngasikhathi sinye, kuthathwa amajika amabili kanye nochungechunge "
+"lochungechunge phakathi kwabo. Zonke uchungechunge ku-chain zishintsha "
+"ngasikhathi sinye. Isheduli isasebenza."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Cadena de Kempe entre el turno A y el turno B"
+msgstr "Uchungechunge lwe-Kempe phakathi kwejika A nojika B"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno A (línea continua)"
+msgstr "Uchungechunge ku-Shift A (umugqa oqinile)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno B (línea punteada)"
+msgstr "Uchungechunge ku-Turn B (umugqa wamachashazi)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Ocho equipos. La cadena empieza en NYA y pasa por BOS, TOR y BAL. Sus cuatro"
+" series cambian de turno. Las demás series no se mueven."
+msgstr ""
+"Amaqembu ayisishiyagalombili. Inethiwekhi iqala ku-NYA futhi idlule ku-BOS, "
+"TOR ne-BAL. Uchungechunge lwayo olune lushintsha izinguquko. Olunye "
+"uchungechunge aluhambi."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "4. ¿Por qué el recocido le ganó a la PG?"
+msgstr "4. Kungani i-annealing ishaya i-PG?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La primera PG usaba los mismos movimientos que el recocido, pero quedó en "
+"1.70 millones de km y el recocido en 1.58. Hay tres razones."
+msgstr ""
+"I-PG yokuqala yasebenzisa ukunyakaza okufanayo ne-annealing, kodwa "
+"yayingamakhilomitha ayizigidi eziyi-1.70 kanye ne-annealing ku-1.58. "
+"Kunezizathu ezintathu."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Solo aceptaba mejoras.</strong> Así se atora en el primer \"valle\" "
+"que encuentra. El recocido acepta empeorar un poco al principio, y eso le "
+"deja cruzar la \"colina\" y llegar a un valle más profundo."
+msgstr ""
+"<strong>Wamukela kuphela ukuthuthuka.</strong> Ngakho-ke ubambekile "
+"\"esigodini\" sokuqala asitholayo. I-annealing iyavuma ukuba ibe yimbi "
+"kakhulu ekuqaleni, futhi lokho kumvumela ukuthi awele \"egqumeni\" futhi "
+"afinyelele esigodini esijulile."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Gastaba esfuerzo.</strong> En cada generación prueba 16 recetas y "
+"solo conserva el calendario de la mejor. El recocido conserva cada paso que "
+"da."
+msgstr ""
+"<strong>Wachitha umzamo.</strong> Esizukulwaneni ngasinye uzama izindlela "
+"zokupheka eziyi-16 futhi ugcina kuphela ikhalenda elihle kakhulu. "
+"I-annealing igcina zonke izinyathelo azithathayo."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Repetía los mismos lugares.</strong> Los números fijos del árbol "
+"apuntan siempre a los mismos turnos y equipos. Los movimientos al azar "
+"recorren todo el calendario."
+msgstr ""
+"<strong>Waphinda izindawo ezifanayo.</strong> Izinombolo ezihleliwe "
+"esihlahleni zihlala zikhomba ekujikeni okufanayo namaqembu. Ukunyakaza "
+"okungahleliwe kugijima kuyo yonke ikhalenda."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo mejoras contra aceptar cambios peores"
+msgstr ""
+"Ukuthuthukiswa kuphela ngokumelene nokwamukela izinguquko ezimbi kakhulu"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo acepta mejoras (círculo)"
+msgstr "Yamukela kuphela ukuthuthukiswa (umjikelezo)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Recocido: acepta cambios peores (rombo)"
+msgstr "I-Annealing: yamukela izinguquko ezimbi kakhulu (i-rhombus)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La línea es el costo del calendario: más abajo es mejor. El círculo baja al "
+"primer valle y se queda ahí. El rombo sube la colina, porque acepta empeorar"
+" un poco, y llega al valle más profundo."
+msgstr ""
+"Umugqa uyizindleko zekhalenda: ephansi kungcono. Umjikelezo wehlela "
+"esigodini sokuqala futhi uhlala lapho. I-rhombus ikhuphuka egqumeni, ngoba "
+"ivuma ukuba yimbi kancane, futhi ifinyelele esigodini esijulile kunazo "
+"zonke."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "5. La PG que aprende cuándo aceptar cambios peores"
+msgstr "5. I-PG Efunda Lapho Ukwamukela Izinguquko Ezimbi Kakhulu"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para corregir la razón 1, la PG ahora diseña la regla del recocido. Un árbol"
+" decide cuántos km de empeoramiento se aceptan en cada paso. Mira dos datos:"
+" qué tan avanzada va la corrida y cuántos cambios se aceptaron hace poco."
+msgstr ""
+"Ukulungisa isizathu 1, i-PG manje iklama umthetho we-annealing. Isihlahla "
+"sinquma ukuthi mangaki amakhilomitha okuwohloka amukelwa esinyathelweni "
+"ngasinye. Bheka izingcezu ezimbili zedatha: kude kangakanani nokugijima "
+"nokuthi zingaki izinguquko ezisanda kwamukelwa muva nje."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG practicó con corridas cortas en 2 calendarios. Después probamos el "
+"árbol ganador en 4 calendarios que nunca vio. Este es el árbol ganador:"
+msgstr ""
+"I-PG yazijwayeza ngama-runs amafushane kumakhalenda ama-2. Ngemuva kwalokho "
+"sazama isihlahla sokuwina kumakhalenda ama-4 angakaze abone. Nansi isihlahla"
+" sokuwina:"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"En palabras: la tolerancia es pequeña, de unos 60 a 1 200 km, y sube cuando "
+"casi no se aceptan cambios. La regla hecha a mano hace lo contrario: empieza"
+" en 20 000 km y baja poco a poco hasta 50."
+msgstr ""
+"Ngamafuphi: ukubekezelelana kuncane, cishe amakhilomitha angama-60 kuye "
+"kwayi-1,200, futhi kukhuphuka lapho izinguquko zingamukeleki. Umbusi "
+"owenziwe ngesandla wenza okuphambene nalokho: uqala ku-20,000 km futhi "
+"kancane kancane wehla uye ku-50."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Tolerancia en km a lo largo de la corrida (escala logarítmica)"
+msgstr ""
+"Ukubekezelelana ngamakhilomitha kulo lonke ukugijima (isikali se-"
+"logarithmic)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Regla hecha a mano"
+msgstr "Umbusi owenziwe ngezandla"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan pocos cambios (5 %%)"
+msgstr "I-PG, uma izinguquko ezimbalwa zamukelwa (5%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan muchos cambios (50 %%)"
+msgstr "PG, uma izinguquko eziningi zamukelwa (50%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La regla hecha a mano baja de 20 000 a 50 km. La de la PG se queda entre 60 "
+"y 1 200 km y depende de cuántos cambios se aceptan. Las dos llegan a "
+"calendarios de unos 1.57 millones de km."
+msgstr ""
+"Umthetho owenziwe ngesandla wehla usuka ku-20,000 kuya ku-50 km. Umthetho "
+"we-PG uhlala phakathi kuka-60 no-1,200 km futhi kuncike ekutheni zingaki "
+"izinguquko ezamukelwe. Bobabili bafinyelela kumakhalenda angaba ngu-1.57 "
+"million km."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "6. Qué sigue"
+msgstr "6. Yini elandelayo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG casi empata con el recocido, pero todavía no le gana. En 8 calendarios"
+" nuevos, la regla hecha a mano viaja 1.567 millones de km y la de la PG "
+"1.571."
+msgstr ""
+"I-PG icishe iboshwe nge-annealing, kodwa namanje ayiyishayi. Kumakhalenda "
+"amasha ayi-8, umbusi owenziwe ngezandla uhamba amakhilomitha ayizigidi "
+"eziyi-1.567 naleyo ye-PG 1.571."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Probamos darle más variedad (sin recetas repetidas) y más práctica (3 "
+"calendarios, 32 recetas, 16 generaciones). Quedó peor: 1.583 millones de km."
+" La PG practica con corridas cortas de 40 000 pasos, pero la prueba usa 400 "
+"000. Una regla buena para correr poco no es la mejor para correr mucho."
+msgstr ""
+"Sizamile ukuyinika ukuhlukahluka okuningi (ngaphandle kokupheka "
+"okuphindaphindiwe) kanye nokuzijwayeza okuningi (amakhalenda ama-3, "
+"izindlela zokupheka ezingama-32, izizukulwane eziyi-16). Kwakukubi kakhulu: "
+"amakhilomitha ayizigidi eziyi-1.583. I-PG isebenzisa izinyathelo ezimfushane"
+" zezinyathelo ezingama-40,000, kepha isivivinyo sisebenzisa i-400,000. "
+"Umthetho omuhle wokugijima kancane akuyona into engcono kakhulu yokugijima "
+"okuningi."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"El siguiente paso es que la PG practique con corridas más parecidas a la "
+"prueba y que empiece desde la regla hecha a mano, para que solo pueda "
+"mejorarla."
+msgstr ""
+"Isinyathelo esilandelayo ukuthi i-PG izijwayeze ngama-runs afana kakhulu "
+"nokuhlolwa futhi iqale kumbusi owenziwe ngezandla, ukuze ikwazi "
+"ukuyithuthukisa kuphela."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Ver el código de estas pruebas en GitHub"
+msgstr "Bheka ikhodi yalezi zivivinyo kuGitHub"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo de la tesis"
+msgstr "I-algorithm ye-thesis"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo original de la tesis (2026)"
+msgstr "I-Original Thesis Algorithm (2026)"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la temporada 2023 real, sin esperar"
+msgstr "Buka isizini yangempela ka-2023, ngaphandle kokulinda"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Haz clic en el árbol para verlo en grande."
+msgstr "Chofoza esihlahleni ukuze ubone sikhulu."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El árbol es el programa que arma el mejor calendario. Cada rama une juegos; "
+"las hojas son los juegos (fecha, equipo local y equipo visitante)."
+msgstr ""
+"Isihlahla uhlelo oluhlanganisa ikhalenda elihle kakhulu. Igatsha ngalinye "
+"lijoyina imidlalo; amaqabunga yimidlalo (usuku, iqembu lasekhaya, neqembu "
+"elikude)."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Viaje total de todos los equipos:"
+msgstr "Ingqikithi yohambo lwawo wonke amaqembu:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Juegos que rompen reglas:"
+msgstr "Imidlalo ephula imithetho:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Una regla es que cada equipo juegue el número de juegos que pide el torneo. "
+"<strong>0 juegos que rompen reglas</strong> quiere decir que el calendario "
+"es válido."
+msgstr ""
+"Umthetho owodwa ukuthi iqembu ngalinye lidlala inani lemidlalo edingwa "
+"ngumqhudelwano. <strong>Imidlalo engu-0 ephula imithetho</strong> kusho "
+"ukuthi isheduli iyasebenza."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Puede tardar de unos segundos a varios minutos. Depende del número de "
+"equipos."
+msgstr ""
+"Kungathatha imizuzwana embalwa kuya kwemizuzu embalwa. Kuya ngenani "
+"lamakhompyutha."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "El motor está trabajando."
+msgstr "Injini iyasebenza."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Crea calendarios, los combina y se queda con los mejores. No cierres esta "
+"página."
+msgstr ""
+"Udala amakhalenda, uwahlanganise, futhi agcine amahle kakhulu. Ungalivali "
+"leli khasi."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Parámetros guardados"
+msgstr "Imingcele elondoloziwe"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Configuración «%(nombre)s»"
+msgstr "Ukumiswa kwe- \"%(nombre)s\""
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Importante:</strong> el motor de la tesis guarda estos valores, pero"
+" no los usa. Siempre corre con población 100, 20 generaciones, cruce 0.8 y "
+"mutación 0.2."
+msgstr ""
+"<strong>Okubalulekile:</strong> injini ye-thesis igcina la manani, kepha "
+"ayiwasebenzisi. Ihlala isebenza nabantu abangu-100, izizukulwane "
+"ezingama-20, i-0.8 crossover kanye ne-0.2 mutation."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Comandos para correrlo"
+msgstr "Imiyalo yokugijima"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Copia esta pregunta y pégala en el asistente que uses. Adjunta el archivo "
+"programa_genetico/programagenetico.py (motor de la tesis) o "
+"programa_genetico/motor_bloques.py (motor mejorado)."
+msgstr ""
+"Kopisha lo mbuzo bese unamathisela kwiseluleki osisebenzisayo. Namathisela "
+"ifayela le-programa_genetico/programagenetico.py (injini ye-thesis) noma "
+"i-programa_genetico/motor_bloques.py (injini ethuthukisiwe)."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Árbol del mejor calendario"
+msgstr "Isihlahla Sekhalenda Esingcono Kakhulu"
+
+#: tesis/templates/tesis/demo/_campo.html
+msgid "De %(a)s a %(b)s."
+msgstr "Kusukela %(a)s kuya %(b)s."
+
+#: tesis/templates/tesis/demo/_pasos.html
+msgid "Pasos de la demo"
+msgstr "Izinyathelo zedemo"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El torneo"
+msgstr "Umqhudelwano"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El algoritmo"
+msgstr "I-algorithm"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Siguiente: ver el calendario"
+msgstr "Okulandelayo: Buka ikhalenda"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"Demo de Koza-TTP: arma un calendario de béisbol con el algoritmo más nuevo "
+"en 3 pasos."
+msgstr ""
+"I-Koza-TTP Demo: Yakha ikhalenda le-baseball nge-algorithm entsha "
+"ngezinyathelo ezi-3."
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Prefieres ver una temporada real completa?"
+msgstr "Ngabe uthanda ukubukela isizini egcwele yasebukhosini?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver la temporada 2023: 30 equipos contra el calendario oficial"
+msgstr ""
+"Buka isizini ka-2023: Amaqembu angama-30 ngokumelene nekhalenda "
+"elisemthethweni"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Quieres registrar tus propios equipos y estadios?"
+msgstr "Ngabe ufuna ukubhalisa amaqembu akho nezinkundla zezemidlalo?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Hazlo tú mismo en la guía de 5 pasos"
+msgstr "Zenzele ngokwakho ku-5-Step Guide"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Demo: el calendario"
+msgstr "I-Demo: ikhalenda"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Paso 3: el calendario"
+msgstr "Isinyathelo 3: Ikhalenda"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Algoritmo más nuevo: modelo por turnos"
+msgstr "I-algorithm entsha: Imodeli esekelwe ekujikeni"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "<strong>%(nombre)s</strong>: %(n)s equipos."
+msgstr "<strong>%(nombre)s</strong>: %(n)s amaqembu."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Qué logró el algoritmo"
+msgstr "Lokho i-algorithm ifinyelele"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje total de todos los equipos con el calendario del algoritmo."
+msgstr "Ukuhamba okuphelele kwawo wonke amaqembu ngesheduli ye-algorithm."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje con un calendario hecho al azar, antes de optimizar."
+msgstr ""
+"Hamba ngekhalenda elenziwe ngokungahleliwe, ngaphambi kokulungiselela."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Menos viaje que el calendario al azar."
+msgstr "Ukuhamba okuncane kunekhalenda elingahleliwe."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cumple todas las reglas"
+msgstr "Landela yonke imithetho"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario al azar rompía %(a)s."
+msgstr "Ikhalenda laphuka ngokungahleliwe %(a)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué reglas revisa?"
+msgstr "Yimiphi imithetho oyibuyekezayo?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Máximo 12 juegos seguidos en casa o de visita. Aquí: %(n)s en casa y %(m)s "
+"de visita."
+msgstr ""
+"Imidlalo eyi-12 yasekhaya noma ekude ilandelana. Lapha: %(n)s ekhaya futhi "
+"%(m)s kude."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Máximo 20 días seguidos con juego. Aquí: %(n)s."
+msgstr "Izinsuku ezingama-20 ezilandelanayo ngokudlala. Lapha: %(n)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "No jugar contra el mismo rival en dos series seguidas."
+msgstr ""
+"Ukungadlali ngokumelene nomphikisi ofanayo ochungechungeni olubili "
+"kulandelana."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Juegos en casa cerca de la mitad. Aquí: de %(a)s a %(b)s por equipo."
+msgstr ""
+"Imidlalo yasekhaya cishe isigamu. Lapha: %(a)s kuya %(b)s iqembu ngalinye."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cómo bajó el viaje"
+msgstr "Indlela Uhambo Lwehle Ngayo"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El viaje total bajó de %(a)s km a %(b)s km en %(p)s pasos de búsqueda."
+msgstr ""
+"Uhambo oluphelele lwehle kusuka ku- %(a)s km kuya ku- %(b)s km "
+"ezinyathelweni %(p)s zokusesha."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "En casa"
+msgstr "Ekhaya"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Visita"
+msgstr "Vakashela"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Todos los juegos"
+msgstr "Yonke imidlalo"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué sigue?"
+msgstr "Yini elandelayo?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Ver la temporada 2023 completa: 30 equipos contra el calendario oficial"
+msgstr ""
+"Buka isizini ephelele ka-2023: Amaqembu angama-30 ngokumelene nekhalenda "
+"elisemthethweni"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Entender cómo funciona en 2 minutos"
+msgstr "Thola ukuthi isebenza kanjani ngemizuzu emi-2"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Hazlo tú mismo: registra tus equipos en la guía de 5 pasos"
+msgstr ""
+"Zenzele ngokwakho: Bhalisa amaqembu akho kumhlahlandlela wezinyathelo ezi-5"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver el algoritmo original de la tesis"
+msgstr "Bheka i-algorithm yasekuqaleni ye-thesis"
+
+#: tesis/templates/tesis/historia.html
+msgid "Entender la idea en 2 minutos"
+msgstr "Ukuqonda umqondo ngemizuzu emi-2"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Historia animada de Koza-TTP: el mapa de los viajes del béisbol, los árboles"
+" de la programación genética y el camino del piloto de la tesis al motor "
+"mejorado."
+msgstr ""
+"Indaba ye-Koza-TTP ye-animated: imephu yohambo lwe-baseball, izihlahla "
+"zohlelo lwezakhi zofuzo kanye nendlela yomshayeli wendiza kusuka ku-thesis "
+"kuya kunjini ethuthukisiwe."
+
+#: tesis/templates/tesis/historia.html
+msgid "2 minutos · 7 pasos"
+msgstr "2 imizuzu · Izinyathelo ezingu-7"
+
+#: tesis/templates/tesis/historia.html
+msgid "Pasos de la historia"
+msgstr "Izinyathelo zomlando"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadios"
+msgstr "Izinkundla zemidlalo"
+
+#: tesis/templates/tesis/historia.html
+msgid "Viajes"
+msgstr "Ukuhamba"
+
+#: tesis/templates/tesis/historia.html
+msgid "Árbol"
+msgstr "Isihlahla"
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce"
+msgstr "I-Crossover"
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación"
+msgstr "Ukuguqulwa"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generaciones"
+msgstr "Izizukulwane"
+
+#: tesis/templates/tesis/historia.html
+msgid "Resultado"
+msgstr "Umphumela"
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 1 · El problema"
+msgstr "Ingxenye 1 · Inkinga"
+
+#: tesis/templates/tesis/historia.html
+msgid "30 equipos tienen que jugar entre sí"
+msgstr "Amaqembu angama-30 kufanele adlale omunye nomunye"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Las Grandes Ligas de béisbol tienen 30 equipos. Cada equipo juega 162 "
+"partidos en una temporada."
+msgstr ""
+"I-Major League Baseball inamaqembu angama-30. Iqembu ngalinye lidlala "
+"imidlalo engu-162 ngesizini."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Un calendario dice quién juega contra quién, en qué fecha y en qué estadio."
+msgstr ""
+"Ikhalenda lichaza ukuthi ngubani odlala ngokumelene nobani, ngaluphi usuku "
+"nokuthi kuphi inkundla."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca un estadio del mapa para ver su nombre."
+msgstr "Chofoza inkinobho ebalazweni ukuze ubone igama layo."
+
+#: tesis/templates/tesis/historia.html
+msgid "Cada viaje cuesta tiempo y dinero"
+msgstr "Uhambo ngalunye ludla isikhathi nemali"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cuando un equipo juega de visita, viaja en avión. Un mal calendario lo hace "
+"cruzar el país muchas veces."
+msgstr ""
+"Lapho iqembu lidlala emgwaqeni, lihamba ngendiza. Uhlelo olubi lubenza "
+"bawele izwe izikhathi eziningi."
+
+#: tesis/templates/tesis/historia.html
+msgid "Viaje de una gira de ejemplo, con las fechas en orden al azar."
+msgstr ""
+"Isibonelo sohambo lokuvakasha, ngezinsuku ngokulandelana okungahleliwe."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca otro estadio para ver la gira de ese equipo."
+msgstr "Chofoza enye inkundla ukuze ubuke uhambo lwaleli qembu."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 2 · La idea de la tesis"
+msgstr "Ingxenye 2 · Umqondo we-thesis"
+
+#: tesis/templates/tesis/historia.html
+msgid "Un calendario se puede escribir como un árbol"
+msgstr "Ikhalenda lingabhalwa njengesihlahla"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La programación genética no escribe el calendario a mano. Escribe "
+"<strong>instrucciones</strong> para mejorarlo."
+msgstr ""
+"Uhlelo lwezakhi zofuzo alubhali ikhalenda ngesandla. <strong>Lubhala "
+"imiyalo</strong> yokuluthuthukisa."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Esas instrucciones forman un árbol. Las <strong>hojas</strong> son series de"
+" juegos, por ejemplo \"SEA–NYA\". Las <strong>ramas</strong> son acciones, "
+"por ejemplo \"intercambiar\" dos series de fecha o \"invertir localía\" "
+"(cambiar quién juega en casa)."
+msgstr ""
+"Le miyalelo yakha isihlahla. <strong>Amaqabunga</strong> uchungechunge "
+"lwemidlalo, njenge \"SEA-NYA.\" <strong>Amagatsha</strong> ayizenzo, "
+"njengokuthi \"ukushintshanisa\" uchungechunge lwezinsuku ezimbili noma "
+"\"ukuguqula indawo\" (ukushintsha ukuthi ngubani odlala ekhaya)."
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce: dos árboles se mezclan"
+msgstr "Ukuwela: Izihlahla ezimbili zixubene"
+
+#: tesis/templates/tesis/historia.html
+msgid "Se toman dos árboles que funcionan bien. Cada uno da una rama."
+msgstr ""
+"Izihlahla ezimbili ezisebenza kahle zithathwa. Ngayinye inikeza igatsha."
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación: un cambio pequeño al azar"
+msgstr "Ukuguqulwa: ushintsho oluncane, olungahleliwe"
+
+#: tesis/templates/tesis/historia.html
+msgid "La mutación sirve para probar ideas nuevas que ningún padre tenía."
+msgstr ""
+"Ukuguqulwa kusebenza ukuhlola imibono emisha okungekho mzali owayenayo."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 3 · El resultado"
+msgstr "Ingxenye 3 · Umphumela"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generación tras generación"
+msgstr "Isizukulwane ngemuva kwesizukulwane"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cada generación tiene muchos árboles. Los que producen calendarios con menos"
+" viaje tienen más hijos."
+msgstr ""
+"Isizukulwane ngasinye sinezihlahla eziningi. Labo abakhiqiza amakhalenda "
+"ngokuhamba okuncane banezingane eziningi."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La línea punteada es la meta mínima: el mejor calendario que se encuentra "
+"<strong>eligiendo al azar</strong> con el mismo esfuerzo."
+msgstr ""
+"Umugqa wamachashazi umgomo omncane: ikhalenda elihle kakhulu "
+"<strong>elikhethwe ngokungahleliwe</strong> ngomzamo ofanayo."
+
+#: tesis/templates/tesis/historia.html
+msgid "Elige un motor para ver cómo le fue."
+msgstr "Khetha injini ukuze ubone ukuthi ihamba kanjani."
+
+#: tesis/templates/tesis/historia.html
+msgid "Del piloto a un motor que funciona"
+msgstr "Kusuka kumshayeli wendiza kuya kunjini esebenzayo"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El piloto de la tesis (2026) <strong>no fue mejor</strong> que elegir "
+"calendarios al azar: %(resultado)s."
+msgstr ""
+"Umshayeli we-thesis (2026) <strong>wayengekho okungcono</strong> "
+"kunokukhetha amakhalenda ngokungahleliwe: %(resultado)s."
+
+#: tesis/templates/tesis/historia.html
+msgid "Probar la herramienta en 5 pasos"
+msgstr "Hlola ithuluzi ngezinyathelo ezi-5"
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver los 30 estadios como tabla"
+msgstr "Hlola ezinye izinketho ezise- 30 namaphethelo"
+
+#: tesis/templates/tesis/historia.html
+msgid "Datos del archivo teams.csv del proyecto."
+msgstr "Imininingwane evela ku-teams.csv yephrojekthi."
+
+#: tesis/templates/tesis/historia.html
+msgid "Código"
+msgstr "Ikhodi"
+
+#: tesis/templates/tesis/historia.html
+msgid "Equipo"
+msgstr "Ithimba"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadio"
+msgstr "Inkundla"
+
+#: tesis/templates/tesis/historia.html
+msgid "Lugar"
+msgstr "Indawo"
+
+#: tesis/templates/tesis/historia.html
+msgid "Anterior"
+msgstr "Ngaphambilini"
+
+#: tesis/templates/tesis/historia.html
+msgid "Siguiente"
+msgstr "Okulandelayo"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP: programación genética para calendarios de béisbol. Empezó como "
+"tesis de Leslie Dickinson (ITAM) y hoy tiene un motor que supera al azar."
+msgstr ""
+"I-Koza-TTP: uhlelo lwezakhi zofuzo lwamakhalenda e-baseball. Yaqala "
+"njengethiyori kaLeslie Dickinson (ITAM) futhi namuhla inenjini enqoba "
+"ithuba."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Una historia animada: el mapa de los viajes, los árboles de la programación "
+"genética y el resultado."
+msgstr ""
+"Indaba ye-animated: imephu yohambo, izihlahla zohlelo lwezakhi zofuzo kanye "
+"nomphumela."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023"
+msgstr "Isizini ka-2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Demo con datos reales · Grandes Ligas 2023"
+msgstr "Idemo enedatha yangempela · I-Major League Baseball 2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Reproducir"
+msgstr "Dlala"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Generación"
+msgstr "Isizukulwane"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Tabla que se desliza de lado"
+msgstr "Ibhodi elishelelayo eliseceleni"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de los 30 equipos en toda la temporada regular."
+msgstr "Ukuhamba kwamaqembu angama-30 kuyo yonke inkathi ejwayelekile."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Gira más larga (juegos seguidos de visita)"
+msgstr "Uhambo olude kunazo zonke (imidlalo ehamba phambili ngokulandelana)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Más juegos seguidos en casa"
+msgstr "Imidlalo eminingi yasekhaya ilandelana"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial de las Grandes Ligas"
+msgstr "Isikhulu se-Major League Baseball"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "millones de km"
+msgstr "Izigidi zamakhilomitha"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de cada equipo"
+msgstr "Ukuhamba ngeqembu"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cambia entre los dos calendarios para ver qué equipos viajan más."
+msgstr ""
+"Shintsha phakathi kwamashejuli amabili ukuze ubone ukuthi yimaphi amaqembu "
+"ahamba kakhulu."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario del mapa"
+msgstr "Ikhalenda Yemephu"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial"
+msgstr "Okusemthethweni"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Ver los 30 equipos como tabla"
+msgstr "Bheka wonke amaqembu angama-30 etafuleni"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial (km)"
+msgstr "Official (km)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "De dónde salen los datos"
+msgstr "Lapho idatha ivela khona"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Calendario oficial: temporada regular 2023 de las Grandes Ligas (MLB Stats "
+"API). Aquí solo guardamos las cifras calculadas, no el calendario."
+msgstr ""
+"Isheduli esemthethweni: Isizini ejwayelekile ye-Major League Baseball 2023 "
+"(MLB Stats API). Sigcina kuphela izinombolo ezibaliwe lapha, hhayi isheduli."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Distancias: línea recta entre estadios (fórmula del semiverseno). Cada "
+"equipo sale de su casa, viaja de estadio en estadio y regresa al final."
+msgstr ""
+"Amabanga: umugqa oqondile phakathi kwezinkundla (ifomula ye-semiverse). "
+"Iqembu ngalinye lishiya ikhaya lalo, lisuka enkundleni liye enkundleni bese "
+"libuyela ekugcineni."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Haz tu propio torneo"
+msgstr "Yenza umqhudelwano wakho"
+
+#: documentacion/investigacion.py
+msgid "Bloques, con reglas"
+msgstr "Amabhlogo, anemithetho"
+
+#: documentacion/investigacion.py
+msgid "Turnos + movimientos al azar"
+msgstr "Ijika + Ukunyakaza okungahleliwe"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG (solo mejoras)"
+msgstr "Ijika + PG (ukuthuthukiswa kuphela)"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG que aprende la temperatura"
+msgstr "Shifts + PG ukufunda izinga lokushisa"
+
+#: documentacion/investigacion.py
+msgid "Turnos + recocido a mano"
+msgstr "Shifts + isandla annealing"
+
+#: documentacion/investigacion.py
+msgid "Antes: todos juegan 3 días en cada turno"
+msgstr "Ubudala: Wonke umuntu udlala izinsuku ezi-3 ukujika ngakunye"
+
+#: documentacion/investigacion.py
+msgid "Ahora: series de 2, 3 y 4 juegos, con descansos"
+msgstr "Manje: 2, 3 no-4 uchungechunge lomdlalo, ngamakhefu"
+
+#: documentacion/investigacion.py
+msgid "Turno"
+msgstr "Jika"
+
+#: documentacion/investigacion.py
+msgid "entre semana"
+msgstr "Izinsuku zesonto"
+
+#: documentacion/investigacion.py
+msgid "fin de semana"
+msgstr "Ngempelasonto"
+
+#: documentacion/investigacion.py
+msgid "Turno A"
+msgstr "Jika u-A"
+
+#: documentacion/investigacion.py
+msgid "Turno B"
+msgstr "Jika B"
+
+#: documentacion/investigacion.py
+msgid "1. Elegimos un equipo y dos turnos"
+msgstr "1. Sikhetha iqembu kanye nama-shifts amabili"
+
+#: documentacion/investigacion.py
+msgid "2. Seguimos la cadena: A, B, A, B…"
+msgstr "2. Silandela uchungechunge: A, B, A, B ..."
+
+#: documentacion/investigacion.py
+msgid "3. Las series de la cadena cambian de turno"
+msgstr "3. Uchungechunge lwe-Chain switch shifts"
+
+#: documentacion/investigacion.py
+msgid "Costo del calendario"
+msgstr "Izindleko zekhalenda"
+
+#: documentacion/investigacion.py
+msgid "mejor"
+msgstr "Okuhle kakhulu"
+
+#: documentacion/investigacion.py
+msgid "primer valle"
+msgstr "Isigodi sokuqala"
+
+#: documentacion/investigacion.py
+msgid "valle más profundo"
+msgstr "Isigodi esijulile"
+
+#: documentacion/investigacion.py
+msgid "Avance de la corrida"
+msgstr "Inqubekela phambili ye-bullfight"
+
+#: documentacion/investigacion.py
+msgid "inicio"
+msgstr "Ikhaya"
+
+#: documentacion/investigacion.py
+msgid "fin"
+msgstr "Ukuphela"
+
+#: documentacion/investigacion.py
+msgid "a mano"
+msgstr "Ngesandla"
+
+#: documentacion/investigacion.py
+msgid "PG, 5 %"
+msgstr "PG, 5%"
+
+#: documentacion/investigacion.py
+msgid "PG, 50 %"
+msgstr "PG, 50%"
+
+#: tesis/demo.py
+msgid "Mi torneo de prueba"
+msgstr "Umqhudelwano Wami Wokuhlola"
+
+#: tesis/demo.py
+msgid "Opcional. Si lo dejas así, se usa este nombre."
+msgstr "Ukuzikhethela. Uma uyishiya lapho, leli gama lisetshenziswa."
+
+#: tesis/demo.py
+msgid "Equipos del torneo"
+msgstr "Amaqembu omqhudelwano"
+
+#: tesis/demo.py
+msgid "Elige al menos %(n)d equipos."
+msgstr "Khetha okungenani amaqembu %(n)d ."
+
+#: tesis/demo.py
+msgid "Elige como máximo %(n)d equipos."
+msgstr "Khetha amaqembu %(n)d amaningi."
+
+#: tesis/historia.py
+msgid "Mapa de los 30 estadios de las Grandes Ligas"
+msgstr "Imephu yezinkundla ezingama-30 ze-Major Leagues"
+
+#: tesis/historia.py
+msgid "Gira de ejemplo de {equipo}: 12 visitas en orden al azar."
+msgstr ""
+"{Team} isibonelo sokuvakasha: 12 ukuvakashelwa ngokulandelana okungahleliwe."
+
+#: tesis/historia.py
+msgid "Elegiste {equipo}. Sigue al paso 2 para ver sus viajes."
+msgstr "Ukhethe {iqembu}. Landela isinyathelo 2 ukuze ubone uhambo lwakho."
+
+#: tesis/historia.py
+msgid "km"
+msgstr "Km"
+
+#: tesis/historia.py
+msgid "combinar"
+msgstr "Hlanganisa"
+
+#: tesis/historia.py
+msgid "intercambiar"
+msgstr "Ukushintshaniswa"
+
+#: tesis/historia.py
+msgid "invertir localía"
+msgstr "Tshala i-Invest Locality"
+
+#: tesis/historia.py
+msgid "casa"
+msgstr "Ikhaya"
+
+#: tesis/historia.py
+msgid "visita"
+msgstr "Vakashela"
+
+#: tesis/historia.py
+msgid "Padre A"
+msgstr "Umzali A"
+
+#: tesis/historia.py
+msgid "Padre B"
+msgstr "Umzali B"
+
+#: tesis/historia.py
+msgid "Hijo"
+msgstr "Indodana"
+
+#: tesis/historia.py
+msgid ""
+"Árbol de ejemplo: combinar, con dos ramas: intercambiar SEA–NYA con BOS–TEX,"
+" e invertir localía de LAN–CHN en casa."
+msgstr ""
+"Isibonelo sesihlahla: hlanganisa, ngamagatsha amabili: shintshanisa i-SEA-"
+"NYA ne-BOS-TEX, bese utshala indawo ye-LAN-CHN ekhaya."
+
+#: tesis/historia.py
+msgid ""
+"Cruce: el padre A da su rama izquierda y el padre B da su rama izquierda; el"
+" hijo combina las dos."
+msgstr ""
+"I-Crossover: ubaba A unikeza igatsha lakhe lesobunxele kanti ubaba B unikeza"
+" igatsha lakhe lesobunxele; indodana ihlanganisa lezi zinto ezimbili."
+
+#: tesis/historia.py
+msgid "Mutación: en el árbol, la hoja SEA–NYA cambia a SEA–OAK."
+msgstr ""
+"Ukuguqulwa: Esihlahleni, iqabunga le-SEA-NYA lishintsha libe yi-SEA-OAK."
+
+#: tesis/historia.py
+msgid "Ver otra vez"
+msgstr "Buka futhi"
+
+#: tesis/historia.py
+msgid "Viaje (azar = 100)"
+msgstr "Ukuhamba (okungahleliwe = 100)"
+
+#: tesis/historia.py
+msgid "Azar"
+msgstr "Ithuba"
+
+#: tesis/historia.py
+msgid "Población (48 árboles)"
+msgstr "Inani labantu (izihlahla ezingama-48)"
+
+#: tesis/historia.py
+msgid "Más color = menos viaje"
+msgstr "Umbala owengeziwe = ukuhamba okuncane"
+
+#: tesis/historia.py
+msgid "Motor de la tesis"
+msgstr "Injini ye-Thesis"
+
+#: tesis/historia.py
+msgid "{motor} · generación {g} de {total}"
+msgstr "{injini} · {g} isizukulwane se-{total}"
+
+#: tesis/historia.py
+msgid "{motor} · terminó: {resultado}."
+msgstr "{injini} · iphelile: {umphumela}."
+
+#: tesis/historia.py
+msgid ""
+"{motor}: empieza en {inicio} y termina en {fin} (azar = 100). Resultado: "
+"{resultado}."
+msgstr ""
+"{injini}: iqala ku-{start} futhi iphela ku-{end} (ithuba = 100). Umphumela: "
+"{umphumela}."
+
+#: tesis/historia.py
+msgid "Motor de la tesis (2026)"
+msgstr "Injini ye-Thesis (2026)"
+
+#: tesis/historia.py
+msgid "Elegir calendarios al azar"
+msgstr "Ukukhetha amakhalenda ngokungahleliwe"
+
+#: tesis/historia.py
+msgid "También puedes usar las flechas del teclado."
+msgstr "Ungasebenzisa futhi izinkinobho zomcibisholo kukhibhodi yakho."
+
+#: tesis/repeticion.py
+msgid "Calendario oficial"
+msgstr "Ikhalenda elisemthethweni"
+
+#: tesis/repeticion.py
+msgid ""
+"Mapa: cada círculo es un equipo; más grande significa más kilómetros en la "
+"temporada"
+msgstr ""
+"Imephu: Umbuthano ngamunye uyiqembu; enkulu isho amakhilomitha amaningi "
+"ngesizini"
+
+#: tesis/repeticion.py
+msgid "{equipo}: {km} km"
+msgstr "{iqembu}: {km} km"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Un mejor calendario de la MLB <span class=\"clave\">con programación "
+"genética.</span>"
+msgstr ""
+"Uhlelo olungcono lwe-MLB <span class=\"clave\">olunezinhlelo zofuzo.</span>"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Demo: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Paso 2: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Torneo:"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Elegir otro torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Demo: elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Paso 1: elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Siguiente: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cambiar equipos o reglas y volver a correr"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver la temporada 2023 completa"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023: el algoritmo contra el calendario real"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
+"Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Usamos los 30 equipos de las Grandes Ligas, sus estadios reales y la misma "
+"estructura de series de 2023. El calendario oficial de ese año es la "
+"referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
+" viaje."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Esta es una corrida real del algoritmo, guardada para que la veas sin "
+"esperar. Empieza con un calendario al azar que rompe reglas y prueba "
+"%(pasos)s cambios."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Paso de búsqueda"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo por turnos"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario al azar del inicio"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Todavía rompe alguna regla del calendario."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
+"oficial de las Grandes Ligas."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
+"con el que empezó."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Cumple las reglas de una temporada real: giras de hasta %(gira)s juegos "
+"seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
+"la temporada cabe en 186 días."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Es una prueba preliminar: el calendario oficial cuida más cosas que el "
+"viaje, como la televisión y los días festivos."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo (km)"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Algoritmo por turnos: recocido simulado con la regla de temperatura que "
+"aprendió la programación genética. %(pasos)s cambios probados."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo funciona el algoritmo"
+msgstr ""
+
+#: project/estado_motor.py
+msgid "Algoritmo por turnos (el más nuevo)"
+msgstr ""
+
+#: project/estado_motor.py
+msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
+msgstr ""
+
+#: tesis/demo.py
+msgid "Equipos y reglas"
+msgstr ""
+
+#: tesis/demo.py
+msgid ""
+"Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
+"cambiarlos."
+msgstr ""
+
+#: tesis/demo.py
+msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
+msgstr ""
+
+#: tesis/repeticion.py
+msgid ""
+"Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
+"calendario oficial y con el calendario al azar del inicio"
+msgstr ""
+
+#: tesis/repeticion.py
+msgid "Paso {gen} de {total}: {km} km"
+msgstr ""
+
+#: tesis/repeticion.py
+msgid ""
+"Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
+"búsqueda, de 0 a {ultima}."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "La liga que usa la tesis para sus pruebas."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Mexicana del Pacífico (LMP)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.2."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Mexicana de Béisbol (LMB), zona sur"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "9 equipos, del centro de México a la península de Yucatán."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.1."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.3."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "6 equipos, de Fukuoka a Hokkaido."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.4."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Organización Coreana de Béisbol (KBO)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 equipos. Dos comparten estadio en Seúl."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid ""
+"Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
+"para ver el calendario."
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo arma un calendario para el torneo y busca el que tenga menos "
+"viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
+"\"Siguiente\" sin cambiar nada."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
+"buenas ideas."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
+"por \"SEA–OAK\"."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendarios"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario guardado"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Configuración:"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Resumen del calendario"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "juegos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "series"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "equipos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "primer juego; el último es el %(fin)s"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Los juegos, mes por mes"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
+"saber si juega en casa o de visita."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Todos los juegos en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver la tabla de %(n)s juegos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Hora"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Serie"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Este calendario todavía no tiene juegos."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Genera un calendario en la guía de 5 pasos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Qué más puedes hacer"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver todos los calendarios"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver el torneo"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Editar este calendario"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Eliminar este calendario"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
+"algoritmo no fue mejor que elegir calendarios al azar."
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Pruébalo en la demo principal"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la tabla con todos los juegos"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Abrir este calendario en su propia página"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario: %(t)s juegos"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver todos los juegos en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
+"(%(corridas)s corridas, %(equipos)s equipos)."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
+" te muestro cómo funciona."
+msgstr ""
+
+#: project/estado_motor.py
+msgid "Motor PG (versión mejorada)"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ver un equipo"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Todos los equipos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "De visita"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "contra {rival}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "en {rival}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{casa} recibe a {visita}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Primero va el equipo que juega en casa."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Cada juego dice si el equipo juega en casa o de visita."
+msgstr ""
+
+#: tesis/historia.py
+msgid "Motor PG"
+msgstr ""
+
+#: tesis/historia.py
+msgid ""
+"Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
+"la tesis {tesis}."
+msgstr ""
+
+#: tesis/historia.py
+msgid "Motor PG (actual)"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ver el calendario por"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ir al mes"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos en {periodo}."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año {anio}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Sin juegos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Abrir esa semana"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Los días con número en un cuadro tienen juegos. Toca un día para ver su "
+"semana."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
+"Toca un día para ver su semana."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "No hay juegos en estas fechas."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Los estadios y los viajes"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Toca un estadio para ver cómo viaja ese equipo con el calendario del "
+"algoritmo."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana del {inicio} al {fin}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "esta semana"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Mapa de los estadios del torneo"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Ver los viajes de un equipo"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Solo los estadios"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "{equipo}: {km} km de viaje en {n} traslados."
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Recorrido en orden"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "regreso a casa"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid ""
+"Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
+"el orden del calendario."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "La regla del motor PG, como árbol"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
+"diseñó la programación genética, no una persona."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver cómo se aprendió, generación por generación"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El motor PG por dentro: su árbol y sus generaciones"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver una evolución real, generación por generación"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El motor PG por dentro"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
+"evolución real, generación por generación."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Programación genética · Árboles · Generaciones"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El algoritmo prueba millones de cambios al calendario. Algunos cambios "
+"empeoran el viaje un poco, pero ayudan a encontrar algo mejor después. La "
+"<strong>regla</strong> decide cuánto empeoramiento se acepta en cada paso. "
+"La programación genética no escribe esa regla a mano: la <strong>hace "
+"evolucionar</strong> como un árbol."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "La regla que usa el algoritmo hoy"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Se lee de abajo hacia arriba. Cada caja recibe los resultados de las cajas "
+"de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
+"empeoramiento se aceptan."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "avance"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "aceptados"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "suma, resta, por, entre"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "mínimo, máximo"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El menor o el mayor de dos números."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "decae"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Cómo se aprende: generación tras generación"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta es una evolución real, guardada para que la veas sin esperar: %(n)s "
+"árboles por generación, %(total)s generaciones, con los %(equipos)s equipos "
+"de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
+"<strong>costo</strong> es el viaje que logra: menos es mejor."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
+"logra %(m)s con el mismo esfuerzo."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta corrida es un ejemplo con las mismas piezas. Su mejor árbol puede ser "
+"distinto del que usa la demo, porque cada evolución empieza con árboles al "
+"azar."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver todas las generaciones en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor costo (millones de km)"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mediana"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor árbol"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Probar la demo con un torneo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "entre"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "por"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "resta"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "suma"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "máximo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "mínimo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol de la regla: cada caja es una operación y las hojas son datos o "
+"números"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo de cada árbol en cada generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo (millones de km)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "El mejor árbol de cada generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "La mitad de los árboles está por debajo de esta línea"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Regla hecha a mano (referencia)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Un árbol de la población"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Árboles con costo más alto que el borde de arriba"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
+"{mediana}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "De dónde vienen sus {n} árboles: {lista}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de élite (los 2 mejores pasan igual)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de cruce"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de mutación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} copiados por torneo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} nuevos al azar"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es de élite: ya era el mejor y pasó igual."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Nació de un cruce entre dos árboles."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Nació de una mutación."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es la copia de un árbol que ganó un torneo."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es un árbol nuevo, hecho al azar."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Árbol genealógico"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Cada fila es una generación y cada círculo es un árbol, del mejor "
+"(izquierda) al peor (derecha). Las líneas unen a cada árbol con sus padres "
+"de la generación anterior. Toca un círculo para ver ese árbol y toda su "
+"familia."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver un árbol de esta generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos} de {n} en la generación {gen}"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos}: {costo} millones de km"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo: {costo} millones de km."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
+"{gen}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
+"padres"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Gen {gen}"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Mejor que la regla hecha a mano"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Hasta 1 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Hasta 5 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Más de 5 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "La familia del árbol elegido"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "No encontramos esta página"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Ir a la portada"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Ver la demo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/_base.html
+msgid "Elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo armó un calendario para cada torneo y buscó el que tiene menos "
+"viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
+"viajes de cada equipo."
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver el calendario"
+msgstr ""
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
+"de estadios y viajes."
+msgstr ""
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
+"computadora y aquí se guardó lo que encontró."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid "5 minutos"
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
+"estadios y los viajes de cada equipo."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid "Abrir la demo"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 de los 30 equipos, de costa a costa."
+msgstr ""

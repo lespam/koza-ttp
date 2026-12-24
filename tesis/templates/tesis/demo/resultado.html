@@ -1,0 +1,7 @@
+{% extends "tesis/demo/_base.html" %}
+{% load i18n l10n humanize static %}
+{% block titulo %}{% translate "Demo: el calendario" %}{% endblock %}
+{% block paso %}
+<h1>{% translate "Paso 3: el calendario" %}</h1>
+{% include "tesis/demo/_resultado_cuerpo.html" %}
+{% endblock %}

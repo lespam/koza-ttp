@@ -56,18 +56,6 @@ msgid "Resultados de optimización"
 msgstr "Rezilta optimize"
 
 #: tesis/templates/tesis/dashboard.html
-msgid "Haz clic en el árbol para expandir"
-msgstr "Klike sou pyebwa a pou elaji"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Costo de viaje total:"
-msgstr "Total Vwayaj Pri:"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Violaciones de reglas:"
-msgstr "Vyolasyon règ:"
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Ejecutar optimización"
 msgstr "Kouri optimize"
 
@@ -116,18 +104,6 @@ msgid "Estado"
 msgstr "Estati"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Distancia total (30 equipos)"
-msgstr "Distans total (30 ekip)"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "¿Supera al azar?"
-msgstr "Èske li bat o aza?"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Tesis (2026)"
-msgstr "Tèz (2026)"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Congelada"
 msgstr "Jele"
 
@@ -136,32 +112,12 @@ msgid "No"
 msgstr "Non"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Versión mejorada"
-msgstr "Amelyore vèsyon"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "En desarrollo"
-msgstr "Nan devlopman"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Sin resultados todavía"
-msgstr "Pa gen rezilta ankò"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Por medir"
-msgstr "Pou mezire"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Registro de avances"
 msgstr "Pwogrè Log"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Del más reciente al más antiguo."
 msgstr "Soti nan pi resan nan pi ansyen an"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Planeado"
-msgstr "Planifye"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Operadores contextuales para el motor"
@@ -193,23 +149,8 @@ msgid "3 de noviembre de 2026"
 msgstr "novanm 3, 2026"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "En curso"
-msgstr "Kontinyèl"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Diagnóstico del motor"
 msgstr "Dyagnostik motè"
-
-#: documentacion/templates/documentacion/avances.html
-msgid ""
-"Revisión del código para confirmar por qué la PG no supera al azar. El cruce"
-" y la mutación rompen la viabilidad de los calendarios, y los pesos de la "
-"aptitud hacen que los hijos pierdan contra los padres de la generación "
-"inicial."
-msgstr ""
-"Revizyon kòd pou konfime poukisa PG pa depase chans Crossover ak mitasyon "
-"kraze rviabilite kalandriye ak pwa yo nan kondisyon fizik lakòz pitit pèdi "
-"paran yo nan jenerasyon inisyal la."
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Hecho"
@@ -378,7 +319,7 @@ msgid ""
 msgstr ""
 "<strong>Reprezantasyon:</strong> Chak kalandriye se yon pyebwa. Nœuds li yo "
 "se operasyon tankou <code>crear_juego</code> (dat, ekip lakay, ekip ale) ak "
-"<code>obtener_calendario</code>, ki rantre nan de lis jwèt."
+"<code>obtener_calendario</code>, ki rantre nan de lis nan jwèt."
 
 #: documentacion/templates/documentacion/historico.html
 msgid ""
@@ -387,7 +328,7 @@ msgid ""
 "calendario es válido."
 msgstr ""
 "<strong>Viabilite (C1):</strong> Chak ekip dwe jwe egzakteman kantite jwèt "
-"ke tounwa a mande pou yo. Yon valè 0 vle di ke orè a valab."
+"ke tounwa a mande pou. Yon valè 0 vle di ke orè a valab."
 
 #: documentacion/templates/documentacion/historico.html
 msgid ""
@@ -637,10 +578,6 @@ msgstr ""
 "chak ekip vwayaje."
 
 #: tesis/templates/tesis/dashboard.html
-msgid "Demo · Viaje justo entre equipos"
-msgstr "Demo · Jis vwayaj ant ekip"
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Genera un calendario y"
 msgstr "Jenere yon kalandriye ak"
 
@@ -654,6 +591,8 @@ msgid ""
 "parejo. ¿Quieres tus propios equipos? Usa la <a href=\"%(guia)s\">guía de 5 "
 "pasos</a>."
 msgstr ""
+"AI a (pwogramasyon jenetik) sanble pou orè kote vwayaj se kout ak menm Èske "
+"ou vle pwòp ekip ou yo? Sèvi ak gid la <a href=\"%(guia)s\">5 etap</a>."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Todavía no hay ninguna configuración"
@@ -686,22 +625,8 @@ msgid "Tarda unos segundos."
 msgstr "Li pran yon kèk segond"
 
 #: tesis/templates/tesis/dashboard.html
-msgid ""
-"<strong>Ojo:</strong> la versión de la tesis no le ganó a un calendario al "
-"azar. El motor nuevo sí, en pruebas preliminares. Para un proyecto escolar, "
-"eso es una ventaja: tienes una línea base y una mejora que puedes medir."
-msgstr ""
-"<strong>Remak:</strong> vèsyon an tèz pa t 'bat yon kalandriye o aza. Motè a"
-" nouvo te fè sa, nan tès preliminè. Pou yon pwojè lekòl sa a se yon avantaj:"
-" ou gen yon debaz ak yon amelyorasyon ke ou ka mezire."
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Calendario: %(torneo)s"
 msgstr "Orè: %(torneo)s"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Configuración %(id)s"
-msgstr "Konfigirasyon %(id)s"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Para presentarlo a tu equipo"
@@ -778,14 +703,6 @@ msgstr "Kouri li sou òdinatè w lan"
 #: tesis/templates/tesis/dashboard.html
 msgid "Pídele ayuda a tu asistente de IA"
 msgstr "Mande asistan AI ou pou èd"
-
-#: tesis/templates/tesis/dashboard.html
-msgid ""
-"Copia esta pregunta y pégala en el asistente que uses, junto con el archivo "
-"programa_genetico/programagenetico.py."
-msgstr ""
-"Kopi kesyon sa a epi kole li nan sòsye a ou itilize, ansanm ak dosye "
-"programa_genetico / programagenetico.py."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
@@ -910,7 +827,7 @@ msgstr "Ou ka itilize sa ki deja egziste oswa ajoute yon nouvo."
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Ver los últimos equipos registrados"
-msgstr "Gade Dènye Ekip Anrejistre"
+msgstr "Gade dènye ekip ki anrejistre"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar un equipo"
@@ -918,7 +835,7 @@ msgstr "Ajoute yon ekip"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar equipo"
-msgstr "Ajoute Ekipman"
+msgstr "Ajoute ekip"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Seguir al paso 2: liga"
@@ -926,7 +843,7 @@ msgstr "Kontinye nan Etap 2: Lig"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Necesitas al menos 2 equipos para seguir."
-msgstr "Ou bezwen omwen 2 ekip yo swiv."
+msgstr "Ou bezwen omwen 2 ekip pou kontinye."
 
 #: tesis/templates/tesis/guia/inicio.html
 msgid "Guía: del registro al calendario"
@@ -997,8 +914,8 @@ msgid ""
 "El torneo usa los equipos de la liga «%(liga)s». Los juegos se programan de "
 "lunes a jueves y los sábados, entre el primer y el último día."
 msgstr ""
-"Tounwa a sèvi ak ekip lig la “%(liga)s” Jwèt yo pwograme soti Lendi jiska "
-"Jedi ak Samdi, ant premye ak dènye jou a."
+"Tounwa a sèvi ak ekip yo nan lig la \"%(liga)s\". Jwèt yo pwograme soti nan "
+"Lendi a Jedi ak nan samdi, ant premye ak dènye jou a."
 
 #: tesis/templates/tesis/guia/torneo.html
 msgid "Guardar y seguir al paso 4"
@@ -1009,34 +926,8 @@ msgid "Programación genética para calendarios de béisbol"
 msgstr "Pwogramasyon jenetik pou kalandriye bezbòl"
 
 #: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP: la tesis de Leslie Dickinson (ITAM) sobre programación genética "
-"para calendarios de béisbol, con su resultado honesto y el motor mejorado."
-msgstr ""
-"Koza-TTP: tèz Leslie Dickinson a (ITAM) sou pwogramasyon jenetik pou "
-"kalandriye bezbòl, ak rezilta onèt li yo ak motè amelyore."
-
-#: tesis/templates/tesis/inicio.html
 msgid "Tesis ITAM · Programación genética · Béisbol"
 msgstr "ITAM tèz · Jenetik pwogramasyon · bezbòl"
-
-#: tesis/templates/tesis/inicio.html
-msgid "Mi tesis dijo la verdad:"
-msgstr "Tèz mwen te di verite a:"
-
-#: tesis/templates/tesis/inicio.html
-msgid "el algoritmo no le ganó al azar."
-msgstr "Algorithm pa t 'bat l 'owaza"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP retoma esa tesis para hacer calendarios de temporadas de béisbol "
-"con programación genética. Aquí verás qué falló, por qué, y cómo lo estoy "
-"corrigiendo en público."
-msgstr ""
-"Koza-TTP pran tèz sa a fè kalandriye sezon bezbòl ak pwogramasyon jenetik. "
-"Isit la ou pral wè sa ki te ale mal, poukisa ak ki jan mwen korije li nan "
-"piblik la."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Ingeniería en Computación, ITAM"
@@ -1053,14 +944,6 @@ msgstr "2 minit"
 #: tesis/templates/tesis/inicio.html
 msgid "Entender la idea"
 msgstr "Konprann lide a"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Qué es la programación genética y por qué un calendario de béisbol es un "
-"problema difícil."
-msgstr ""
-"Ki sa ki pwogramasyon jenetik ak poukisa yon kalandriye bezbòl se yon "
-"pwoblèm difisil."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Empezar aquí"
@@ -1125,10 +1008,6 @@ msgid "Motor mejorado"
 msgstr "Amelyore motè"
 
 #: tesis/templates/tesis/inicio.html
-msgid "En pruebas: 31 %% menos distancia en 3 corridas."
-msgstr "Nan tès yo: 31%% mwens distans nan 3 kouri"
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "Nan Revizyon"
 
@@ -1139,3 +1018,2652 @@ msgstr "Tradiksyon yo"
 #: tesis/templates/tesis/inicio.html
 msgid "Automáticas, incluidas maya y otomí. Puedes corregirlas."
 msgstr "Otomatik, ki gen ladan Maya ak Otomí Ou ka ranje yo"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Frente a la búsqueda aleatoria"
+msgstr "Kont rechèch o aza"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "¿Es mejor que elegir al azar?"
+msgstr "Èske li pi bon pase chwazi owaza?"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "En pruebas"
+msgstr "Nan tès"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "%(resultado)s, en %(corridas)s corridas con %(equipos)s equipos"
+msgstr "%(resultado)s, nan %(corridas)s kouri ak ekip %(equipos)s"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Sí, en pruebas preliminares"
+msgstr "Wi, nan tès preliminè"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"La demo todavía usa la versión de la tesis. El motor mejorado se comparó con"
+" una búsqueda aleatoria que revisa el mismo número de calendarios."
+msgstr ""
+"Demo a toujou itilize vèsyon an tèz Motè a amelyore te konpare ak yon "
+"rechèch o aza ki revize menm kantite kalandriye."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "8 de noviembre de 2026"
+msgstr "Novanm 8, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Motor por bloques"
+msgstr "Blòk motè"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Cada parte del calendario (división, liga e interliga) se arma con bloques "
+"en los que todos juegan contra todos. Así las reglas de MLB se cumplen "
+"siempre. La programación genética elige y ordena los bloques para reducir el"
+" viaje."
+msgstr ""
+"Chak pati nan orè a (divizyon, lig ak interleague) se te fè leve nan blòk "
+"nan ki tout moun jwe kont tout moun. Se konsa, règ MLB yo toujou swiv. "
+"Pwogramasyon jenetik chwazi epi lòd blòk yo diminye vwayaj."
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Resultado preliminar: %(resultado)s, en %(corridas)s corridas con "
+"%(equipos)s equipos."
+msgstr ""
+"Rezilta bonè: %(resultado)s, nan %(corridas)s kouri ak ekip %(equipos)s"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Revisión del código para confirmar por qué la PG no fue mejor que elegir "
+"calendarios al azar. El cruce y la mutación rompen la viabilidad de los "
+"calendarios, y los pesos de la aptitud hacen que los hijos pierdan contra "
+"los padres de la generación inicial."
+msgstr ""
+"Revizyon kòd pou konfime poukisa PG pa t 'pi bon pase chwazi kalandriye o "
+"aza Crossover ak mitasyon kraze rantabilite kalandriye ak pwa yo nan "
+"kondisyon fizik lakòz timoun yo pèdi soti nan paran yo nan jenerasyon "
+"inisyal la."
+
+#: documentacion/templates/documentacion/base.html
+msgid "Modo claro"
+msgstr "Klè mòd"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Motor: %(motor_demo)s"
+msgstr "Motè %(motor_demo)s"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Para un proyecto escolar, eso es una ventaja: tienes una línea base y una "
+"mejora que puedes medir."
+msgstr ""
+"Pou yon pwojè lekòl, sa se yon plis: ou gen yon debaz ak yon amelyorasyon ke"
+" ou ka mezire."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver los resultados de cada versión"
+msgstr "Gade rezilta yo nan chak lage"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
+msgstr "Nan tès: %(resultado)s, nan %(corridas)s kouri ak ekip %(equipos)s"
+
+#: project/estado_motor.py
+msgid "Versión de la tesis (2026)"
+msgstr "Tèz vèsyon (2026)"
+
+#: project/estado_motor.py
+msgid "19.5 % más distancia que elegir calendarios al azar"
+msgstr "19.5% plis distans pase chwazi kalandriye o aza"
+
+#: project/estado_motor.py
+msgid "13 % menos viaje que elegir calendarios al azar"
+msgstr "13% mwens vwayaje pase chwazi kalandriye o aza"
+
+#: tesis/guia.py
+msgid "Abreviatura (por ejemplo, SEA)"
+msgstr "Abrevyasyon (egzanp SEA)"
+
+#: tesis/guia.py
+msgid "Nombre del equipo"
+msgstr "Non ekip la"
+
+#: tesis/guia.py
+msgid "Ciudad"
+msgstr "Vil la"
+
+#: tesis/guia.py
+msgid "Latitud del estadio"
+msgstr "Latitid estad"
+
+#: tesis/guia.py
+msgid "Longitud del estadio"
+msgstr "Longè estad"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: 47.59"
+msgstr "Nan degre desimal Egzanp: 47.59"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: -122.33"
+msgstr "Nan degre desimal Egzanp: -122.33"
+
+#: tesis/guia.py
+msgid "Equipos de la liga"
+msgstr "Ekip lig la"
+
+#: tesis/guia.py
+msgid "Nombre de la liga"
+msgstr "Non lig la"
+
+#: tesis/guia.py
+msgid "Elige al menos 2 equipos."
+msgstr "Chwazi omwen 2 ekip"
+
+#: tesis/guia.py
+msgid "Nombre del torneo"
+msgstr "Non tounwa"
+
+#: tesis/guia.py
+msgid "Primer día"
+msgstr "Premye jou"
+
+#: tesis/guia.py
+msgid "Último día"
+msgstr "Dènye jou"
+
+#: tesis/guia.py
+msgid "Juegos por serie"
+msgstr "Jwèt pa seri"
+
+#: tesis/guia.py
+msgid "Series por equipo"
+msgstr "Seri pou chak ekip"
+
+#: tesis/guia.py
+msgid "El último día debe ser igual o posterior al primero."
+msgstr "Dènye jou a dwe menm jan ak oswa apre premye a."
+
+#: tesis/guia.py
+msgid "Debe ser 1 o más."
+msgstr "Li dwe 1 oswa plis."
+
+#: tesis/guia.py
+msgid "Nombre de la configuración"
+msgstr "Non konfigirasyon an"
+
+#: tesis/guia.py
+msgid "Tamaño de la población"
+msgstr "Gwosè popilasyon an"
+
+#: tesis/guia.py
+msgid "Número de generaciones"
+msgstr "Kantite jenerasyon"
+
+#: tesis/guia.py
+msgid "Probabilidad de cruce (0 a 1)"
+msgstr "Pwobabilite pou travèse (0 a 1)"
+
+#: tesis/guia.py
+msgid "Probabilidad de mutación (0 a 1)"
+msgstr "Chans pou Mitasyon (0 a 1)"
+
+#: tesis/guia.py
+msgid "Debe estar entre 0 y 1."
+msgstr "Li ta dwe ant 0 ak 1"
+
+#: tesis/guia.py
+msgid "Equipos"
+msgstr "Ekip yo"
+
+#: tesis/guia.py
+msgid "Liga"
+msgstr "Lig la"
+
+#: tesis/guia.py
+msgid "Torneo"
+msgstr "Tounwa"
+
+#: tesis/guia.py
+msgid "Configuración"
+msgstr "Anviwònman yo"
+
+#: tesis/guia.py
+msgid "Calendario"
+msgstr "Kalandriye a"
+
+#: tesis/guia.py
+msgid "Primero completa este paso."
+msgstr "Fè etap sa a an premye."
+
+#: tesis/guia.py
+msgid "Equipo agregado."
+msgstr "Ekip te ajoute."
+
+#: tesis/guia.py
+msgid "Juegos generados."
+msgstr "Jwèt yo te genyen ke"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "14 de noviembre de 2026"
+msgstr "novanm 14, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Algoritmo por turnos: le gana al calendario oficial de MLB 2023"
+msgstr "Vire ki baze sou algorithm: bat orè ofisyèl MLB 2023 la"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Quitamos la regla de que los 30 equipos jueguen series de 3 días al mismo "
+"tiempo. Con series de 2, 3 y 4 juegos y descansos, el mejor algoritmo viaja "
+"1.57 millones de km. El calendario oficial viaja 1.74 millones. Los dos "
+"cumplen las mismas reglas de realismo."
+msgstr ""
+"Nou retire règ la ke tout ekip 30 jwe 3-jou seri an menm tan an. Avèk seri "
+"2, 3 ak 4 jwèt ak repo algorithm nan pi bon vwayaje 1.57 milyon km. "
+"Kalandriye ofisyèl la vwayaje 1.74 milyon dola. Tou de satisfè règ yo menm "
+"nan réalisme."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la investigación actual, con diagramas animados"
+msgstr "Gade rechèch aktyèl, ak dyagram anime"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "12 de noviembre de 2026"
+msgstr "novanm 12, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "La demo muestra la temporada 2023 real"
+msgstr "Demo a montre sezon 2023 reyèl la"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Puedes ver el calendario real de las Grandes Ligas de 2023 sin esperar a que"
+" corra el motor."
+msgstr ""
+"Ou ka wè aktyèl 2023 Gwo Lig Bezbòl orè san yo pa rete tann pou motè a "
+"kouri."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la temporada 2023"
+msgstr "Gade sezon 2023 la"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "9 de noviembre de 2026"
+msgstr "novanm 9, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Historia paso a paso"
+msgstr "Istwa etap pa etap"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Una explicación con el mapa de los 30 estadios, los árboles y la evolución, "
+"paso por paso."
+msgstr ""
+"Yon eksplikasyon ak kat jeyografik la nan 30 etap yo, pyebwa yo ak "
+"evolisyon, etap pa etap."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Leer la historia"
+msgstr "Li istwa a"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Segunda auditoría de la experiencia"
+msgstr "Dezyèm odit eksperyans lan"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Se repitió la revisión de accesibilidad, usabilidad e interacción humano-IA."
+" De los 28 puntos de la primera, 13 quedaron resueltos. La mayoría de los "
+"puntos nuevos ya se corrigieron."
+msgstr ""
+"Revizyon an nan aksè, itilizasyon ak entèraksyon moun-AI te repete. Nan 28 "
+"pwen yo nan premye a, 13 yo te rezoud. Pifò nan nouvo pwen yo te deja "
+"korije."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Se hizo con el motor por series y después con el motor por bloques."
+msgstr "Li te resevwa motè a nan seri ak Lè sa a, ak blòk yo motè."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "5 de noviembre de 2026"
+msgstr "5 novanm 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Abrir la guía de 5 pasos"
+msgstr "Louvri gid la 5 etap"
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Programación genética para hacer calendarios de béisbol. La tesis de Leslie "
+"Dickinson (ITAM), con resultados honestos."
+msgstr ""
+"Pwogramasyon jenetik pou fè kalandriye bezbòl Tèz la nan Leslie Dickinson "
+"(ITAM), ak rezilta onèt"
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Koza-TTP: mapa de los estadios de béisbol con la ruta de un equipo y un "
+"árbol de programación genética."
+msgstr ""
+"Koza-TTP: kat jeyografik nan estad bezbòl ak wout yon ekip ak yon pye bwa "
+"pwogramasyon jenetik"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Ir al sitio principal"
+msgstr "Ale nan sit prensipal"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Menú"
+msgstr "Meni"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Cómo funciona"
+msgstr "Ki jan li fonksyone"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Leslie Dickinson"
+msgstr "Leslie Dickinson"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Sitio principal"
+msgstr "Sit prensipal"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Contacto"
+msgstr "Kontak"
+
+#: documentacion/templates/documentacion/historico.html
+msgid "Mi tesis dijo la verdad"
+msgstr "Tèz mwen te di verite a"
+
+#: documentacion/templates/documentacion/historico.html
+msgid ""
+"El piloto de la tesis no fue mejor que elegir calendarios al azar: "
+"%(resultado)s. Reportarlo así, sin esconderlo, fue la decisión correcta. Ese"
+" resultado mostró qué había que corregir para hacer el motor mejorado."
+msgstr ""
+"Pilòt tèz la pa t 'pi bon pase chwazi kalandriye nan o aza: %(resultado)s. "
+"Rapòte li konsa, san yo pa kache li, te desizyon an dwa. Rezilta sa a te "
+"montre sa ki bezwen korije fè motè a amelyore."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual"
+msgstr "Rechèch aktyèl la"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Todo lo que probamos para ganarle al calendario oficial de MLB 2023, con "
+"diagramas animados."
+msgstr "Tout sa nou te eseye bat orè ofisyèl MLB 2023 la, ak dyagram anime."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual: ganarle al calendario oficial"
+msgstr "Rechèch aktyèl: bat kalandriye ofisyèl la"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Meta: un calendario de la temporada 2023 de las Grandes Ligas que viaje "
+"menos que el oficial y que cumpla las mismas reglas. El oficial viaja 1.74 "
+"millones de km."
+msgstr ""
+"Objektif: Orè pou sezon 2023 Gwo Lig Bezbòl ki vwayaje mwens pase yon sèl "
+"ofisyèl la epi ki respekte menm règ yo. Ofisyèl la vwayaje 1.74 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Actualizado el 14 de noviembre de 2026 (tarde). Estos algoritmos están en "
+"pruebas: el sitio y la demo todavía no los usan."
+msgstr ""
+"Mizajou 14 novanm 2026 (apremidi) Algoritm sa yo nan tès: sit la ak Demo pa "
+"itilize yo ankò."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1. Resultados de todas las pruebas"
+msgstr "1. Rezilta tout tès yo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Cada barra es el viaje total de los 30 equipos en una temporada, en millones"
+" de km. Menos es mejor. Todas las cifras se midieron igual: cada equipo sale"
+" de su casa, va de estadio en estadio y regresa al final."
+msgstr ""
+"Chak ba se vwayaj la total nan ekip yo 30 nan yon sezon, nan dè milyon de "
+"km. Mwens se pi bon Tout figi yo te mezire menm bagay la: chak ekip kite kay"
+" li, ale soti nan estad nan estad ak retounen nan fen a."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total por versión del algoritmo"
+msgstr "Total vwayaj pa vèsyon algorithm"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmos de Koza-TTP"
+msgstr "Koza-TTP algoritm"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial 2023"
+msgstr "Kalandriye ofisyèl 2023"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Los dos algoritmos por turnos con recocido le ganan al oficial por cerca de "
+"9 %%. La tabla de abajo tiene los mismos datos."
+msgstr ""
+"De vire ki baze sou algoritm rkwit bat ofisye a pa apeprè 9%%. Tablo ki anba"
+" a gen menm done yo."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Todas las pruebas, de la más antigua a la más reciente"
+msgstr "Tout tès yo, ki soti nan pi ansyen nan pi resan yo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total"
+msgstr "Total Vwayaj"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "¿Cumple las reglas?"
+msgstr "Èske li jwe pa règ yo?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Qué aprendimos"
+msgstr "Sa nou te aprann"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, sin reglas de realismo"
+msgstr "Blòk algorithm, pa gen okenn règ reyalis"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.85 millones de km"
+msgstr "1.85 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No: giras de hasta 36 juegos seguidos"
+msgstr "Pa gen: Tours nan jiska 36 jwèt nan yon ranje"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Parecía cerca del oficial, pero hacía trampa."
+msgstr "Li te sanble tou pre ofisye a, men li twonpe"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, con reglas"
+msgstr "Blòk algorithm, ak règ yo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.19 millones de km"
+msgstr "2.19 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No logra cumplirlas"
+msgstr "Echwe pou satisfè yo"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Los bloques fijos no dejan ordenar bien las giras."
+msgstr "Blòk fiks pa pèmèt ou òganize Tours yo byen."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Bloques mezclados, con reglas"
+msgstr "Blòk melanje, ak chèf"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.00 millones de km"
+msgstr "2.00 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí"
+msgstr "Wi"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Mejor, pero los 30 equipos siguen jugando al mismo tiempo."
+msgstr "Pi bon, men tout ekip 30 yo toujou ap jwe an menm tan an."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos con series de 2, 3 y 4 juegos + recocido simulado"
+msgstr "Shift ak kouche nan 2, 3 ak 4 ansanm + simulation recuit"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.52 a 1.60 millones de km"
+msgstr "1.52 a 1.60 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3 de 4 corridas (una duró un día de más)"
+msgstr "3 soti nan 4 kouri (youn te dire yon jou siplemantè)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Quitar la regla de \"todos al mismo tiempo\" es lo que le gana al oficial."
+msgstr "Retire \"tout nan yon fwa\" règ la se sa ki genyen ofisye a."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana como MLB + PG que solo acepta mejoras"
+msgstr "Chanjman + semèn kòm MLB + PG ki sèlman aksepte amelyorasyon"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.70 millones de km (promedio)"
+msgstr "1.70 milyon km (mwayèn)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 4 de 4"
+msgstr "Wi, 4 soti nan 4"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Le gana al oficial por poco, pero casi empata con movimientos al azar."
+msgstr "Li etwat bat ofisye a, men prèske egalize ak mouvman o aza."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Movimientos al azar, mismo esfuerzo que la PG"
+msgstr "Mouvman o aza, menm efò kòm PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Línea base justa para medir a la PG."
+msgstr "Baz san Patipri pou mezire PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + recocido hecho a mano"
+msgstr "Chanjman + semèn + handmade recuit"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.567 millones de km (promedio de 8 calendarios)"
+msgstr "1.567 milyon km (mwayèn 8 kalandriye)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Aceptar cambios peores al principio ayuda mucho."
+msgstr "Aksepte chanjman ki pi mal nan kòmansman an ede anpil."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + PG que aprende la temperatura"
+msgstr "Chanjman + semèn + tanperati aprantisaj PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.571 millones de km (promedio de 8 calendarios)"
+msgstr "1.571 milyon km (mwayèn 8 kalandriye)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG diseña su propia regla y casi empata con la hecha a mano (0.3 %% más)."
+msgstr ""
+"PG a konsepsyon chèf pwòp li yo ak prèske lyen ak youn nan handmade (0.3%% "
+"plis)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "La misma PG, con más variedad y más práctica"
+msgstr "Menm PG la, ak plis varyete ak plis pratik"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.583 millones de km (promedio de 8 calendarios)"
+msgstr "1.583 milyon km (mwayèn 8 kalandriye)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 8 de 8"
+msgstr "Wi, 8 soti nan 8"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Practicar con corridas cortas no enseña la mejor regla para corridas largas."
+msgstr "Pratike ak kouri kout pa anseye règ ki pi bon pou kouri long."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial MLB 2023"
+msgstr "Orè ofisyèl MLB 2023"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.74 millones de km"
+msgstr "1.74 milyon km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La meta. Además cumple reglas que no modelamos, como fechas de estadios y "
+"televisión."
+msgstr ""
+"Objektif la Li tou konfòme li avèk règleman ke nou pa modèl, tankou dat "
+"estad ak televizyon."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Reglas de realismo: máximo 12 juegos seguidos en casa o de visita, no "
+"repetir rival en series seguidas, máximo 20 días seguidos con juego y una "
+"temporada de 186 días. Del calendario oficial solo guardamos las cifras "
+"calculadas, por los términos de uso de MLB."
+msgstr ""
+"Règ nan réalisme: maksimòm 12 jwèt youn apre lòt nan kay oswa ale, pa gen "
+"opozan repete nan seri youn apre lòt, maksimòm 20 jou youn apre lòt ak jwe "
+"ak yon sezon nan 186 jou. Soti nan kalandriye ofisyèl la nou sèlman kenbe "
+"figi yo kalkile, pou chak kondisyon yo MLB nan itilize."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2. El cambio grande: turnos con series de 2, 3 y 4 juegos"
+msgstr "2. Chanjman nan gwo: vire ak kouche nan 2, 3 ak 4 jwèt"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Antes, los 30 equipos jugaban series de 3 días al mismo tiempo, sin "
+"descansos. Ahora la temporada se divide en turnos de entre semana (4 días) y"
+" de fin de semana (3 días), como hace MLB. Cada equipo juega una serie de 2,"
+" 3 o 4 juegos, o descansa."
+msgstr ""
+"Anvan tout ekip 30 yo te jwe seri 3 jou an menm tan an, san repo. Koulye a, "
+"sezon an divize an jou lasemèn (4 jou) ak wikenn (3 jou) chanjman menm jan "
+"ak MLB fè. Chak ekip jwe yon seri 2, 3 oswa 4 jwèt, oswa rès."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Modelo anterior contra modelo por turnos"
+msgstr "Modèl anvan vs vire ki baze sou modèl"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Pausar"
+msgstr "Pran yon poz"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie (el número dice cuántos juegos)"
+msgstr "Seri (nimewo a di konbyen jwèt)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Descanso"
+msgstr "Kraze"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Seis equipos en ocho turnos. En el modelo anterior todos juegan 3 días en "
+"cada turno. En el modelo por turnos las series duran 2, 3 o 4 días y hay "
+"descansos, así las giras se pueden armar con más libertad."
+msgstr ""
+"Sis ekip nan uit chanjman Nan modèl anvan an tout moun jwe 3 jou nan chak "
+"chanjman. Nan modèl la chanjman, seri a dènye 2, 3 oswa 4 jou epi gen repo "
+"konsa Tours yo ka mete ansanm ak plis libète."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3. El movimiento principal: la cadena de Kempe"
+msgstr "3. Mouvman prensipal la: chèn Kempe"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para cambiar el calendario sin que un equipo juegue dos series a la vez, se "
+"toman dos turnos y una cadena de series que se alternan entre ellos. Todas "
+"las series de la cadena cambian de turno al mismo tiempo. El calendario "
+"sigue siendo válido."
+msgstr ""
+"Pou chanje orè a san yo pa yon ekip jwe de seri nan yon fwa, de vire ak yon "
+"chèn seri altène ant yo pran. Tout seri nan chanjman chèn lan an menm tan "
+"an. Orè a toujou valab"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Cadena de Kempe entre el turno A y el turno B"
+msgstr "Kempe chèn ant vire A ak vire B"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno A (línea continua)"
+msgstr "Seri nan Shift A (Solid Liy)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno B (línea punteada)"
+msgstr "Seri sou vire B (liy pwès)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Ocho equipos. La cadena empieza en NYA y pasa por BOS, TOR y BAL. Sus cuatro"
+" series cambian de turno. Las demás series no se mueven."
+msgstr ""
+"uit ekip Rezo a kòmanse nan NYA epi li ale nan BOS, TOR ak BAL. Kat seri li "
+"yo chanje chanjman. Lòt seri a pa deplase."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "4. ¿Por qué el recocido le ganó a la PG?"
+msgstr "4. Poukisa rkwit bat PG?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La primera PG usaba los mismos movimientos que el recocido, pero quedó en "
+"1.70 millones de km y el recocido en 1.58. Hay tres razones."
+msgstr ""
+"Premye PG la itilize mouvman yo menm jan ak recuit, men li te 1.70 milyon km"
+" ak rkwit nan 1.58. Gen twa rezon."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Solo aceptaba mejoras.</strong> Así se atora en el primer \"valle\" "
+"que encuentra. El recocido acepta empeorar un poco al principio, y eso le "
+"deja cruzar la \"colina\" y llegar a un valle más profundo."
+msgstr ""
+"<strong>Li sèlman aksepte amelyorasyon.</strong> Se konsa, li vin kole nan "
+"premye \"fon\" li jwenn. Recuit la dakò pou jwenn yon ti kras pi mal nan "
+"premye ak sa pèmèt l 'travèse \"ti mòn lan\" ak rive nan yon fon pi fon."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Gastaba esfuerzo.</strong> En cada generación prueba 16 recetas y "
+"solo conserva el calendario de la mejor. El recocido conserva cada paso que "
+"da."
+msgstr ""
+"<strong>Li te depanse efò</strong> Nan chak jenerasyon li eseye 16 resèt epi"
+" sèlman kenbe kalandriye a nan pi bon an. Recuit la prezève chak etap li "
+"pran."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Repetía los mismos lugares.</strong> Los números fijos del árbol "
+"apuntan siempre a los mismos turnos y equipos. Los movimientos al azar "
+"recorren todo el calendario."
+msgstr ""
+"<strong>Li repete menm kote yo.</strong> Nimewo fiks yo nan pyebwa a toujou "
+"montre nan vire yo menm ak ekip. Mouvman o aza kouri nan kalandriye a tout "
+"antye."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo mejoras contra aceptar cambios peores"
+msgstr "Sèlman amelyorasyon kont aksepte chanjman ki pi mal"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo acepta mejoras (círculo)"
+msgstr "Sèlman aksepte amelyorasyon (sèk)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Recocido: acepta cambios peores (rombo)"
+msgstr "Rkwit: aksepte chanjman pi mal (romb)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La línea es el costo del calendario: más abajo es mejor. El círculo baja al "
+"primer valle y se queda ahí. El rombo sube la colina, porque acepta empeorar"
+" un poco, y llega al valle más profundo."
+msgstr ""
+"Liy lan se pri kalandriye an: pi ba se pi bon. Sèk la desann nan premye vale"
+" a epi rete la. Rombe monte mòn lan, paske li dakò pou li vin yon ti mal, li"
+" rive nan fon ki pi fon."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "5. La PG que aprende cuándo aceptar cambios peores"
+msgstr "5. PG la ki aprann lè pou l aksepte chanjman ki pi move"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para corregir la razón 1, la PG ahora diseña la regla del recocido. Un árbol"
+" decide cuántos km de empeoramiento se aceptan en cada paso. Mira dos datos:"
+" qué tan avanzada va la corrida y cuántos cambios se aceptaron hace poco."
+msgstr ""
+"Pou korije rezon ki fè 1, PG la kounye a desine règ la rkwit. Yon pye bwa "
+"deside konbyen km nan vin pi mal yo aksepte nan chak etap. Gade nan de moso "
+"nan done: ki jan lwen ansanm kouri a se ak konbyen chanjman yo te dènyèman "
+"aksepte."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG practicó con corridas cortas en 2 calendarios. Después probamos el "
+"árbol ganador en 4 calendarios que nunca vio. Este es el árbol ganador:"
+msgstr ""
+"PG la pratike ak kouri kout sou 2 kalandriye. Lè sa a, nou te eseye pyebwa a"
+" genyen sou 4 kalandriye ke li pa janm wè. Sa a se pyebwa a genyen:"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"En palabras: la tolerancia es pequeña, de unos 60 a 1 200 km, y sube cuando "
+"casi no se aceptan cambios. La regla hecha a mano hace lo contrario: empieza"
+" en 20 000 km y baja poco a poco hasta 50."
+msgstr ""
+"Nan ti bout tan: tolerans la se ti, sou 60 a 1200 km, epi li monte lè "
+"chanjman yo prèske pa aksepte. Chèf la men-te fè fè opoze a: li kòmanse nan "
+"20,000 km ak piti piti desann nan 50."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Tolerancia en km a lo largo de la corrida (escala logarítmica)"
+msgstr "Tolerans nan km nan tout kouri a (echèl logaritmik)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Regla hecha a mano"
+msgstr "Handmade chèf"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan pocos cambios (5 %%)"
+msgstr "PG, si yo aksepte kèk chanjman (5%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan muchos cambios (50 %%)"
+msgstr "PG, si anpil chanjman yo aksepte (50%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La regla hecha a mano baja de 20 000 a 50 km. La de la PG se queda entre 60 "
+"y 1 200 km y depende de cuántos cambios se aceptan. Las dos llegan a "
+"calendarios de unos 1.57 millones de km."
+msgstr ""
+"Règ la men-te fè desann soti nan 20,000 a 50 km. Règ la PG rete ant 60 ak "
+"1,200 km ak depann sou konbyen chanjman yo aksepte. Tou de rive kalandriye "
+"sou 1.57 milyon km."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "6. Qué sigue"
+msgstr "6. Ki sa ki nan pwochen"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG casi empata con el recocido, pero todavía no le gana. En 8 calendarios"
+" nuevos, la regla hecha a mano viaja 1.567 millones de km y la de la PG "
+"1.571."
+msgstr ""
+"PG la prèske mare ak rkwit, men toujou pa bat li. Nan 8 kalandriye nouvo, "
+"chèf la handmade vwayaje 1.567 milyon km ak sa yo ki an PG la 1.571."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Probamos darle más variedad (sin recetas repetidas) y más práctica (3 "
+"calendarios, 32 recetas, 16 generaciones). Quedó peor: 1.583 millones de km."
+" La PG practica con corridas cortas de 40 000 pasos, pero la prueba usa 400 "
+"000. Una regla buena para correr poco no es la mejor para correr mucho."
+msgstr ""
+"Nou te eseye ba li plis varyete (san yo pa resèt repete) ak plis pratik (3 "
+"kalandriye, 32 resèt, 16 jenerasyon). Li te pi mal: 1.583 milyon km. Pratik "
+"yo PG ak kouri kout nan 40.000 etap, men tès la itilize 400.000. Yon bon règ"
+" pou kouri ti kras se pa pi bon an pou kouri anpil."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"El siguiente paso es que la PG practique con corridas más parecidas a la "
+"prueba y que empiece desde la regla hecha a mano, para que solo pueda "
+"mejorarla."
+msgstr ""
+"Pwochen etap la se pou PG a pratike ak kouri ki pi plis tankou tès la epi "
+"kòmanse soti nan chèf la handmade, se konsa ke li ka sèlman amelyore li."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Ver el código de estas pruebas en GitHub"
+msgstr "Gade kòd tès sa yo sou GitHub"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo de la tesis"
+msgstr "Tèz algorithm"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo original de la tesis (2026)"
+msgstr "Algorithm tèz orijinal (2026)"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la temporada 2023 real, sin esperar"
+msgstr "Gade sezon 2023 reyèl la, san rete tann"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Haz clic en el árbol para verlo en grande."
+msgstr "Klike sou pyebwa a pou wè li pi gwo."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El árbol es el programa que arma el mejor calendario. Cada rama une juegos; "
+"las hojas son los juegos (fecha, equipo local y equipo visitante)."
+msgstr ""
+"Pye bwa a se pwogram nan ki mete kalandriye a pi byen. Chak branch rantre "
+"nan jwèt; fèy yo se jwèt yo (dat, ekip lakay ak ekip ale)."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Viaje total de todos los equipos:"
+msgstr "Total vwayaj nan tout ekip yo:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Juegos que rompen reglas:"
+msgstr "Jwèt ki kraze règ:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Una regla es que cada equipo juegue el número de juegos que pide el torneo. "
+"<strong>0 juegos que rompen reglas</strong> quiere decir que el calendario "
+"es válido."
+msgstr ""
+"Yon règ se ke chak ekip jwe kantite jwèt ke tounwa a mande pou. <strong>0 "
+"jwèt ki kraze règ</strong> yo vle di ke orè a se valab"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Puede tardar de unos segundos a varios minutos. Depende del número de "
+"equipos."
+msgstr "Li ka pran kèk segond a plizyè minit. Li depann de kantite òdinatè"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "El motor está trabajando."
+msgstr "Motè a ap travay"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Crea calendarios, los combina y se queda con los mejores. No cierres esta "
+"página."
+msgstr ""
+"Li kreye kalandriye, konbine yo, epi kenbe pi bon an. Pa fèmen paj sa a."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Parámetros guardados"
+msgstr "Paramèt sove"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Configuración «%(nombre)s»"
+msgstr "\"%(nombre)s\" konfigirasyon"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Importante:</strong> el motor de la tesis guarda estos valores, pero"
+" no los usa. Siempre corre con población 100, 20 generaciones, cruce 0.8 y "
+"mutación 0.2."
+msgstr ""
+"<strong>Enpòtan:</strong> motè tèz la sove valè sa yo, men li pa sèvi ak yo."
+" Li toujou kouri ak yon popilasyon nan 100, 20 jenerasyon, 0.8 kwazman ak "
+"0.2 mitasyon."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Comandos para correrlo"
+msgstr "Kòmandman yo kouri li"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Copia esta pregunta y pégala en el asistente que uses. Adjunta el archivo "
+"programa_genetico/programagenetico.py (motor de la tesis) o "
+"programa_genetico/motor_bloques.py (motor mejorado)."
+msgstr ""
+"Kopi kesyon sa a epi kole li nan sòsye a ou itilize. Tache programa_genetico"
+" / programagenetico.py (motè tez) oswa dosye programa_genetico / "
+"motor_bloques.py (amelyore motè)."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Árbol del mejor calendario"
+msgstr "Pi bon Tree Kalandriye"
+
+#: tesis/templates/tesis/demo/_campo.html
+msgid "De %(a)s a %(b)s."
+msgstr "Soti nan %(a)s %(b)s"
+
+#: tesis/templates/tesis/demo/_pasos.html
+msgid "Pasos de la demo"
+msgstr "Etap Demo"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El torneo"
+msgstr "Tounwa a"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El algoritmo"
+msgstr "Algorithm la"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Siguiente: ver el calendario"
+msgstr "Pwochen: Gade kalandriye a"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"Demo de Koza-TTP: arma un calendario de béisbol con el algoritmo más nuevo "
+"en 3 pasos."
+msgstr ""
+"Koza-TTP Demo: Bati yon kalandriye bezbòl ak algorithm la dènye nan 3 etap"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Prefieres ver una temporada real completa?"
+msgstr "Prefere gade yon sezon wayal plen?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver la temporada 2023: 30 equipos contra el calendario oficial"
+msgstr "Gade sezon 2023 la: 30 ekip kont kalandriye ofisyèl la"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Quieres registrar tus propios equipos y estadios?"
+msgstr "Vle enskri ekip pwòp ou yo ak estad?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Hazlo tú mismo en la guía de 5 pasos"
+msgstr "Fè li tèt ou nan 5 etap gid"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Demo: el calendario"
+msgstr "Demo: kalandriye a"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Paso 3: el calendario"
+msgstr "Etap 3: Kalandriye a"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Algoritmo más nuevo: modelo por turnos"
+msgstr "Nouvo algorithm: vire ki baze sou modèl"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "<strong>%(nombre)s</strong>: %(n)s equipos."
+msgstr "<strong>%(nombre)s</strong>: %(n)s ekip"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Qué logró el algoritmo"
+msgstr "Ki sa algorithm la reyalize"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje total de todos los equipos con el calendario del algoritmo."
+msgstr "Total vwayaj nan tout ekip ak orè algorithm la."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje con un calendario hecho al azar, antes de optimizar."
+msgstr "Vwayaje ak kalandriye o aza fè, anvan optimize"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Menos viaje que el calendario al azar."
+msgstr "Mwens vwayaj pase kalandriye a o aza"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cumple todas las reglas"
+msgstr "Swiv tout règ yo"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario al azar rompía %(a)s."
+msgstr "Kalandriye a owaza kraze %(a)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué reglas revisa?"
+msgstr "Ki règ ou revize?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Máximo 12 juegos seguidos en casa o de visita. Aquí: %(n)s en casa y %(m)s "
+"de visita."
+msgstr ""
+"Maksimòm 12 kay oswa lwen jwèt nan yon ranje. Isit la: %(n)s nan kay ak "
+"%(m)s lwen"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Máximo 20 días seguidos con juego. Aquí: %(n)s."
+msgstr "Maksimòm 20 jou nan yon ranje ak jwe Isit la: %(n)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "No jugar contra el mismo rival en dos series seguidas."
+msgstr "Pa jwe kont advèsè a menm nan de seri nan yon ranje."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Juegos en casa cerca de la mitad. Aquí: de %(a)s a %(b)s por equipo."
+msgstr "Kay jwèt sou mwatye Isit la: %(a)s %(b)s pou chak ekip"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cómo bajó el viaje"
+msgstr "Ki jan vwayaj la te desann"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El viaje total bajó de %(a)s km a %(b)s km en %(p)s pasos de búsqueda."
+msgstr ""
+"Vwayaj la total tonbe soti nan %(a)s km %(b)s km nan etap rechèch %(p)s ."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "En casa"
+msgstr "Lakay"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Visita"
+msgstr "Vizite"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Todos los juegos"
+msgstr "Tout jwèt"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué sigue?"
+msgstr "Ki sa ki nan pwochen?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Ver la temporada 2023 completa: 30 equipos contra el calendario oficial"
+msgstr "Gade sezon 2023 konplè a: 30 ekip kont kalandriye ofisyèl la"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Entender cómo funciona en 2 minutos"
+msgstr "Konprann ki jan li fonksyone nan 2 minit"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Hazlo tú mismo: registra tus equipos en la guía de 5 pasos"
+msgstr "Fè li tèt ou: enskri ekip ou yo nan gid 5 etap la"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver el algoritmo original de la tesis"
+msgstr "Gade algorithm orijinal tèz la"
+
+#: tesis/templates/tesis/historia.html
+msgid "Entender la idea en 2 minutos"
+msgstr "Konprann lide a nan 2 minit"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Historia animada de Koza-TTP: el mapa de los viajes del béisbol, los árboles"
+" de la programación genética y el camino del piloto de la tesis al motor "
+"mejorado."
+msgstr ""
+"Koza-TTP anime istwa: kat jeyografik la nan vwayaj bezbòl, pye bwa yo nan "
+"pwogramasyon jenetik ak chemen an nan pilòt la soti nan tèz amelyore motè."
+
+#: tesis/templates/tesis/historia.html
+msgid "2 minutos · 7 pasos"
+msgstr "2 minit · 7 etap"
+
+#: tesis/templates/tesis/historia.html
+msgid "Pasos de la historia"
+msgstr "Etap nan istwa"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadios"
+msgstr "Estad yo"
+
+#: tesis/templates/tesis/historia.html
+msgid "Viajes"
+msgstr "Vwayaje"
+
+#: tesis/templates/tesis/historia.html
+msgid "Árbol"
+msgstr "Pye bwa"
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce"
+msgstr "Crossover"
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación"
+msgstr "Mitasyon"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generaciones"
+msgstr "Jenerasyon yo"
+
+#: tesis/templates/tesis/historia.html
+msgid "Resultado"
+msgstr "Rezilta"
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 1 · El problema"
+msgstr "Pati 1 · Pwoblèm nan"
+
+#: tesis/templates/tesis/historia.html
+msgid "30 equipos tienen que jugar entre sí"
+msgstr "30 ekip oblije jwe youn ak lòt"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Las Grandes Ligas de béisbol tienen 30 equipos. Cada equipo juega 162 "
+"partidos en una temporada."
+msgstr "Gwo Lig bezbòl gen 30 ekip Chak ekip jwe 162 jwèt nan yon sezon."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Un calendario dice quién juega contra quién, en qué fecha y en qué estadio."
+msgstr ""
+"Yon kalandriye di ki moun ki jwe kont ki moun, nan ki dat ak nan ki estad."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca un estadio del mapa para ver su nombre."
+msgstr "Tape yon estad sou kat jeyografik la yo wè non li"
+
+#: tesis/templates/tesis/historia.html
+msgid "Cada viaje cuesta tiempo y dinero"
+msgstr "Chak vwayaj koute tan ak lajan"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cuando un equipo juega de visita, viaja en avión. Un mal calendario lo hace "
+"cruzar el país muchas veces."
+msgstr ""
+"Lè yon ekip jwe sou wout la, yo vwayaje nan avyon. Move orè fè yo travèse "
+"peyi a anpil fwa."
+
+#: tesis/templates/tesis/historia.html
+msgid "Viaje de una gira de ejemplo, con las fechas en orden al azar."
+msgstr "Yon vwayaj vwayaj egzanp, ak dat yo nan lòd o aza."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca otro estadio para ver la gira de ese equipo."
+msgstr "Tape yon lòt estad yo gade vwayaj ekip sa a."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 2 · La idea de la tesis"
+msgstr "Pati 2 · Lide tèz la"
+
+#: tesis/templates/tesis/historia.html
+msgid "Un calendario se puede escribir como un árbol"
+msgstr "Kalandriye ka ekri kòm yon pye bwa"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La programación genética no escribe el calendario a mano. Escribe "
+"<strong>instrucciones</strong> para mejorarlo."
+msgstr ""
+"Pwogramasyon jenetik pa ekri kalandriye a nan men <strong>Li ekri "
+"enstriksyon</strong> pou amelyore li"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Esas instrucciones forman un árbol. Las <strong>hojas</strong> son series de"
+" juegos, por ejemplo \"SEA–NYA\". Las <strong>ramas</strong> son acciones, "
+"por ejemplo \"intercambiar\" dos series de fecha o \"invertir localía\" "
+"(cambiar quién juega en casa)."
+msgstr ""
+"Enstriksyon sa yo fòme yon pyebwa <strong>Fèy</strong> yo se seri de jwèt, "
+"tankou \"SEA-NYA\". <strong>Branch</strong> yo se aksyon, tankou "
+"\"swapping\" de seri dat oswa \"envèstisman lokalite a\" (chanje ki moun ki "
+"jwe nan kay la)."
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce: dos árboles se mezclan"
+msgstr "Travèse: De pye bwa melanje"
+
+#: tesis/templates/tesis/historia.html
+msgid "Se toman dos árboles que funcionan bien. Cada uno da una rama."
+msgstr "De pyebwa ki mache byen pran. Chak bay yon branch."
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación: un cambio pequeño al azar"
+msgstr "Mitasyon: Yon ti chanjman o aza"
+
+#: tesis/templates/tesis/historia.html
+msgid "La mutación sirve para probar ideas nuevas que ningún padre tenía."
+msgstr "Mitasyon sèvi pou teste nouvo lide ke okenn paran pa te genyen."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 3 · El resultado"
+msgstr "Pati 3 · Rezilta a"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generación tras generación"
+msgstr "Jenerasyon apre jenerasyon"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cada generación tiene muchos árboles. Los que producen calendarios con menos"
+" viaje tienen más hijos."
+msgstr ""
+"Chak jenerasyon gen anpil pyebwa Moun ki pwodui kalandriye ki gen mwens "
+"vwayaje gen plis timoun"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La línea punteada es la meta mínima: el mejor calendario que se encuentra "
+"<strong>eligiendo al azar</strong> con el mismo esfuerzo."
+msgstr ""
+"Liy lan pwen se objektif minimòm lan: kalandriye a pi byen ki <strong>se "
+"chwazi nan o aza</strong> ak menm efò a."
+
+#: tesis/templates/tesis/historia.html
+msgid "Elige un motor para ver cómo le fue."
+msgstr "Chwazi yon motè yo wè ki jan li te pase."
+
+#: tesis/templates/tesis/historia.html
+msgid "Del piloto a un motor que funciona"
+msgstr "Soti nan pilòt la nan yon motè k ap travay"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El piloto de la tesis (2026) <strong>no fue mejor</strong> que elegir "
+"calendarios al azar: %(resultado)s."
+msgstr ""
+"Pilòt tèz la (2026) <strong>pa t 'pi bon</strong> pase chwazi kalandriye o "
+"aza: %(resultado)s."
+
+#: tesis/templates/tesis/historia.html
+msgid "Probar la herramienta en 5 pasos"
+msgstr "Teste zouti a nan 5 etap"
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver los 30 estadios como tabla"
+msgstr "Wè tout 30 estad kòm yon tab"
+
+#: tesis/templates/tesis/historia.html
+msgid "Datos del archivo teams.csv del proyecto."
+msgstr "Done ki soti nan dosye pwojè teams.csv"
+
+#: tesis/templates/tesis/historia.html
+msgid "Código"
+msgstr "Kòd"
+
+#: tesis/templates/tesis/historia.html
+msgid "Equipo"
+msgstr "Ekip"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadio"
+msgstr "Estad la"
+
+#: tesis/templates/tesis/historia.html
+msgid "Lugar"
+msgstr "Kote yo ye"
+
+#: tesis/templates/tesis/historia.html
+msgid "Anterior"
+msgstr "Previousin"
+
+#: tesis/templates/tesis/historia.html
+msgid "Siguiente"
+msgstr "Next"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP: programación genética para calendarios de béisbol. Empezó como "
+"tesis de Leslie Dickinson (ITAM) y hoy tiene un motor que supera al azar."
+msgstr ""
+"Koza-TTP: pwogramasyon jenetik pou kalandriye bezbòl Li te kòmanse kòm yon "
+"tèz pa Leslie Dickinson (ITAM) e jodi a gen yon motè ki simonte chans."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Una historia animada: el mapa de los viajes, los árboles de la programación "
+"genética y el resultado."
+msgstr ""
+"Yon istwa anime: kat jeyografik la nan vwayaj yo, pyebwa yo nan pwogramasyon"
+" jenetik ak rezilta a."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023"
+msgstr "Sezon 2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Demo con datos reales · Grandes Ligas 2023"
+msgstr "Demo ak done reyèl · Gwo Lig bezbòl 2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Reproducir"
+msgstr "Jwe"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Generación"
+msgstr "Jenerasyon"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Tabla que se desliza de lado"
+msgstr "Sideways glisman tablo"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de los 30 equipos en toda la temporada regular."
+msgstr "Vwayaj nan ekip yo 30 pandan tout sezon regilye a"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Gira más larga (juegos seguidos de visita)"
+msgstr "Pi long vwayaj (lwen jwèt nan yon ranje)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Más juegos seguidos en casa"
+msgstr "Plis jwèt lakay yo nan yon ranje"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial de las Grandes Ligas"
+msgstr "Gwo lig bezbòl ofisyèl"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "millones de km"
+msgstr "milyon km"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de cada equipo"
+msgstr "Vwayaje pa ekip"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cambia entre los dos calendarios para ver qué equipos viajan más."
+msgstr "Chanje ant de orè yo wè ki ekip vwayaje pi plis la."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario del mapa"
+msgstr "Kalandriye kat jeyografik"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial"
+msgstr "Ofisyèl"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Ver los 30 equipos como tabla"
+msgstr "Gade tout ekip 30 kòm yon tab"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial (km)"
+msgstr "Ofisyèl (km)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "De dónde salen los datos"
+msgstr "Ki kote done yo soti"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Calendario oficial: temporada regular 2023 de las Grandes Ligas (MLB Stats "
+"API). Aquí solo guardamos las cifras calculadas, no el calendario."
+msgstr ""
+"Orè ofisyèl: Major League Baseball 2023 regilye sezon (MLB Stats API) Nou "
+"sèlman kenbe nimewo yo kalkile isit la, pa orè a."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Distancias: línea recta entre estadios (fórmula del semiverseno). Cada "
+"equipo sale de su casa, viaja de estadio en estadio y regresa al final."
+msgstr ""
+"Distans: liy dwat ant estad yo (fòmil semiverse). Chak ekip kite kay li, "
+"vwayaje soti nan estad nan estad ak retounen nan fen a."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Haz tu propio torneo"
+msgstr "Fè Tounwa pwòp ou a"
+
+#: documentacion/investigacion.py
+msgid "Bloques, con reglas"
+msgstr "Blok, ak règ"
+
+#: documentacion/investigacion.py
+msgid "Turnos + movimientos al azar"
+msgstr "vire + mouvman o aza"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG (solo mejoras)"
+msgstr "Vire + PG (amelyorasyon sèlman)"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG que aprende la temperatura"
+msgstr "Chanjman + PG aprantisaj tanperati"
+
+#: documentacion/investigacion.py
+msgid "Turnos + recocido a mano"
+msgstr "Chanjman + rkwit men"
+
+#: documentacion/investigacion.py
+msgid "Antes: todos juegan 3 días en cada turno"
+msgstr "Old: Tout moun jwe 3 jou chak vire"
+
+#: documentacion/investigacion.py
+msgid "Ahora: series de 2, 3 y 4 juegos, con descansos"
+msgstr "Koulye a: 2, 3 ak 4 seri jwèt, ak repo"
+
+#: documentacion/investigacion.py
+msgid "Turno"
+msgstr "Vire"
+
+#: documentacion/investigacion.py
+msgid "entre semana"
+msgstr "lasemèn"
+
+#: documentacion/investigacion.py
+msgid "fin de semana"
+msgstr "wikenn"
+
+#: documentacion/investigacion.py
+msgid "Turno A"
+msgstr "Vire yon"
+
+#: documentacion/investigacion.py
+msgid "Turno B"
+msgstr "Vire B"
+
+#: documentacion/investigacion.py
+msgid "1. Elegimos un equipo y dos turnos"
+msgstr "1. Nou chwazi yon ekip ak de chanjman"
+
+#: documentacion/investigacion.py
+msgid "2. Seguimos la cadena: A, B, A, B…"
+msgstr "2. Nou swiv chèn nan: A, B, A, B ..."
+
+#: documentacion/investigacion.py
+msgid "3. Las series de la cadena cambian de turno"
+msgstr "3. seri chèn chanjman chanjman"
+
+#: documentacion/investigacion.py
+msgid "Costo del calendario"
+msgstr "Pri Kalandriye a"
+
+#: documentacion/investigacion.py
+msgid "mejor"
+msgstr "pi bon"
+
+#: documentacion/investigacion.py
+msgid "primer valle"
+msgstr "Premye fon"
+
+#: documentacion/investigacion.py
+msgid "valle más profundo"
+msgstr "Fon pi fon"
+
+#: documentacion/investigacion.py
+msgid "Avance de la corrida"
+msgstr "Pwogrè taurofre a"
+
+#: documentacion/investigacion.py
+msgid "inicio"
+msgstr "Kay"
+
+#: documentacion/investigacion.py
+msgid "fin"
+msgstr "Fen"
+
+#: documentacion/investigacion.py
+msgid "a mano"
+msgstr "nan men"
+
+#: documentacion/investigacion.py
+msgid "PG, 5 %"
+msgstr "PG, 5%"
+
+#: documentacion/investigacion.py
+msgid "PG, 50 %"
+msgstr "PG, 50%"
+
+#: tesis/demo.py
+msgid "Mi torneo de prueba"
+msgstr "Tounwa tès mwen an"
+
+#: tesis/demo.py
+msgid "Opcional. Si lo dejas así, se usa este nombre."
+msgstr "Si ou vle. Si ou kite li nan sa, non sa a itilize."
+
+#: tesis/demo.py
+msgid "Equipos del torneo"
+msgstr "Ekip tounwa"
+
+#: tesis/demo.py
+msgid "Elige al menos %(n)d equipos."
+msgstr "Chwazi omwen %(n)d ekip yo."
+
+#: tesis/demo.py
+msgid "Elige como máximo %(n)d equipos."
+msgstr "Chwazi nan pifò %(n)d ekip yo."
+
+#: tesis/historia.py
+msgid "Mapa de los 30 estadios de las Grandes Ligas"
+msgstr "Kat jeyografik 30 estad yo nan Lig yo Gwo"
+
+#: tesis/historia.py
+msgid "Gira de ejemplo de {equipo}: 12 visitas en orden al azar."
+msgstr "{Ekip} vwayaj egzanp: 12 vizit nan lòd o aza."
+
+#: tesis/historia.py
+msgid "Elegiste {equipo}. Sigue al paso 2 para ver sus viajes."
+msgstr "Ou chwazi {ekip}. Swiv etap 2 pou wè vwayaj yo."
+
+#: tesis/historia.py
+msgid "km"
+msgstr "km"
+
+#: tesis/historia.py
+msgid "combinar"
+msgstr "Konbine"
+
+#: tesis/historia.py
+msgid "intercambiar"
+msgstr "Echanj"
+
+#: tesis/historia.py
+msgid "invertir localía"
+msgstr "Envesti Lokalite"
+
+#: tesis/historia.py
+msgid "casa"
+msgstr "Kay"
+
+#: tesis/historia.py
+msgid "visita"
+msgstr "Vizite"
+
+#: tesis/historia.py
+msgid "Padre A"
+msgstr "Paran A"
+
+#: tesis/historia.py
+msgid "Padre B"
+msgstr "Paran B"
+
+#: tesis/historia.py
+msgid "Hijo"
+msgstr "Pitit gason"
+
+#: tesis/historia.py
+msgid ""
+"Árbol de ejemplo: combinar, con dos ramas: intercambiar SEA–NYA con BOS–TEX,"
+" e invertir localía de LAN–CHN en casa."
+msgstr ""
+"Egzanp pyebwa: konbine, ak de branch: echanj SEA-NYA ak BOS-TEX, ak envesti "
+"lokalite LAN-CHN nan kay la."
+
+#: tesis/historia.py
+msgid ""
+"Cruce: el padre A da su rama izquierda y el padre B da su rama izquierda; el"
+" hijo combina las dos."
+msgstr ""
+"Kwaze : papa A bay branch gòch li epi papa B bay branch gòch li; pitit gason"
+" an konbine de"
+
+#: tesis/historia.py
+msgid "Mutación: en el árbol, la hoja SEA–NYA cambia a SEA–OAK."
+msgstr "Mitasyon: Sou pyebwa a, fèy SEA-NYA chanjman nan SEA-OAK"
+
+#: tesis/historia.py
+msgid "Ver otra vez"
+msgstr "Gade ankò"
+
+#: tesis/historia.py
+msgid "Viaje (azar = 100)"
+msgstr "Vwayaj (o aza = 100)"
+
+#: tesis/historia.py
+msgid "Azar"
+msgstr "Chans"
+
+#: tesis/historia.py
+msgid "Población (48 árboles)"
+msgstr "Popilasyon (48 pyebwa)"
+
+#: tesis/historia.py
+msgid "Más color = menos viaje"
+msgstr "Plis koulè = mwens vwayaj"
+
+#: tesis/historia.py
+msgid "Motor de la tesis"
+msgstr "Tèz Engine"
+
+#: tesis/historia.py
+msgid "{motor} · generación {g} de {total}"
+msgstr "{motè} · {g} jenerasyon {total}"
+
+#: tesis/historia.py
+msgid "{motor} · terminó: {resultado}."
+msgstr "{motè} · fini: {rezilta}"
+
+#: tesis/historia.py
+msgid ""
+"{motor}: empieza en {inicio} y termina en {fin} (azar = 100). Resultado: "
+"{resultado}."
+msgstr ""
+"{motè}: kòmanse nan {kòmanse} epi li fini nan {fen} (chans = 100). Rezilta: "
+"{rezilta}."
+
+#: tesis/historia.py
+msgid "Motor de la tesis (2026)"
+msgstr "Tèz Engine (2026)"
+
+#: tesis/historia.py
+msgid "Elegir calendarios al azar"
+msgstr "Chwazi kalandriye nan o aza"
+
+#: tesis/historia.py
+msgid "También puedes usar las flechas del teclado."
+msgstr "Ou kapab tou itilize kle flèch klavye ou."
+
+#: tesis/repeticion.py
+msgid "Calendario oficial"
+msgstr "Kalandriye ofisyèl"
+
+#: tesis/repeticion.py
+msgid ""
+"Mapa: cada círculo es un equipo; más grande significa más kilómetros en la "
+"temporada"
+msgstr "Kat: Chak sèk se yon ekip; pi gwo vle di plis kilomèt nan sezon an"
+
+#: tesis/repeticion.py
+msgid "{equipo}: {km} km"
+msgstr "{ekip}: {km} km"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Un mejor calendario de la MLB <span class=\"clave\">con programación "
+"genética.</span>"
+msgstr "Pi bon orè MLB <span class=\"clave\">ak pwogramasyon jenetik</span>"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Demo: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Paso 2: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Torneo:"
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Elegir otro torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Demo: elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Paso 1: elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Siguiente: equipos y reglas"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cambiar equipos o reglas y volver a correr"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver la temporada 2023 completa"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023: el algoritmo contra el calendario real"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
+"Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Usamos los 30 equipos de las Grandes Ligas, sus estadios reales y la misma "
+"estructura de series de 2023. El calendario oficial de ese año es la "
+"referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
+" viaje."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Esta es una corrida real del algoritmo, guardada para que la veas sin "
+"esperar. Empieza con un calendario al azar que rompe reglas y prueba "
+"%(pasos)s cambios."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Paso de búsqueda"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo por turnos"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario al azar del inicio"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Todavía rompe alguna regla del calendario."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
+"oficial de las Grandes Ligas."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
+"con el que empezó."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Cumple las reglas de una temporada real: giras de hasta %(gira)s juegos "
+"seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
+"la temporada cabe en 186 días."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Es una prueba preliminar: el calendario oficial cuida más cosas que el "
+"viaje, como la televisión y los días festivos."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo (km)"
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Algoritmo por turnos: recocido simulado con la regla de temperatura que "
+"aprendió la programación genética. %(pasos)s cambios probados."
+msgstr ""
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo funciona el algoritmo"
+msgstr ""
+
+#: project/estado_motor.py
+msgid "Algoritmo por turnos (el más nuevo)"
+msgstr ""
+
+#: project/estado_motor.py
+msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
+msgstr ""
+
+#: tesis/demo.py
+msgid "Equipos y reglas"
+msgstr ""
+
+#: tesis/demo.py
+msgid ""
+"Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
+"cambiarlos."
+msgstr ""
+
+#: tesis/demo.py
+msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
+msgstr ""
+
+#: tesis/repeticion.py
+msgid ""
+"Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
+"calendario oficial y con el calendario al azar del inicio"
+msgstr ""
+
+#: tesis/repeticion.py
+msgid "Paso {gen} de {total}: {km} km"
+msgstr ""
+
+#: tesis/repeticion.py
+msgid ""
+"Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
+"búsqueda, de 0 a {ultima}."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "La liga que usa la tesis para sus pruebas."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Mexicana del Pacífico (LMP)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.2."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Mexicana de Béisbol (LMB), zona sur"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "9 equipos, del centro de México a la península de Yucatán."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.1."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.3."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "6 equipos, de Fukuoka a Hokkaido."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.4."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "Organización Coreana de Béisbol (KBO)"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 equipos. Dos comparten estadio en Seúl."
+msgstr ""
+
+#: tesis/torneos.py
+msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
+msgstr ""
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid ""
+"Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
+"para ver el calendario."
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo arma un calendario para el torneo y busca el que tenga menos "
+"viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
+"\"Siguiente\" sin cambiar nada."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
+"buenas ideas."
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
+"por \"SEA–OAK\"."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendarios"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario guardado"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Configuración:"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Resumen del calendario"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "juegos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "series"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "equipos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "primer juego; el último es el %(fin)s"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Los juegos, mes por mes"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
+"saber si juega en casa o de visita."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Todos los juegos en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver la tabla de %(n)s juegos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Hora"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Serie"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Este calendario todavía no tiene juegos."
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Genera un calendario en la guía de 5 pasos"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Qué más puedes hacer"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver todos los calendarios"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver el torneo"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Editar este calendario"
+msgstr ""
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Eliminar este calendario"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
+"algoritmo no fue mejor que elegir calendarios al azar."
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Pruébalo en la demo principal"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la tabla con todos los juegos"
+msgstr ""
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Abrir este calendario en su propia página"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario: %(t)s juegos"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver todos los juegos en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
+"(%(corridas)s corridas, %(equipos)s equipos)."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
+" te muestro cómo funciona."
+msgstr ""
+
+#: project/estado_motor.py
+msgid "Motor PG (versión mejorada)"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Mes"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ver un equipo"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Todos los equipos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "De visita"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "contra {rival}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "en {rival}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{casa} recibe a {visita}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Primero va el equipo que juega en casa."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Cada juego dice si el equipo juega en casa o de visita."
+msgstr ""
+
+#: tesis/historia.py
+msgid "Motor PG"
+msgstr ""
+
+#: tesis/historia.py
+msgid ""
+"Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
+"la tesis {tesis}."
+msgstr ""
+
+#: tesis/historia.py
+msgid "Motor PG (actual)"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ver el calendario por"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año anterior"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año siguiente"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Ir al mes"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos en {periodo}."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Año {anio}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Sin juegos"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Abrir esa semana"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Los días con número en un cuadro tienen juegos. Toca un día para ver su "
+"semana."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
+"Toca un día para ver su semana."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "No hay juegos en estas fechas."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Los estadios y los viajes"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Toca un estadio para ver cómo viaja ese equipo con el calendario del "
+"algoritmo."
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "Semana del {inicio} al {fin}"
+msgstr ""
+
+#: tesis/calendario_dinamico.py
+msgid "esta semana"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Mapa de los estadios del torneo"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Ver los viajes de un equipo"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Solo los estadios"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "{equipo}: {km} km de viaje en {n} traslados."
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "Recorrido en orden"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid "regreso a casa"
+msgstr ""
+
+#: tesis/mapa_torneo.py
+msgid ""
+"Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
+"el orden del calendario."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "La regla del motor PG, como árbol"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
+"diseñó la programación genética, no una persona."
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver cómo se aprendió, generación por generación"
+msgstr ""
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El motor PG por dentro: su árbol y sus generaciones"
+msgstr ""
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver una evolución real, generación por generación"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El motor PG por dentro"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
+"evolución real, generación por generación."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Programación genética · Árboles · Generaciones"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El algoritmo prueba millones de cambios al calendario. Algunos cambios "
+"empeoran el viaje un poco, pero ayudan a encontrar algo mejor después. La "
+"<strong>regla</strong> decide cuánto empeoramiento se acepta en cada paso. "
+"La programación genética no escribe esa regla a mano: la <strong>hace "
+"evolucionar</strong> como un árbol."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "La regla que usa el algoritmo hoy"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Se lee de abajo hacia arriba. Cada caja recibe los resultados de las cajas "
+"de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
+"empeoramiento se aceptan."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "avance"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "aceptados"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "suma, resta, por, entre"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "mínimo, máximo"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El menor o el mayor de dos números."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "decae"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Cómo se aprende: generación tras generación"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta es una evolución real, guardada para que la veas sin esperar: %(n)s "
+"árboles por generación, %(total)s generaciones, con los %(equipos)s equipos "
+"de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
+"<strong>costo</strong> es el viaje que logra: menos es mejor."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
+"logra %(m)s con el mismo esfuerzo."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta corrida es un ejemplo con las mismas piezas. Su mejor árbol puede ser "
+"distinto del que usa la demo, porque cada evolución empieza con árboles al "
+"azar."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver todas las generaciones en una tabla"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor costo (millones de km)"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mediana"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor árbol"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Probar la demo con un torneo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "entre"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "por"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "resta"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "suma"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "máximo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "mínimo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol de la regla: cada caja es una operación y las hojas son datos o "
+"números"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo de cada árbol en cada generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo (millones de km)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "El mejor árbol de cada generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "La mitad de los árboles está por debajo de esta línea"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Regla hecha a mano (referencia)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Un árbol de la población"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Árboles con costo más alto que el borde de arriba"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
+"{mediana}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "De dónde vienen sus {n} árboles: {lista}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de élite (los 2 mejores pasan igual)"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de cruce"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} de mutación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} copiados por torneo"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "{n} nuevos al azar"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es de élite: ya era el mejor y pasó igual."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Nació de un cruce entre dos árboles."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Nació de una mutación."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es la copia de un árbol que ganó un torneo."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Es un árbol nuevo, hecho al azar."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Árbol genealógico"
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Cada fila es una generación y cada círculo es un árbol, del mejor "
+"(izquierda) al peor (derecha). Las líneas unen a cada árbol con sus padres "
+"de la generación anterior. Toca un círculo para ver ese árbol y toda su "
+"familia."
+msgstr ""
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver un árbol de esta generación"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos} de {n} en la generación {gen}"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos}: {costo} millones de km"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Costo: {costo} millones de km."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
+"{gen}."
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
+"padres"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Gen {gen}"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Mejor que la regla hecha a mano"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Hasta 1 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Hasta 5 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "Más de 5 % peor"
+msgstr ""
+
+#: tesis/motor_pg.py
+msgid "La familia del árbol elegido"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "No encontramos esta página"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Ir a la portada"
+msgstr ""
+
+#: documentacion/templates/404.html
+msgid "Ver la demo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/_base.html
+msgid "Elige un torneo"
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo armó un calendario para cada torneo y buscó el que tiene menos "
+"viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
+"viajes de cada equipo."
+msgstr ""
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver el calendario"
+msgstr ""
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
+"de estadios y viajes."
+msgstr ""
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
+"computadora y aquí se guardó lo que encontró."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid "5 minutos"
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
+"estadios y los viajes de cada equipo."
+msgstr ""
+
+#: tesis/templates/tesis/inicio.html
+msgid "Abrir la demo"
+msgstr ""
+
+#: tesis/torneos.py
+msgid "10 de los 30 equipos, de costa a costa."
+msgstr ""

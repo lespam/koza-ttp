@@ -56,18 +56,6 @@ msgid "Resultados de optimización"
 msgstr "Optimization results"
 
 #: tesis/templates/tesis/dashboard.html
-msgid "Haz clic en el árbol para expandir"
-msgstr "Click the tree to expand"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Costo de viaje total:"
-msgstr "Total Travel Cost:"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Violaciones de reglas:"
-msgstr "Rule Violations:"
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Ejecutar optimización"
 msgstr "Run optimization"
 
@@ -116,18 +104,6 @@ msgid "Estado"
 msgstr "Status"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Distancia total (30 equipos)"
-msgstr "Total distance (30 teams)"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "¿Supera al azar?"
-msgstr "Does it beat randomly?"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Tesis (2026)"
-msgstr "Thesis (2026)"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Congelada"
 msgstr "Frozen"
 
@@ -136,32 +112,12 @@ msgid "No"
 msgstr "No"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "Versión mejorada"
-msgstr "Improved version"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "En desarrollo"
-msgstr "In development"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Sin resultados todavía"
-msgstr "No results yet"
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Por medir"
-msgstr "To be measured"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Registro de avances"
 msgstr "Progress Log"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Del más reciente al más antiguo."
 msgstr "From the most recent to the oldest."
-
-#: documentacion/templates/documentacion/avances.html
-msgid "Planeado"
-msgstr "Planned"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Operadores contextuales para el motor"
@@ -194,27 +150,12 @@ msgid "3 de noviembre de 2026"
 msgstr "November 3, 2026"
 
 #: documentacion/templates/documentacion/avances.html
-msgid "En curso"
-msgstr "Ongoing"
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Diagnóstico del motor"
 msgstr "Engine Diagnostics"
 
 #: documentacion/templates/documentacion/avances.html
-msgid ""
-"Revisión del código para confirmar por qué la PG no supera al azar. El cruce"
-" y la mutación rompen la viabilidad de los calendarios, y los pesos de la "
-"aptitud hacen que los hijos pierdan contra los padres de la generación "
-"inicial."
-msgstr ""
-"Code review to confirm why PG doesn't outperform chance. Crossover and "
-"mutation break the viability of calendars, and the weights of fitness cause "
-"offspring to lose to parents of the initial generation."
-
-#: documentacion/templates/documentacion/avances.html
 msgid "Hecho"
-msgstr "Fact"
+msgstr "Done"
 
 #: documentacion/templates/documentacion/avances.html
 msgid "Auditoría de la experiencia"
@@ -631,7 +572,7 @@ msgstr "Demo"
 
 #: documentacion/templates/documentacion/base.html
 msgid "Modo oscuro"
-msgstr "Dark Mode"
+msgstr "Dark mode"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Demo: calendario y viaje por equipo"
@@ -644,10 +585,6 @@ msgid ""
 msgstr ""
 "It generates a baseball calendar with genetic programming and measures how "
 "much each team travels."
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Demo · Viaje justo entre equipos"
-msgstr "Demo · Fair travel between teams"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Genera un calendario y"
@@ -663,6 +600,9 @@ msgid ""
 "parejo. ¿Quieres tus propios equipos? Usa la <a href=\"%(guia)s\">guía de 5 "
 "pasos</a>."
 msgstr ""
+"The AI (genetic programming) looks for schedules where travel is short and "
+"even. Do you want your own teams? Use the <a href=\"%(guia)s\">5-step "
+"guide</a>."
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Todavía no hay ninguna configuración"
@@ -695,22 +635,8 @@ msgid "Tarda unos segundos."
 msgstr "It takes a few seconds."
 
 #: tesis/templates/tesis/dashboard.html
-msgid ""
-"<strong>Ojo:</strong> la versión de la tesis no le ganó a un calendario al "
-"azar. El motor nuevo sí, en pruebas preliminares. Para un proyecto escolar, "
-"eso es una ventaja: tienes una línea base y una mejora que puedes medir."
-msgstr ""
-"<strong>Note:</strong> the thesis version didn't beat a random calendar. The"
-" new engine did, in preliminary tests. For a school project, that's an "
-"advantage: you have a baseline and an improvement that you can measure."
-
-#: tesis/templates/tesis/dashboard.html
 msgid "Calendario: %(torneo)s"
 msgstr "Schedule: %(torneo)s"
-
-#: tesis/templates/tesis/dashboard.html
-msgid "Configuración %(id)s"
-msgstr "Configuration %(id)s"
 
 #: tesis/templates/tesis/dashboard.html
 msgid "Para presentarlo a tu equipo"
@@ -787,14 +713,6 @@ msgstr "Run it on your computer"
 #: tesis/templates/tesis/dashboard.html
 msgid "Pídele ayuda a tu asistente de IA"
 msgstr "Ask your AI assistant for help"
-
-#: tesis/templates/tesis/dashboard.html
-msgid ""
-"Copia esta pregunta y pégala en el asistente que uses, junto con el archivo "
-"programa_genetico/programagenetico.py."
-msgstr ""
-"Copy this question and paste it into the wizard you use, along with the "
-"programa_genetico/programagenetico.py file."
 
 #: tesis/templates/tesis/dashboard.html
 msgid ""
@@ -919,7 +837,7 @@ msgstr "You can use existing ones or add a new one."
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Ver los últimos equipos registrados"
-msgstr "View Latest Registered Teams"
+msgstr "View latest registered teams"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar un equipo"
@@ -927,7 +845,7 @@ msgstr "Add a team"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Agregar equipo"
-msgstr "Add Equipment"
+msgstr "Add team"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Seguir al paso 2: liga"
@@ -935,7 +853,7 @@ msgstr "Continue to Step 2: League"
 
 #: tesis/templates/tesis/guia/equipos.html
 msgid "Necesitas al menos 2 equipos para seguir."
-msgstr "You need at least 2 teams to follow."
+msgstr "You need at least 2 teams to continue."
 
 #: tesis/templates/tesis/guia/inicio.html
 msgid "Guía: del registro al calendario"
@@ -1019,34 +937,8 @@ msgid "Programación genética para calendarios de béisbol"
 msgstr "Genetic Programming for Baseball Calendars"
 
 #: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP: la tesis de Leslie Dickinson (ITAM) sobre programación genética "
-"para calendarios de béisbol, con su resultado honesto y el motor mejorado."
-msgstr ""
-"Koza-TTP: Leslie Dickinson's (ITAM) thesis on genetic programming for "
-"baseball calendars, with its honest result and improved engine."
-
-#: tesis/templates/tesis/inicio.html
 msgid "Tesis ITAM · Programación genética · Béisbol"
 msgstr "ITAM Thesis · Genetic Programming · Baseball"
-
-#: tesis/templates/tesis/inicio.html
-msgid "Mi tesis dijo la verdad:"
-msgstr "My thesis told the truth:"
-
-#: tesis/templates/tesis/inicio.html
-msgid "el algoritmo no le ganó al azar."
-msgstr "The algorithm did not beat him randomly."
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Koza-TTP retoma esa tesis para hacer calendarios de temporadas de béisbol "
-"con programación genética. Aquí verás qué falló, por qué, y cómo lo estoy "
-"corrigiendo en público."
-msgstr ""
-"Koza-TTP takes up that thesis to make baseball season calendars with genetic"
-" programming. Here you will see what went wrong, why, and how I am "
-"correcting it in public."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Ingeniería en Computación, ITAM"
@@ -1063,14 +955,6 @@ msgstr "2 minutes"
 #: tesis/templates/tesis/inicio.html
 msgid "Entender la idea"
 msgstr "Understanding the Idea"
-
-#: tesis/templates/tesis/inicio.html
-msgid ""
-"Qué es la programación genética y por qué un calendario de béisbol es un "
-"problema difícil."
-msgstr ""
-"What is genetic programming and why a baseball calendar is a difficult "
-"problem."
 
 #: tesis/templates/tesis/inicio.html
 msgid "Empezar aquí"
@@ -1136,10 +1020,6 @@ msgid "Motor mejorado"
 msgstr "Improved engine"
 
 #: tesis/templates/tesis/inicio.html
-msgid "En pruebas: 31 %% menos distancia en 3 corridas."
-msgstr "In tests: 31%% less distance in 3 runs."
-
-#: tesis/templates/tesis/inicio.html
 msgid "En revisión"
 msgstr "In Review"
 
@@ -1150,3 +1030,2759 @@ msgstr "Translations"
 #: tesis/templates/tesis/inicio.html
 msgid "Automáticas, incluidas maya y otomí. Puedes corregirlas."
 msgstr "Automatic, including Maya and Otomí. You can fix them."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Frente a la búsqueda aleatoria"
+msgstr "Compared with random search"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "¿Es mejor que elegir al azar?"
+msgstr "Is it better than choosing at random?"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "En pruebas"
+msgstr "In testing"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "%(resultado)s, en %(corridas)s corridas con %(equipos)s equipos"
+msgstr "%(resultado)s, in %(corridas)s runs with %(equipos)s teams"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Sí, en pruebas preliminares"
+msgstr "Yes, in early tests"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"La demo todavía usa la versión de la tesis. El motor mejorado se comparó con"
+" una búsqueda aleatoria que revisa el mismo número de calendarios."
+msgstr ""
+"The demo still uses the thesis version. The improved engine was compared "
+"with a random search that checks the same number of schedules."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "8 de noviembre de 2026"
+msgstr "November 8, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Motor por bloques"
+msgstr "Block engine"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Cada parte del calendario (división, liga e interliga) se arma con bloques "
+"en los que todos juegan contra todos. Así las reglas de MLB se cumplen "
+"siempre. La programación genética elige y ordena los bloques para reducir el"
+" viaje."
+msgstr ""
+"Each part of the schedule (division, league and interleague) is built from "
+"blocks where every team plays every other team. This way the MLB rules are "
+"always met. Genetic programming chooses and orders the blocks to reduce "
+"travel."
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Resultado preliminar: %(resultado)s, en %(corridas)s corridas con "
+"%(equipos)s equipos."
+msgstr ""
+"Early result: %(resultado)s, in %(corridas)s runs with %(equipos)s teams."
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Revisión del código para confirmar por qué la PG no fue mejor que elegir "
+"calendarios al azar. El cruce y la mutación rompen la viabilidad de los "
+"calendarios, y los pesos de la aptitud hacen que los hijos pierdan contra "
+"los padres de la generación inicial."
+msgstr ""
+"Code review to confirm why GP was not better than choosing schedules at "
+"random. Crossover and mutation make schedules invalid, and the fitness "
+"weights make offspring lose to the parents of the first generation."
+
+#: documentacion/templates/documentacion/base.html
+msgid "Modo claro"
+msgstr "Light mode"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Motor: %(motor_demo)s"
+msgstr "Engine: %(motor_demo)s"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Para un proyecto escolar, eso es una ventaja: tienes una línea base y una "
+"mejora que puedes medir."
+msgstr ""
+"For a school project, this helps: you have a baseline and an improvement you"
+" can measure."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver los resultados de cada versión"
+msgstr "See the results of each version"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"En pruebas: %(resultado)s, en %(corridas)s corridas con %(equipos)s equipos."
+msgstr ""
+"In testing: %(resultado)s, in %(corridas)s runs with %(equipos)s teams."
+
+#: project/estado_motor.py
+msgid "Versión de la tesis (2026)"
+msgstr "Thesis version (2026)"
+
+#: project/estado_motor.py
+msgid "19.5 % más distancia que elegir calendarios al azar"
+msgstr "19.5 % more distance than choosing schedules at random"
+
+#: project/estado_motor.py
+msgid "13 % menos viaje que elegir calendarios al azar"
+msgstr "13 % less travel than choosing schedules at random"
+
+#: tesis/guia.py
+msgid "Abreviatura (por ejemplo, SEA)"
+msgstr "Abbreviation (for example, SEA)"
+
+#: tesis/guia.py
+msgid "Nombre del equipo"
+msgstr "Team name"
+
+#: tesis/guia.py
+msgid "Ciudad"
+msgstr "City"
+
+#: tesis/guia.py
+msgid "Latitud del estadio"
+msgstr "Stadium latitude"
+
+#: tesis/guia.py
+msgid "Longitud del estadio"
+msgstr "Stadium longitude"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: 47.59"
+msgstr "In decimal degrees. Example: 47.59"
+
+#: tesis/guia.py
+msgid "En grados decimales. Ejemplo: -122.33"
+msgstr "In decimal degrees. Example: -122.33"
+
+#: tesis/guia.py
+msgid "Equipos de la liga"
+msgstr "League teams"
+
+#: tesis/guia.py
+msgid "Nombre de la liga"
+msgstr "League name"
+
+#: tesis/guia.py
+msgid "Elige al menos 2 equipos."
+msgstr "Choose at least 2 teams."
+
+#: tesis/guia.py
+msgid "Nombre del torneo"
+msgstr "Tournament name"
+
+#: tesis/guia.py
+msgid "Primer día"
+msgstr "First day"
+
+#: tesis/guia.py
+msgid "Último día"
+msgstr "Last day"
+
+#: tesis/guia.py
+msgid "Juegos por serie"
+msgstr "Games per series"
+
+#: tesis/guia.py
+msgid "Series por equipo"
+msgstr "Series per team"
+
+#: tesis/guia.py
+msgid "El último día debe ser igual o posterior al primero."
+msgstr "The last day must be the same as or after the first day."
+
+#: tesis/guia.py
+msgid "Debe ser 1 o más."
+msgstr "Must be 1 or more."
+
+#: tesis/guia.py
+msgid "Nombre de la configuración"
+msgstr "Configuration name"
+
+#: tesis/guia.py
+msgid "Tamaño de la población"
+msgstr "Population size"
+
+#: tesis/guia.py
+msgid "Número de generaciones"
+msgstr "Number of generations"
+
+#: tesis/guia.py
+msgid "Probabilidad de cruce (0 a 1)"
+msgstr "Crossover probability (0 to 1)"
+
+#: tesis/guia.py
+msgid "Probabilidad de mutación (0 a 1)"
+msgstr "Mutation probability (0 to 1)"
+
+#: tesis/guia.py
+msgid "Debe estar entre 0 y 1."
+msgstr "Must be between 0 and 1."
+
+#: tesis/guia.py
+msgid "Equipos"
+msgstr "Teams"
+
+#: tesis/guia.py
+msgid "Liga"
+msgstr "League"
+
+#: tesis/guia.py
+msgid "Torneo"
+msgstr "Tournament"
+
+#: tesis/guia.py
+msgid "Configuración"
+msgstr "Configuration"
+
+#: tesis/guia.py
+msgid "Calendario"
+msgstr "Schedule"
+
+#: tesis/guia.py
+msgid "Primero completa este paso."
+msgstr "First complete this step."
+
+#: tesis/guia.py
+msgid "Equipo agregado."
+msgstr "Team added."
+
+#: tesis/guia.py
+msgid "Juegos generados."
+msgstr "Games generated."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "14 de noviembre de 2026"
+msgstr "November 14, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Algoritmo por turnos: le gana al calendario oficial de MLB 2023"
+msgstr "Turn-based algorithm: beats the official MLB 2023 schedule"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Quitamos la regla de que los 30 equipos jueguen series de 3 días al mismo "
+"tiempo. Con series de 2, 3 y 4 juegos y descansos, el mejor algoritmo viaja "
+"1.57 millones de km. El calendario oficial viaja 1.74 millones. Los dos "
+"cumplen las mismas reglas de realismo."
+msgstr ""
+"We removed the rule that all 30 teams play 3-day series at the same time. "
+"With series of 2, 3 and 4 games and breaks, the best algorithm travels 1.57 "
+"million km. The official calendar travels 1.74 million. Both meet the same "
+"rules of realism."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la investigación actual, con diagramas animados"
+msgstr "View current research, with animated diagrams"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "12 de noviembre de 2026"
+msgstr "November 12, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "La demo muestra la temporada 2023 real"
+msgstr "The demo shows the real 2023 season"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Puedes ver el calendario real de las Grandes Ligas de 2023 sin esperar a que"
+" corra el motor."
+msgstr ""
+"You can see the actual 2023 Major League Baseball schedule without waiting "
+"for the engine to run."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Ver la temporada 2023"
+msgstr "View the 2023 season"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "9 de noviembre de 2026"
+msgstr "November 9, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Historia paso a paso"
+msgstr "Step-by-step story"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Una explicación con el mapa de los 30 estadios, los árboles y la evolución, "
+"paso por paso."
+msgstr ""
+"An explanation with the map of the 30 stages, the trees and evolution, step "
+"by step."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Leer la historia"
+msgstr "Read the story"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Segunda auditoría de la experiencia"
+msgstr "Second audit of the experience"
+
+#: documentacion/templates/documentacion/avances.html
+msgid ""
+"Se repitió la revisión de accesibilidad, usabilidad e interacción humano-IA."
+" De los 28 puntos de la primera, 13 quedaron resueltos. La mayoría de los "
+"puntos nuevos ya se corrigieron."
+msgstr ""
+"The review of accessibility, usability and human-AI interaction was "
+"repeated. Of the 28 points in the first one, 13 were resolved. Most of the "
+"new points have already been corrected."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Se hizo con el motor por series y después con el motor por bloques."
+msgstr "He got the engine in series and then with the engine blocks."
+
+#: documentacion/templates/documentacion/avances.html
+msgid "5 de noviembre de 2026"
+msgstr "November 5, 2026"
+
+#: documentacion/templates/documentacion/avances.html
+msgid "Abrir la guía de 5 pasos"
+msgstr "Open the 5-step guide"
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Programación genética para hacer calendarios de béisbol. La tesis de Leslie "
+"Dickinson (ITAM), con resultados honestos."
+msgstr ""
+"Genetic programming to make baseball calendars. The thesis of Leslie "
+"Dickinson (ITAM), with honest results."
+
+#: documentacion/templates/documentacion/base.html
+msgid ""
+"Koza-TTP: mapa de los estadios de béisbol con la ruta de un equipo y un "
+"árbol de programación genética."
+msgstr ""
+"Koza-TTP: map of baseball stadiums with a team's route and a genetic "
+"programming tree."
+
+#: documentacion/templates/documentacion/base.html
+msgid "Ir al sitio principal"
+msgstr "Go to main site"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Menú"
+msgstr "Menu"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Cómo funciona"
+msgstr "How it works"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Leslie Dickinson"
+msgstr "Leslie Dickinson"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Sitio principal"
+msgstr "Main Site"
+
+#: documentacion/templates/documentacion/base.html
+msgid "Contacto"
+msgstr "Contact"
+
+#: documentacion/templates/documentacion/historico.html
+msgid "Mi tesis dijo la verdad"
+msgstr "My thesis told the truth"
+
+#: documentacion/templates/documentacion/historico.html
+msgid ""
+"El piloto de la tesis no fue mejor que elegir calendarios al azar: "
+"%(resultado)s. Reportarlo así, sin esconderlo, fue la decisión correcta. Ese"
+" resultado mostró qué había que corregir para hacer el motor mejorado."
+msgstr ""
+"The thesis pilot was no better than choosing calendars at random: "
+"%(resultado)s. Reporting it like this, without hiding it, was the right "
+"decision. That result showed what needed to be corrected to make the engine "
+"improved."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual"
+msgstr "Current Research"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Todo lo que probamos para ganarle al calendario oficial de MLB 2023, con "
+"diagramas animados."
+msgstr ""
+"Everything we tried to beat the official MLB 2023 schedule, with animated "
+"diagrams."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Investigación actual: ganarle al calendario oficial"
+msgstr "Current research: beating the official calendar"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Meta: un calendario de la temporada 2023 de las Grandes Ligas que viaje "
+"menos que el oficial y que cumpla las mismas reglas. El oficial viaja 1.74 "
+"millones de km."
+msgstr ""
+"Goal: A schedule for the 2023 Major League Baseball season that travels less"
+" than the official one and complies with the same rules. The official one "
+"travels 1.74 million km."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Actualizado el 14 de noviembre de 2026 (tarde). Estos algoritmos están en "
+"pruebas: el sitio y la demo todavía no los usan."
+msgstr ""
+"Updated November 14, 2026 (afternoon). These algorithms are in testing: the "
+"site and demo don't use them yet."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1. Resultados de todas las pruebas"
+msgstr "1. Results of all tests"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Cada barra es el viaje total de los 30 equipos en una temporada, en millones"
+" de km. Menos es mejor. Todas las cifras se midieron igual: cada equipo sale"
+" de su casa, va de estadio en estadio y regresa al final."
+msgstr ""
+"Each bar is the total journey of the 30 teams in a season, in millions of "
+"km. Less is better. All the figures were measured the same: each team leaves"
+" its home, goes from stadium to stadium and returns at the end."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total por versión del algoritmo"
+msgstr "Total trip by algorithm version"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmos de Koza-TTP"
+msgstr "Koza-TTP algorithms"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial 2023"
+msgstr "Official Calendar 2023"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Los dos algoritmos por turnos con recocido le ganan al oficial por cerca de "
+"9 %%. La tabla de abajo tiene los mismos datos."
+msgstr ""
+"The two turn-based annealing algorithms beat the officer by about 9%%. The "
+"table below has the same data."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Todas las pruebas, de la más antigua a la más reciente"
+msgstr "All tests, from oldest to most recent"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Viaje total"
+msgstr "Total Trip"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "¿Cumple las reglas?"
+msgstr "Does it play by the rules?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Qué aprendimos"
+msgstr "What we learned"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, sin reglas de realismo"
+msgstr "Block algorithm, no realism rules"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.85 millones de km"
+msgstr "1.85 million km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No: giras de hasta 36 juegos seguidos"
+msgstr "No: tours of up to 36 games in a row"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Parecía cerca del oficial, pero hacía trampa."
+msgstr "He seemed close to the officer, but he was cheating."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Algoritmo por bloques, con reglas"
+msgstr "Block algorithm, with rules"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.19 millones de km"
+msgstr "2.19 million km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "No logra cumplirlas"
+msgstr "Fails to meet them"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Los bloques fijos no dejan ordenar bien las giras."
+msgstr "Fixed blocks do not allow you to organize the tours well."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Bloques mezclados, con reglas"
+msgstr "Mixed blocks, with rulers"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2.00 millones de km"
+msgstr "2.00 million km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí"
+msgstr "Yes"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Mejor, pero los 30 equipos siguen jugando al mismo tiempo."
+msgstr "Better, but all 30 teams are still playing at the same time."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos con series de 2, 3 y 4 juegos + recocido simulado"
+msgstr "Shifts with sets of 2, 3 and 4 sets + simulated annealing"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.52 a 1.60 millones de km"
+msgstr "1.52 to 1.60 million km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3 de 4 corridas (una duró un día de más)"
+msgstr "3 out of 4 runs (one lasted an extra day)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Quitar la regla de \"todos al mismo tiempo\" es lo que le gana al oficial."
+msgstr "Removing the \"all at once\" rule is what wins the officer."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana como MLB + PG que solo acepta mejoras"
+msgstr "Shifts + week as MLB + PG that only accepts upgrades"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.70 millones de km (promedio)"
+msgstr "1.70 million km (average)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 4 de 4"
+msgstr "Yes, 4 out of 4"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Le gana al oficial por poco, pero casi empata con movimientos al azar."
+msgstr ""
+"He narrowly beats the officer, but almost equalizes with random moves."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Movimientos al azar, mismo esfuerzo que la PG"
+msgstr "Random movements, same effort as PG"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Línea base justa para medir a la PG."
+msgstr "Fair baseline to measure PG."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + recocido hecho a mano"
+msgstr "Shifts + week + handmade annealing"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.567 millones de km (promedio de 8 calendarios)"
+msgstr "1.567 million km (average of 8 calendars)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Aceptar cambios peores al principio ayuda mucho."
+msgstr "Accepting worse changes at the beginning helps a lot."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Turnos + semana + PG que aprende la temperatura"
+msgstr "Shifts + week + PG learning temperature"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.571 millones de km (promedio de 8 calendarios)"
+msgstr "1.571 million km (average of 8 calendars)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG diseña su propia regla y casi empata con la hecha a mano (0.3 %% más)."
+msgstr ""
+"The PG designs its own ruler and almost ties with the handmade one (0.3%% "
+"more)."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "La misma PG, con más variedad y más práctica"
+msgstr "The same PG, with more variety and more practice"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.583 millones de km (promedio de 8 calendarios)"
+msgstr "1.583 million km (average of 8 calendars)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Sí, 8 de 8"
+msgstr "Yes, 8 out of 8"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Practicar con corridas cortas no enseña la mejor regla para corridas largas."
+msgstr "Practicing with short runs doesn't teach the best rule for long runs."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Calendario oficial MLB 2023"
+msgstr "Official MLB 2023 Schedule"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "1.74 millones de km"
+msgstr "1.74 million km"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La meta. Además cumple reglas que no modelamos, como fechas de estadios y "
+"televisión."
+msgstr ""
+"The goal. It also complies with rules that we don't model, such as stadium "
+"dates and television."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Reglas de realismo: máximo 12 juegos seguidos en casa o de visita, no "
+"repetir rival en series seguidas, máximo 20 días seguidos con juego y una "
+"temporada de 186 días. Del calendario oficial solo guardamos las cifras "
+"calculadas, por los términos de uso de MLB."
+msgstr ""
+"Rules of realism: maximum 12 consecutive games at home or away, no repeat "
+"opponent in consecutive series, maximum 20 consecutive days with play and a "
+"season of 186 days. From the official calendar we only keep the calculated "
+"figures, per the MLB terms of use."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "2. El cambio grande: turnos con series de 2, 3 y 4 juegos"
+msgstr "2. The big change: turns with sets of 2, 3 and 4 games"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Antes, los 30 equipos jugaban series de 3 días al mismo tiempo, sin "
+"descansos. Ahora la temporada se divide en turnos de entre semana (4 días) y"
+" de fin de semana (3 días), como hace MLB. Cada equipo juega una serie de 2,"
+" 3 o 4 juegos, o descansa."
+msgstr ""
+"Before, all 30 teams played 3-day series at the same time, with no breaks. "
+"Now the season is divided into weekday (4 days) and weekend (3 days) shifts,"
+" just like MLB does. Each team plays a series of 2, 3 or 4 games, or rests."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Modelo anterior contra modelo por turnos"
+msgstr "Previous model vs. turn-based model"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Pausar"
+msgstr "Pause"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie (el número dice cuántos juegos)"
+msgstr "Series (the number says how many games)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Descanso"
+msgstr "Break"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Seis equipos en ocho turnos. En el modelo anterior todos juegan 3 días en "
+"cada turno. En el modelo por turnos las series duran 2, 3 o 4 días y hay "
+"descansos, así las giras se pueden armar con más libertad."
+msgstr ""
+"Six teams in eight shifts. In the previous model everyone plays 3 days in "
+"each shift. In the shift model the series last 2, 3 or 4 days and there are "
+"breaks, so the tours can be put together with more freedom."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "3. El movimiento principal: la cadena de Kempe"
+msgstr "3. The main movement: the Kempe chain"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para cambiar el calendario sin que un equipo juegue dos series a la vez, se "
+"toman dos turnos y una cadena de series que se alternan entre ellos. Todas "
+"las series de la cadena cambian de turno al mismo tiempo. El calendario "
+"sigue siendo válido."
+msgstr ""
+"To change the schedule without a team playing two series at once, two turns "
+"and a chain of series alternate between them are taken. All series in the "
+"chain change shifts at the same time. The schedule is still valid."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Cadena de Kempe entre el turno A y el turno B"
+msgstr "Kempe chain between turn A and turn B"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno A (línea continua)"
+msgstr "Series in Shift A (Solid Line)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Serie en el turno B (línea punteada)"
+msgstr "Series on Turn B (dotted line)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Ocho equipos. La cadena empieza en NYA y pasa por BOS, TOR y BAL. Sus cuatro"
+" series cambian de turno. Las demás series no se mueven."
+msgstr ""
+"Eight teams. The network starts in NYA and goes through BOS, TOR and BAL. "
+"Its four series change shifts. The other series do not move."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "4. ¿Por qué el recocido le ganó a la PG?"
+msgstr "4. Why did annealing beat PG?"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La primera PG usaba los mismos movimientos que el recocido, pero quedó en "
+"1.70 millones de km y el recocido en 1.58. Hay tres razones."
+msgstr ""
+"The first PG used the same movements as annealing, but it was 1.70 million "
+"km and annealing at 1.58. There are three reasons."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Solo aceptaba mejoras.</strong> Así se atora en el primer \"valle\" "
+"que encuentra. El recocido acepta empeorar un poco al principio, y eso le "
+"deja cruzar la \"colina\" y llegar a un valle más profundo."
+msgstr ""
+"<strong>He only accepted improvements.</strong> Thus he gets stuck in the "
+"first \"valley\" he finds. The annealing agrees to get a little worse at "
+"first, and that allows him to cross the \"hill\" and reach a deeper valley."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Gastaba esfuerzo.</strong> En cada generación prueba 16 recetas y "
+"solo conserva el calendario de la mejor. El recocido conserva cada paso que "
+"da."
+msgstr ""
+"<strong>He spent effort.</strong> In each generation he tries 16 recipes and"
+" only keeps the calendar of the best. The annealing preserves every step he "
+"takes."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"<strong>Repetía los mismos lugares.</strong> Los números fijos del árbol "
+"apuntan siempre a los mismos turnos y equipos. Los movimientos al azar "
+"recorren todo el calendario."
+msgstr ""
+"<strong>He repeated the same places.</strong> The fixed numbers in the tree "
+"always point to the same turns and teams. Random moves run through the "
+"entire calendar."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo mejoras contra aceptar cambios peores"
+msgstr "Only improvements against accepting worse changes"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Solo acepta mejoras (círculo)"
+msgstr "Only accepts upgrades (circle)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Recocido: acepta cambios peores (rombo)"
+msgstr "Annealing: accepts worse changes (rhombus)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La línea es el costo del calendario: más abajo es mejor. El círculo baja al "
+"primer valle y se queda ahí. El rombo sube la colina, porque acepta empeorar"
+" un poco, y llega al valle más profundo."
+msgstr ""
+"The line is the cost of the calendar: lower is better. The circle goes down "
+"to the first valley and stays there. The rhombus goes up the hill, because "
+"it agrees to get a little worse, and reaches the deepest valley."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "5. La PG que aprende cuándo aceptar cambios peores"
+msgstr "5. The PG Who Learns When to Accept Worse Changes"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Para corregir la razón 1, la PG ahora diseña la regla del recocido. Un árbol"
+" decide cuántos km de empeoramiento se aceptan en cada paso. Mira dos datos:"
+" qué tan avanzada va la corrida y cuántos cambios se aceptaron hace poco."
+msgstr ""
+"To correct reason 1, the PG now designs the annealing rule. A tree decides "
+"how many km of worsening are accepted in each step. Look at two pieces of "
+"data: how far along the run is and how many changes were recently accepted."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG practicó con corridas cortas en 2 calendarios. Después probamos el "
+"árbol ganador en 4 calendarios que nunca vio. Este es el árbol ganador:"
+msgstr ""
+"The PG practiced with short runs on 2 calendars. Then we tried the winning "
+"tree on 4 calendars that she never saw. This is the winning tree:"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"En palabras: la tolerancia es pequeña, de unos 60 a 1 200 km, y sube cuando "
+"casi no se aceptan cambios. La regla hecha a mano hace lo contrario: empieza"
+" en 20 000 km y baja poco a poco hasta 50."
+msgstr ""
+"In short: the tolerance is small, about 60 to 1,200 km, and it goes up when "
+"changes are almost not accepted. The hand-made ruler does the opposite: it "
+"starts at 20,000 km and gradually goes down to 50."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Tolerancia en km a lo largo de la corrida (escala logarítmica)"
+msgstr "Tolerance in km throughout the run (logarithmic scale)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Regla hecha a mano"
+msgstr "Handmade ruler"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan pocos cambios (5 %%)"
+msgstr "PG, if few changes are accepted (5%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "PG, si se aceptan muchos cambios (50 %%)"
+msgstr "PG, if many changes are accepted (50%%)"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La regla hecha a mano baja de 20 000 a 50 km. La de la PG se queda entre 60 "
+"y 1 200 km y depende de cuántos cambios se aceptan. Las dos llegan a "
+"calendarios de unos 1.57 millones de km."
+msgstr ""
+"The hand-made rule goes down from 20,000 to 50 km. The PG rule stays between"
+" 60 and 1,200 km and depends on how many changes are accepted. Both reach "
+"calendars of about 1.57 million km."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "6. Qué sigue"
+msgstr "6. What's Next"
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"La PG casi empata con el recocido, pero todavía no le gana. En 8 calendarios"
+" nuevos, la regla hecha a mano viaja 1.567 millones de km y la de la PG "
+"1.571."
+msgstr ""
+"The PG almost tied with annealing, but still does not beat it. In 8 new "
+"calendars, the handmade ruler travels 1.567 million km and that of the PG "
+"1.571."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"Probamos darle más variedad (sin recetas repetidas) y más práctica (3 "
+"calendarios, 32 recetas, 16 generaciones). Quedó peor: 1.583 millones de km."
+" La PG practica con corridas cortas de 40 000 pasos, pero la prueba usa 400 "
+"000. Una regla buena para correr poco no es la mejor para correr mucho."
+msgstr ""
+"We tried to give it more variety (without repeated recipes) and more "
+"practice (3 calendars, 32 recipes, 16 generations). It was worse: 1.583 "
+"million km. The PG practices with short runs of 40,000 steps, but the test "
+"uses 400,000. A good rule for running little is not the best for running a "
+"lot."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid ""
+"El siguiente paso es que la PG practique con corridas más parecidas a la "
+"prueba y que empiece desde la regla hecha a mano, para que solo pueda "
+"mejorarla."
+msgstr ""
+"The next step is for the PG to practice with runs that are more like the "
+"test and start from the handmade ruler, so that she can only improve it."
+
+#: documentacion/templates/documentacion/investigacion.html
+msgid "Ver el código de estas pruebas en GitHub"
+msgstr "View the code for these tests on GitHub"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo de la tesis"
+msgstr "Thesis algorithm"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Algoritmo original de la tesis (2026)"
+msgstr "Original Thesis Algorithm (2026)"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la temporada 2023 real, sin esperar"
+msgstr "Watch the real 2023 season, without waiting"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Haz clic en el árbol para verlo en grande."
+msgstr "Click on the tree to see it larger."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El árbol es el programa que arma el mejor calendario. Cada rama une juegos; "
+"las hojas son los juegos (fecha, equipo local y equipo visitante)."
+msgstr ""
+"The tree is the program that puts together the best calendar. Each branch "
+"joins games; the leaves are the games (date, home team, and away team)."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Viaje total de todos los equipos:"
+msgstr "Total travel of all teams:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Juegos que rompen reglas:"
+msgstr "Games that break rules:"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Una regla es que cada equipo juegue el número de juegos que pide el torneo. "
+"<strong>0 juegos que rompen reglas</strong> quiere decir que el calendario "
+"es válido."
+msgstr ""
+"One rule is that each team plays the number of games that the tournament "
+"calls for. <strong>0 games that break rules</strong> means that the schedule"
+" is valid."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Puede tardar de unos segundos a varios minutos. Depende del número de "
+"equipos."
+msgstr ""
+"It can take a few seconds to several minutes. It depends on the number of "
+"computers."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "El motor está trabajando."
+msgstr "The engine is working."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Crea calendarios, los combina y se queda con los mejores. No cierres esta "
+"página."
+msgstr ""
+"He creates calendars, combines them, and keeps the best ones. Don't close "
+"this page."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Parámetros guardados"
+msgstr "Saved parameters"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Configuración «%(nombre)s»"
+msgstr "\"%(nombre)s\" configuration"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Importante:</strong> el motor de la tesis guarda estos valores, pero"
+" no los usa. Siempre corre con población 100, 20 generaciones, cruce 0.8 y "
+"mutación 0.2."
+msgstr ""
+"<strong>Important:</strong> the thesis engine saves these values, but does "
+"not use them. It always runs with a population of 100, 20 generations, 0.8 "
+"crossover and 0.2 mutation."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Comandos para correrlo"
+msgstr "Commands to run it"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"Copia esta pregunta y pégala en el asistente que uses. Adjunta el archivo "
+"programa_genetico/programagenetico.py (motor de la tesis) o "
+"programa_genetico/motor_bloques.py (motor mejorado)."
+msgstr ""
+"Copy this question and paste it into the wizard you use. Attach the "
+"programa_genetico/programagenetico.py (thesis engine) or "
+"programa_genetico/motor_bloques.py (enhanced engine) file."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Árbol del mejor calendario"
+msgstr "Best Calendar Tree"
+
+#: tesis/templates/tesis/demo/_campo.html
+msgid "De %(a)s a %(b)s."
+msgstr "From %(a)s to %(b)s."
+
+#: tesis/templates/tesis/demo/_pasos.html
+msgid "Pasos de la demo"
+msgstr "Demo Steps"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El torneo"
+msgstr "The tournament"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "El algoritmo"
+msgstr "The algorithm"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Siguiente: ver el calendario"
+msgstr "Next: View the calendar"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"Demo de Koza-TTP: arma un calendario de béisbol con el algoritmo más nuevo "
+"en 3 pasos."
+msgstr ""
+"Koza-TTP Demo: Build a baseball calendar with the newest algorithm in 3 "
+"steps."
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Prefieres ver una temporada real completa?"
+msgstr "Prefer to watch a full royal season?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver la temporada 2023: 30 equipos contra el calendario oficial"
+msgstr "Watch the 2023 season: 30 teams against the official calendar"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "¿Quieres registrar tus propios equipos y estadios?"
+msgstr "Want to register your own teams and stadiums?"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Hazlo tú mismo en la guía de 5 pasos"
+msgstr "Do It Yourself in the 5-Step Guide"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Demo: el calendario"
+msgstr "Demo: the calendar"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Paso 3: el calendario"
+msgstr "Step 3: The Calendar"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Algoritmo más nuevo: modelo por turnos"
+msgstr "Newer algorithm: Turn-based model"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "<strong>%(nombre)s</strong>: %(n)s equipos."
+msgstr "<strong>%(nombre)s</strong>: %(n)s teams."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Qué logró el algoritmo"
+msgstr "What the algorithm achieved"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje total de todos los equipos con el calendario del algoritmo."
+msgstr "Total travel of all teams with the algorithm's schedule."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Viaje con un calendario hecho al azar, antes de optimizar."
+msgstr "Travel with a randomly made calendar, before optimizing."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Menos viaje que el calendario al azar."
+msgstr "Less travel than the random calendar."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cumple todas las reglas"
+msgstr "Follow all the rules"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario al azar rompía %(a)s."
+msgstr "The calendar randomly broke %(a)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué reglas revisa?"
+msgstr "What rules do you review?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Máximo 12 juegos seguidos en casa o de visita. Aquí: %(n)s en casa y %(m)s "
+"de visita."
+msgstr ""
+"Maximum 12 home or away games in a row. Here: %(n)s at home and %(m)s away."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Máximo 20 días seguidos con juego. Aquí: %(n)s."
+msgstr "Maximum 20 days in a row with play. Here: %(n)s."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "No jugar contra el mismo rival en dos series seguidas."
+msgstr "Not playing against the same opponent in two series in a row."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Juegos en casa cerca de la mitad. Aquí: de %(a)s a %(b)s por equipo."
+msgstr "Home games about half. Here: %(a)s to %(b)s per team."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cómo bajó el viaje"
+msgstr "How the trip went down"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El viaje total bajó de %(a)s km a %(b)s km en %(p)s pasos de búsqueda."
+msgstr ""
+"The total trip dropped from %(a)s km to %(b)s km in %(p)s search steps."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "En casa"
+msgstr "At home"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Visita"
+msgstr "Visit"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Todos los juegos"
+msgstr "All Games"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "¿Qué sigue?"
+msgstr "What's next?"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Ver la temporada 2023 completa: 30 equipos contra el calendario oficial"
+msgstr "Watch the full 2023 season: 30 teams against the official calendar"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Entender cómo funciona en 2 minutos"
+msgstr "Understand how it works in 2 minutes"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Hazlo tú mismo: registra tus equipos en la guía de 5 pasos"
+msgstr "Do it yourself: register your teams in the 5-step guide"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver el algoritmo original de la tesis"
+msgstr "See the original algorithm of the thesis"
+
+#: tesis/templates/tesis/historia.html
+msgid "Entender la idea en 2 minutos"
+msgstr "Understand the idea in 2 minutes"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Historia animada de Koza-TTP: el mapa de los viajes del béisbol, los árboles"
+" de la programación genética y el camino del piloto de la tesis al motor "
+"mejorado."
+msgstr ""
+"Koza-TTP animated story: the map of baseball journeys, the trees of genetic "
+"programming and the path of the pilot from thesis to improved engine."
+
+#: tesis/templates/tesis/historia.html
+msgid "2 minutos · 7 pasos"
+msgstr "2 minutes · 7 steps"
+
+#: tesis/templates/tesis/historia.html
+msgid "Pasos de la historia"
+msgstr "Steps of history"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadios"
+msgstr "Stadiums"
+
+#: tesis/templates/tesis/historia.html
+msgid "Viajes"
+msgstr "Travel"
+
+#: tesis/templates/tesis/historia.html
+msgid "Árbol"
+msgstr "Tree"
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce"
+msgstr "Crossover"
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación"
+msgstr "Mutation"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generaciones"
+msgstr "Generations"
+
+#: tesis/templates/tesis/historia.html
+msgid "Resultado"
+msgstr "Result"
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 1 · El problema"
+msgstr "Part 1 · The Problem"
+
+#: tesis/templates/tesis/historia.html
+msgid "30 equipos tienen que jugar entre sí"
+msgstr "30 teams have to play each other"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Las Grandes Ligas de béisbol tienen 30 equipos. Cada equipo juega 162 "
+"partidos en una temporada."
+msgstr ""
+"Major League Baseball has 30 teams. Each team plays 162 games in a season."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Un calendario dice quién juega contra quién, en qué fecha y en qué estadio."
+msgstr ""
+"A calendar tells who plays against whom, on what date and in which stadium."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca un estadio del mapa para ver su nombre."
+msgstr "Tap a stadium on the map to see its name."
+
+#: tesis/templates/tesis/historia.html
+msgid "Cada viaje cuesta tiempo y dinero"
+msgstr "Every trip costs time and money"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cuando un equipo juega de visita, viaja en avión. Un mal calendario lo hace "
+"cruzar el país muchas veces."
+msgstr ""
+"When a team plays on the road, they travel by plane. A bad schedule makes "
+"them cross the country many times."
+
+#: tesis/templates/tesis/historia.html
+msgid "Viaje de una gira de ejemplo, con las fechas en orden al azar."
+msgstr "An example tour trip, with the dates in random order."
+
+#: tesis/templates/tesis/historia.html
+msgid "Toca otro estadio para ver la gira de ese equipo."
+msgstr "Tap another stadium to watch that team's tour."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 2 · La idea de la tesis"
+msgstr "Part 2 · The idea of the thesis"
+
+#: tesis/templates/tesis/historia.html
+msgid "Un calendario se puede escribir como un árbol"
+msgstr "A calendar can be written as a tree"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La programación genética no escribe el calendario a mano. Escribe "
+"<strong>instrucciones</strong> para mejorarlo."
+msgstr ""
+"Genetic programming doesn't write the calendar by hand. It <strong>writes "
+"instructions</strong> to improve it."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Esas instrucciones forman un árbol. Las <strong>hojas</strong> son series de"
+" juegos, por ejemplo \"SEA–NYA\". Las <strong>ramas</strong> son acciones, "
+"por ejemplo \"intercambiar\" dos series de fecha o \"invertir localía\" "
+"(cambiar quién juega en casa)."
+msgstr ""
+"These instructions form a tree. <strong>Leaves</strong> are series of games,"
+" such as \"SEA–NYA.\" <strong>Branches</strong> are actions, such as "
+"\"swapping\" two date series or \"inverting locality\" (changing who plays "
+"at home)."
+
+#: tesis/templates/tesis/historia.html
+msgid "Cruce: dos árboles se mezclan"
+msgstr "Crossing: Two trees mix"
+
+#: tesis/templates/tesis/historia.html
+msgid "Se toman dos árboles que funcionan bien. Cada uno da una rama."
+msgstr "Two trees that work well are taken. Each one gives a branch."
+
+#: tesis/templates/tesis/historia.html
+msgid "Mutación: un cambio pequeño al azar"
+msgstr "Mutation: A small, random change"
+
+#: tesis/templates/tesis/historia.html
+msgid "La mutación sirve para probar ideas nuevas que ningún padre tenía."
+msgstr "Mutation serves to test new ideas that no parent had."
+
+#: tesis/templates/tesis/historia.html
+msgid "Parte 3 · El resultado"
+msgstr "Part 3 · The Result"
+
+#: tesis/templates/tesis/historia.html
+msgid "Generación tras generación"
+msgstr "Generation after generation"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"Cada generación tiene muchos árboles. Los que producen calendarios con menos"
+" viaje tienen más hijos."
+msgstr ""
+"Each generation has many trees. Those who produce calendars with less travel"
+" have more children."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"La línea punteada es la meta mínima: el mejor calendario que se encuentra "
+"<strong>eligiendo al azar</strong> con el mismo esfuerzo."
+msgstr ""
+"The dotted line is the minimum goal: the best calendar that is "
+"<strong>chosen at random</strong> with the same effort."
+
+#: tesis/templates/tesis/historia.html
+msgid "Elige un motor para ver cómo le fue."
+msgstr "Choose an engine to see how it fared."
+
+#: tesis/templates/tesis/historia.html
+msgid "Del piloto a un motor que funciona"
+msgstr "From the pilot to a working engine"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El piloto de la tesis (2026) <strong>no fue mejor</strong> que elegir "
+"calendarios al azar: %(resultado)s."
+msgstr ""
+"The pilot of the thesis (2026) <strong>was no better</strong> than choosing "
+"calendars at random: %(resultado)s."
+
+#: tesis/templates/tesis/historia.html
+msgid "Probar la herramienta en 5 pasos"
+msgstr "Test the tool in 5 steps"
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver los 30 estadios como tabla"
+msgstr "View all 30 stadiums as a table"
+
+#: tesis/templates/tesis/historia.html
+msgid "Datos del archivo teams.csv del proyecto."
+msgstr "Data from the teams.csv project file."
+
+#: tesis/templates/tesis/historia.html
+msgid "Código"
+msgstr "Code"
+
+#: tesis/templates/tesis/historia.html
+msgid "Equipo"
+msgstr "Team"
+
+#: tesis/templates/tesis/historia.html
+msgid "Estadio"
+msgstr "Stadium"
+
+#: tesis/templates/tesis/historia.html
+msgid "Lugar"
+msgstr "Location"
+
+#: tesis/templates/tesis/historia.html
+msgid "Anterior"
+msgstr "Previous"
+
+#: tesis/templates/tesis/historia.html
+msgid "Siguiente"
+msgstr "Next"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP: programación genética para calendarios de béisbol. Empezó como "
+"tesis de Leslie Dickinson (ITAM) y hoy tiene un motor que supera al azar."
+msgstr ""
+"Koza-TTP: genetic programming for baseball calendars. It began as a thesis "
+"by Leslie Dickinson (ITAM) and today has an engine that overcomes chance."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Una historia animada: el mapa de los viajes, los árboles de la programación "
+"genética y el resultado."
+msgstr ""
+"An animated story: the map of the journeys, the trees of genetic programming"
+" and the result."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023"
+msgstr "Season 2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Demo con datos reales · Grandes Ligas 2023"
+msgstr "Demo with real data · Major League Baseball 2023"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Reproducir"
+msgstr "Play"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Generación"
+msgstr "Generation"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Tabla que se desliza de lado"
+msgstr "Sideways sliding board"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de los 30 equipos en toda la temporada regular."
+msgstr "Travel of the 30 teams throughout the regular season."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Gira más larga (juegos seguidos de visita)"
+msgstr "Longest tour (away games in a row)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Más juegos seguidos en casa"
+msgstr "More home games in a row"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial de las Grandes Ligas"
+msgstr "Major League Baseball Official"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "millones de km"
+msgstr "million km"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Viaje de cada equipo"
+msgstr "Travel by team"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cambia entre los dos calendarios para ver qué equipos viajan más."
+msgstr "Switch between the two schedules to see which teams travel the most."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario del mapa"
+msgstr "Map Calendar"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial"
+msgstr "Official"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Ver los 30 equipos como tabla"
+msgstr "View all 30 teams as a table"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Oficial (km)"
+msgstr "Official (km)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "De dónde salen los datos"
+msgstr "Where the data comes from"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Calendario oficial: temporada regular 2023 de las Grandes Ligas (MLB Stats "
+"API). Aquí solo guardamos las cifras calculadas, no el calendario."
+msgstr ""
+"Official schedule: Major League Baseball 2023 regular season (MLB Stats "
+"API). We only keep the calculated numbers here, not the schedule."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Distancias: línea recta entre estadios (fórmula del semiverseno). Cada "
+"equipo sale de su casa, viaja de estadio en estadio y regresa al final."
+msgstr ""
+"Distances: straight line between stadiums (semiverse formula). Each team "
+"leaves its home, travels from stadium to stadium and returns at the end."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Haz tu propio torneo"
+msgstr "Make Your Own Tournament"
+
+#: documentacion/investigacion.py
+msgid "Bloques, con reglas"
+msgstr "Blocks, with rules"
+
+#: documentacion/investigacion.py
+msgid "Turnos + movimientos al azar"
+msgstr "Turns + Random Moves"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG (solo mejoras)"
+msgstr "Turns + PG (upgrades only)"
+
+#: documentacion/investigacion.py
+msgid "Turnos + PG que aprende la temperatura"
+msgstr "Shifts + PG learning temperature"
+
+#: documentacion/investigacion.py
+msgid "Turnos + recocido a mano"
+msgstr "Shifts + hand annealing"
+
+#: documentacion/investigacion.py
+msgid "Antes: todos juegan 3 días en cada turno"
+msgstr "Old: Everyone plays 3 days each turn"
+
+#: documentacion/investigacion.py
+msgid "Ahora: series de 2, 3 y 4 juegos, con descansos"
+msgstr "Now: 2, 3 and 4 game series, with breaks"
+
+#: documentacion/investigacion.py
+msgid "Turno"
+msgstr "Turn"
+
+#: documentacion/investigacion.py
+msgid "entre semana"
+msgstr "weekdays"
+
+#: documentacion/investigacion.py
+msgid "fin de semana"
+msgstr "Weekend"
+
+#: documentacion/investigacion.py
+msgid "Turno A"
+msgstr "Turn A"
+
+#: documentacion/investigacion.py
+msgid "Turno B"
+msgstr "Turn B"
+
+#: documentacion/investigacion.py
+msgid "1. Elegimos un equipo y dos turnos"
+msgstr "1. We choose a team and two shifts"
+
+#: documentacion/investigacion.py
+msgid "2. Seguimos la cadena: A, B, A, B…"
+msgstr "2. We follow the chain: A, B, A, B..."
+
+#: documentacion/investigacion.py
+msgid "3. Las series de la cadena cambian de turno"
+msgstr "3. Chain series switch shifts"
+
+#: documentacion/investigacion.py
+msgid "Costo del calendario"
+msgstr "Calendar Cost"
+
+#: documentacion/investigacion.py
+msgid "mejor"
+msgstr "best"
+
+#: documentacion/investigacion.py
+msgid "primer valle"
+msgstr "First Valley"
+
+#: documentacion/investigacion.py
+msgid "valle más profundo"
+msgstr "Deeper valley"
+
+#: documentacion/investigacion.py
+msgid "Avance de la corrida"
+msgstr "Progress of the bullfight"
+
+#: documentacion/investigacion.py
+msgid "inicio"
+msgstr "Home"
+
+#: documentacion/investigacion.py
+msgid "fin"
+msgstr "End"
+
+#: documentacion/investigacion.py
+msgid "a mano"
+msgstr "by hand"
+
+#: documentacion/investigacion.py
+msgid "PG, 5 %"
+msgstr "PG, 5%"
+
+#: documentacion/investigacion.py
+msgid "PG, 50 %"
+msgstr "PG, 50%"
+
+#: tesis/demo.py
+msgid "Mi torneo de prueba"
+msgstr "My Test Tournament"
+
+#: tesis/demo.py
+msgid "Opcional. Si lo dejas así, se usa este nombre."
+msgstr "Optional. If you leave it at that, this name is used."
+
+#: tesis/demo.py
+msgid "Equipos del torneo"
+msgstr "Tournament teams"
+
+#: tesis/demo.py
+msgid "Elige al menos %(n)d equipos."
+msgstr "Choose at least %(n)d teams."
+
+#: tesis/demo.py
+msgid "Elige como máximo %(n)d equipos."
+msgstr "Choose at most %(n)d teams."
+
+#: tesis/historia.py
+msgid "Mapa de los 30 estadios de las Grandes Ligas"
+msgstr "Map of the 30 stadiums of the Major Leagues"
+
+#: tesis/historia.py
+msgid "Gira de ejemplo de {equipo}: 12 visitas en orden al azar."
+msgstr "{Team} example tour: 12 visits in random order."
+
+#: tesis/historia.py
+msgid "Elegiste {equipo}. Sigue al paso 2 para ver sus viajes."
+msgstr "You chose {team}. Follow step 2 to see their travels."
+
+#: tesis/historia.py
+msgid "km"
+msgstr "km"
+
+#: tesis/historia.py
+msgid "combinar"
+msgstr "Combine"
+
+#: tesis/historia.py
+msgid "intercambiar"
+msgstr "Exchange"
+
+#: tesis/historia.py
+msgid "invertir localía"
+msgstr "Invest Locality"
+
+#: tesis/historia.py
+msgid "casa"
+msgstr "Home"
+
+#: tesis/historia.py
+msgid "visita"
+msgstr "Visit"
+
+#: tesis/historia.py
+msgid "Padre A"
+msgstr "Parent A"
+
+#: tesis/historia.py
+msgid "Padre B"
+msgstr "Parent B"
+
+#: tesis/historia.py
+msgid "Hijo"
+msgstr "Son"
+
+#: tesis/historia.py
+msgid ""
+"Árbol de ejemplo: combinar, con dos ramas: intercambiar SEA–NYA con BOS–TEX,"
+" e invertir localía de LAN–CHN en casa."
+msgstr ""
+"Example tree: combine, with two branches: exchange SEA-NYA with BOS-TEX, and"
+" invest LAN-CHN locality at home."
+
+#: tesis/historia.py
+msgid ""
+"Cruce: el padre A da su rama izquierda y el padre B da su rama izquierda; el"
+" hijo combina las dos."
+msgstr ""
+"Crossover: father A gives his left branch and father B gives his left "
+"branch; the son combines the two."
+
+#: tesis/historia.py
+msgid "Mutación: en el árbol, la hoja SEA–NYA cambia a SEA–OAK."
+msgstr "Mutation: On the tree, the SEA–NYA leaf changes to SEA–OAK."
+
+#: tesis/historia.py
+msgid "Ver otra vez"
+msgstr "Watch again"
+
+#: tesis/historia.py
+msgid "Viaje (azar = 100)"
+msgstr "Travel (random = 100)"
+
+#: tesis/historia.py
+msgid "Azar"
+msgstr "Chance"
+
+#: tesis/historia.py
+msgid "Población (48 árboles)"
+msgstr "Population (48 trees)"
+
+#: tesis/historia.py
+msgid "Más color = menos viaje"
+msgstr "More color = less travel"
+
+#: tesis/historia.py
+msgid "Motor de la tesis"
+msgstr "Thesis Engine"
+
+#: tesis/historia.py
+msgid "{motor} · generación {g} de {total}"
+msgstr "{engine} · {g} generation of {total}"
+
+#: tesis/historia.py
+msgid "{motor} · terminó: {resultado}."
+msgstr "{engine} · ended: {result}."
+
+#: tesis/historia.py
+msgid ""
+"{motor}: empieza en {inicio} y termina en {fin} (azar = 100). Resultado: "
+"{resultado}."
+msgstr ""
+"{engine}: starts at {start} and ends at {end} (chance = 100). Result: "
+"{result}."
+
+#: tesis/historia.py
+msgid "Motor de la tesis (2026)"
+msgstr "Thesis Engine (2026)"
+
+#: tesis/historia.py
+msgid "Elegir calendarios al azar"
+msgstr "Choosing calendars at random"
+
+#: tesis/historia.py
+msgid "También puedes usar las flechas del teclado."
+msgstr "You can also use the arrow keys on your keyboard."
+
+#: tesis/repeticion.py
+msgid "Calendario oficial"
+msgstr "Official calendar"
+
+#: tesis/repeticion.py
+msgid ""
+"Mapa: cada círculo es un equipo; más grande significa más kilómetros en la "
+"temporada"
+msgstr "Map: Each circle is a team; bigger means more miles in the season"
+
+#: tesis/repeticion.py
+msgid "{equipo}: {km} km"
+msgstr "{team}: {km} km"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Un mejor calendario de la MLB <span class=\"clave\">con programación "
+"genética.</span>"
+msgstr ""
+"A better MLB schedule <span class=\"clave\">with genetic programming.</span>"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Demo: equipos y reglas"
+msgstr "Demo: teams and rules"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Paso 2: equipos y reglas"
+msgstr "Step 2: teams and rules"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Torneo:"
+msgstr "Tournament:"
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid "Elegir otro torneo"
+msgstr "Choose another tournament"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Demo: elige un torneo"
+msgstr "Demo: choose a tournament"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Paso 1: elige un torneo"
+msgstr "Step 1: choose a tournament"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Siguiente: equipos y reglas"
+msgstr "Next: teams and rules"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Cambiar equipos o reglas y volver a correr"
+msgstr "Change teams or rules and run again"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El algoritmo más nuevo, por turnos, va más lejos: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+"The newest algorithm, based on turns, goes further: %(resultado)s, in a "
+"preliminary test."
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver la temporada 2023 completa"
+msgstr "See the full 2023 season"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Temporada 2023: el algoritmo contra el calendario real"
+msgstr "2023 season: the algorithm against the real schedule"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Repetición de una corrida del algoritmo más nuevo con los 30 equipos de las "
+"Grandes Ligas en 2023, comparada con el calendario oficial y con el azar."
+msgstr ""
+"Replay of a run of the newest algorithm with the 30 Major League Baseball "
+"teams in 2023, compared with the official schedule and with a random one."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Usamos los 30 equipos de las Grandes Ligas, sus estadios reales y la misma "
+"estructura de series de 2023. El calendario oficial de ese año es la "
+"referencia. El algoritmo más nuevo, por turnos, arma una temporada con menos"
+" viaje."
+msgstr ""
+"We use the 30 Major League Baseball teams, their real ballparks and the same"
+" series structure as 2023. The official schedule of that year is the "
+"reference. The newest algorithm, based on turns, builds a season with less "
+"travel."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo bajan los kilómetros mientras busca el algoritmo"
+msgstr "How the kilometers go down while the algorithm searches"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Esta es una corrida real del algoritmo, guardada para que la veas sin "
+"esperar. Empieza con un calendario al azar que rompe reglas y prueba "
+"%(pasos)s cambios."
+msgstr ""
+"This is a real run of the algorithm, saved so you can watch it without "
+"waiting. It starts with a random schedule that breaks rules and tries "
+"%(pasos)s changes."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Paso de búsqueda"
+msgstr "Search step"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo por turnos"
+msgstr "Turn-based algorithm"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Calendario al azar del inicio"
+msgstr "Random starting schedule"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Todavía rompe alguna regla del calendario."
+msgstr "It still breaks a schedule rule."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"El algoritmo viaja <strong>%(pct)s %% menos</strong> que el calendario "
+"oficial de las Grandes Ligas."
+msgstr ""
+"The algorithm travels <strong>%(pct)s %% less</strong> than the official "
+"Major League Baseball schedule."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"También viaja <strong>%(pct)s %% menos</strong> que el calendario al azar "
+"con el que empezó."
+msgstr ""
+"It also travels <strong>%(pct)s %% less</strong> than the random schedule it"
+" started with."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Cumple las reglas de una temporada real: giras de hasta %(gira)s juegos "
+"seguidos de visita (el oficial tiene %(oficial)s), 162 juegos por equipo y "
+"la temporada cabe en 186 días."
+msgstr ""
+"It follows the rules of a real season: road trips of up to %(gira)s games in"
+" a row (the official one has %(oficial)s), 162 games per team, and the "
+"season fits in 186 days."
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Es una prueba preliminar: el calendario oficial cuida más cosas que el "
+"viaje, como la televisión y los días festivos."
+msgstr ""
+"This is a preliminary test: the official schedule takes care of more than "
+"travel, such as TV and holidays."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo"
+msgstr "Algorithm"
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Algoritmo (km)"
+msgstr "Algorithm (km)"
+
+#: tesis/templates/tesis/repeticion.html
+msgid ""
+"Algoritmo por turnos: recocido simulado con la regla de temperatura que "
+"aprendió la programación genética. %(pasos)s cambios probados."
+msgstr ""
+"Turn-based algorithm: simulated annealing with the temperature rule learned "
+"by genetic programming. %(pasos)s changes tried."
+
+#: tesis/templates/tesis/repeticion.html
+msgid "Cómo funciona el algoritmo"
+msgstr "How the algorithm works"
+
+#: project/estado_motor.py
+msgid "Algoritmo por turnos (el más nuevo)"
+msgstr "Turn-based algorithm (the newest)"
+
+#: project/estado_motor.py
+msgid "11 % menos viaje que el calendario oficial de las Grandes Ligas 2023"
+msgstr ""
+"11 % less travel than the official 2023 Major League Baseball schedule"
+
+#: tesis/demo.py
+msgid "Equipos y reglas"
+msgstr "Teams and rules"
+
+#: tesis/demo.py
+msgid ""
+"Cada torneo trae sus equipos y reglas ya elegidos. En el paso 2 puedes "
+"cambiarlos."
+msgstr ""
+"Each tournament comes with its teams and rules already chosen. You can "
+"change them in step 2."
+
+#: tesis/demo.py
+msgid "Ya están marcados. Puedes quitar o agregar: de 3 a 10 equipos."
+msgstr ""
+"They are already checked. You can remove or add teams: from 3 to 10 teams."
+
+#: tesis/repeticion.py
+msgid ""
+"Kilómetros de la temporada mientras busca el algoritmo, comparados con el "
+"calendario oficial y con el calendario al azar del inicio"
+msgstr ""
+"Season kilometers while the algorithm searches, compared with the official "
+"schedule and with the random starting schedule"
+
+#: tesis/repeticion.py
+msgid "Paso {gen} de {total}: {km} km"
+msgstr "Step {gen} of {total}: {km} km"
+
+#: tesis/repeticion.py
+msgid ""
+"Eje vertical: de {min} a {max} millones de km. Eje horizontal: pasos de "
+"búsqueda, de 0 a {ultima}."
+msgstr ""
+"Vertical axis: from {min} to {max} million km. Horizontal axis: search "
+"steps, from 0 to {ultima}."
+
+#: tesis/torneos.py
+msgid "Grandes Ligas (MLB), Estados Unidos y Canadá"
+msgstr "Major League Baseball (MLB), United States and Canada"
+
+#: tesis/torneos.py
+msgid "La liga que usa la tesis para sus pruebas."
+msgstr "The league the thesis uses for its tests."
+
+#: tesis/torneos.py
+msgid "Liga Mexicana del Pacífico (LMP)"
+msgstr "Mexican Pacific League (LMP)"
+
+#: tesis/torneos.py
+msgid "10 equipos del noroeste de México. Series de 3 juegos en dos vueltas."
+msgstr "10 teams from northwest Mexico. 3-game series in two halves."
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.2."
+msgstr "Thesis, appendix I.2."
+
+#: tesis/torneos.py
+msgid "Liga Mexicana de Béisbol (LMB), zona sur"
+msgstr "Mexican Baseball League (LMB), South Division"
+
+#: tesis/torneos.py
+msgid "9 equipos, del centro de México a la península de Yucatán."
+msgstr "9 teams, from central Mexico to the Yucatán Peninsula."
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.1."
+msgstr "Thesis, appendix I.1."
+
+#: tesis/torneos.py
+msgid "Liga Venezolana de Béisbol Profesional (LVBP)"
+msgstr "Venezuelan Professional Baseball League (LVBP)"
+
+#: tesis/torneos.py
+msgid "8 equipos cercanos entre sí. Muchos juegos contra cada rival."
+msgstr "8 teams close to each other. Many games against each rival."
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.3."
+msgstr "Thesis, appendix I.3."
+
+#: tesis/torneos.py
+msgid "Béisbol profesional de Japón (NPB), Liga del Pacífico"
+msgstr "Nippon Professional Baseball (NPB), Pacific League"
+
+#: tesis/torneos.py
+msgid "6 equipos, de Fukuoka a Hokkaido."
+msgstr "6 teams, from Fukuoka to Hokkaido."
+
+#: tesis/torneos.py
+msgid "Tesis, apéndice I.4."
+msgstr "Thesis, appendix I.4."
+
+#: tesis/torneos.py
+msgid "Organización Coreana de Béisbol (KBO)"
+msgstr "Korea Baseball Organization (KBO)"
+
+#: tesis/torneos.py
+msgid "10 equipos. Dos comparten estadio en Seúl."
+msgstr "10 teams. Two share a ballpark in Seoul."
+
+#: tesis/torneos.py
+msgid "La tesis cita el trabajo de Kim (2019) sobre esta liga."
+msgstr "The thesis cites Kim's (2019) work on this league."
+
+#: tesis/templates/tesis/demo/configuracion.html
+msgid ""
+"Todos los valores ya están elegidos. Puedes cambiarlos o dar \"Siguiente\" "
+"para ver el calendario."
+msgstr ""
+"All values are already chosen. You can change them or press \"Next\" to see "
+"the schedule."
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo arma un calendario para el torneo y busca el que tenga menos "
+"viaje. Cada torneo ya trae sus equipos y reglas. Si quieres, da "
+"\"Siguiente\" sin cambiar nada."
+msgstr ""
+"The algorithm builds a schedule for the tournament and looks for the one "
+"with the least travel. Each tournament already comes with its teams and "
+"rules. If you like, press \"Next\" without changing anything."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El árbol nuevo, el \"hijo\", tiene una parte de cada padre. Así se combinan "
+"buenas ideas."
+msgstr ""
+"The new tree, the \"child\", has a part of each parent. This is how good "
+"ideas are combined."
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"A veces una pieza del árbol cambia sola. Aquí, la serie \"SEA–NYA\" cambia "
+"por \"SEA–OAK\"."
+msgstr ""
+"Sometimes one piece of the tree changes by itself. Here, the series "
+"\"SEA–NYA\" changes to \"SEA–OAK\"."
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s"
+msgstr "Schedule %(n)s"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario %(n)s del torneo %(torneo)s: todos los juegos, mes por mes."
+msgstr ""
+"Schedule %(n)s of the %(torneo)s tournament: every game, month by month."
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendarios"
+msgstr "Schedules"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Calendario guardado"
+msgstr "Saved schedule"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Configuración:"
+msgstr "Configuration:"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Resumen del calendario"
+msgstr "Schedule summary"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "juegos"
+msgstr "games"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "series"
+msgstr "series"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "equipos"
+msgstr "teams"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "primer juego; el último es el %(fin)s"
+msgstr "first game; the last one is on %(fin)s"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Los juegos, mes por mes"
+msgstr "The games, month by month"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Cambia de mes con los botones. Elige un equipo para ver solo sus juegos y "
+"saber si juega en casa o de visita."
+msgstr ""
+"Change the month with the buttons. Choose a team to see only its games and "
+"whether it plays at home or away."
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid ""
+"Esta vista necesita JavaScript. Abajo está la tabla con todos los juegos."
+msgstr "This view needs JavaScript. The table with every game is below."
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Todos los juegos en una tabla"
+msgstr "Every game in a table"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver la tabla de %(n)s juegos"
+msgstr "See the table of %(n)s games"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Hora"
+msgstr "Time"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Serie"
+msgstr "Series"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Este calendario todavía no tiene juegos."
+msgstr "This schedule has no games yet."
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Genera un calendario en la guía de 5 pasos"
+msgstr "Generate a schedule in the 5-step guide"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Qué más puedes hacer"
+msgstr "What else you can do"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver todos los calendarios"
+msgstr "See all schedules"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Ver el torneo"
+msgstr "See the tournament"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Editar este calendario"
+msgstr "Edit this schedule"
+
+#: tesis/templates/tesis/calendario_detail.html
+msgid "Eliminar este calendario"
+msgstr "Delete this schedule"
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"<strong>Ojo:</strong> esta página usa el algoritmo de la tesis. Ese "
+"algoritmo no fue mejor que elegir calendarios al azar."
+msgstr ""
+"<strong>Note:</strong> this page uses the thesis algorithm. That algorithm "
+"was not better than choosing schedules at random."
+
+#: tesis/templates/tesis/dashboard.html
+msgid ""
+"El algoritmo más nuevo, por turnos, sí es mejor: %(resultado)s, en una "
+"prueba preliminar."
+msgstr ""
+"The newest, turn-based algorithm is better: %(resultado)s, in a preliminary "
+"test."
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Pruébalo en la demo principal"
+msgstr "Try it in the main demo"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Ver la tabla con todos los juegos"
+msgstr "See the table with every game"
+
+#: tesis/templates/tesis/dashboard.html
+msgid "Abrir este calendario en su propia página"
+msgstr "Open this schedule on its own page"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El calendario: %(t)s juegos"
+msgstr "The schedule: %(t)s games"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver todos los juegos en una tabla"
+msgstr "See every game in a table"
+
+#: tesis/templates/tesis/historia.html
+msgid ""
+"El motor PG sí le gana al azar: %(resultado)s, en pruebas preliminares "
+"(%(corridas)s corridas, %(equipos)s equipos)."
+msgstr ""
+"The GP engine does beat random: %(resultado)s, in preliminary tests "
+"(%(corridas)s runs, %(equipos)s teams)."
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Koza-TTP nació como mi tesis en el ITAM. Ese primer piloto no superó al "
+"azar. El motor PG sí lo supera: %(resultado)s, en pruebas preliminares. Aquí"
+" te muestro cómo funciona."
+msgstr ""
+"Koza-TTP started as my thesis at ITAM. That first pilot did not beat random."
+" The GP engine does: %(resultado)s, in preliminary tests. Here I show you "
+"how it works."
+
+#: project/estado_motor.py
+msgid "Motor PG (versión mejorada)"
+msgstr "GP engine (improved version)"
+
+#: tesis/calendario_dinamico.py
+msgid "Mes anterior"
+msgstr "Previous month"
+
+#: tesis/calendario_dinamico.py
+msgid "Mes siguiente"
+msgstr "Next month"
+
+#: tesis/calendario_dinamico.py
+msgid "Mes"
+msgstr "Month"
+
+#: tesis/calendario_dinamico.py
+msgid "Ver un equipo"
+msgstr "See one team"
+
+#: tesis/calendario_dinamico.py
+msgid "Todos los equipos"
+msgstr "All teams"
+
+#: tesis/calendario_dinamico.py
+msgid "De visita"
+msgstr "Away"
+
+#: tesis/calendario_dinamico.py
+msgid "contra {rival}"
+msgstr "vs {rival}"
+
+#: tesis/calendario_dinamico.py
+msgid "en {rival}"
+msgstr "at {rival}"
+
+#: tesis/calendario_dinamico.py
+msgid "{casa} recibe a {visita}"
+msgstr "{casa} hosts {visita}"
+
+#: tesis/calendario_dinamico.py
+msgid "Primero va el equipo que juega en casa."
+msgstr "The home team comes first."
+
+#: tesis/calendario_dinamico.py
+msgid "Cada juego dice si el equipo juega en casa o de visita."
+msgstr "Each game says whether the team plays at home or away."
+
+#: tesis/historia.py
+msgid "Motor PG"
+msgstr "GP engine"
+
+#: tesis/historia.py
+msgid ""
+"Distancia frente al azar: Motor PG {bloques}, elegir al azar 100, motor de "
+"la tesis {tesis}."
+msgstr ""
+"Distance compared with random: GP engine {bloques}, random choice 100, "
+"thesis engine {tesis}."
+
+#: tesis/historia.py
+msgid "Motor PG (actual)"
+msgstr "GP engine (current)"
+
+#: tesis/calendario_dinamico.py
+msgid "Ver el calendario por"
+msgstr "Show the schedule by"
+
+#: tesis/calendario_dinamico.py
+msgid "Semana"
+msgstr "Week"
+
+#: tesis/calendario_dinamico.py
+msgid "Año"
+msgstr "Year"
+
+#: tesis/calendario_dinamico.py
+msgid "Semana anterior"
+msgstr "Previous week"
+
+#: tesis/calendario_dinamico.py
+msgid "Semana siguiente"
+msgstr "Next week"
+
+#: tesis/calendario_dinamico.py
+msgid "Año anterior"
+msgstr "Previous year"
+
+#: tesis/calendario_dinamico.py
+msgid "Año siguiente"
+msgstr "Next year"
+
+#: tesis/calendario_dinamico.py
+msgid "Ir al mes"
+msgstr "Go to month"
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos en {periodo}."
+msgstr "{n} games in {periodo}."
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"{equipo}: {n} juegos en {periodo}, {casa} en casa y {visita} de visita."
+msgstr "{equipo}: {n} games in {periodo}, {casa} at home and {visita} away."
+
+#: tesis/calendario_dinamico.py
+msgid "Año {anio}"
+msgstr "Year {anio}"
+
+#: tesis/calendario_dinamico.py
+msgid "{n} juegos"
+msgstr "{n} games"
+
+#: tesis/calendario_dinamico.py
+msgid "Sin juegos"
+msgstr "No games"
+
+#: tesis/calendario_dinamico.py
+msgid "Abrir esa semana"
+msgstr "Open that week"
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Los días con número en un cuadro tienen juegos. Toca un día para ver su "
+"semana."
+msgstr "Days with a boxed number have games. Tap a day to see its week."
+
+#: tesis/calendario_dinamico.py
+msgid ""
+"Cuadro lleno: juega en casa. Cuadro con borde punteado: juega de visita. "
+"Toca un día para ver su semana."
+msgstr ""
+"Filled box: plays at home. Dashed box: plays away. Tap a day to see its "
+"week."
+
+#: tesis/calendario_dinamico.py
+msgid "No hay juegos en estas fechas."
+msgstr "No games on these dates."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Los estadios y los viajes"
+msgstr "Ballparks and trips"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Toca un estadio para ver cómo viaja ese equipo con el calendario del "
+"algoritmo."
+msgstr ""
+"Tap a ballpark to see how that team travels with the algorithm's schedule."
+
+#: tesis/calendario_dinamico.py
+msgid "Semana del {inicio} al {fin}"
+msgstr "Week of {inicio} to {fin}"
+
+#: tesis/calendario_dinamico.py
+msgid "esta semana"
+msgstr "this week"
+
+#: tesis/mapa_torneo.py
+msgid "Mapa de los estadios del torneo"
+msgstr "Map of the tournament's ballparks"
+
+#: tesis/mapa_torneo.py
+msgid "Ver los viajes de un equipo"
+msgstr "Show one team's trips"
+
+#: tesis/mapa_torneo.py
+msgid "Solo los estadios"
+msgstr "Ballparks only"
+
+#: tesis/mapa_torneo.py
+msgid "{equipo}: {km} km de viaje en {n} traslados."
+msgstr "{equipo}: {km} km of travel in {n} trips."
+
+#: tesis/mapa_torneo.py
+msgid "Toca un estadio o elige un equipo para ver sus viajes en la temporada."
+msgstr "Tap a ballpark or choose a team to see its trips during the season."
+
+#: tesis/mapa_torneo.py
+msgid "Recorrido en orden"
+msgstr "Route in order"
+
+#: tesis/mapa_torneo.py
+msgid "regreso a casa"
+msgstr "back home"
+
+#: tesis/mapa_torneo.py
+msgid ""
+"Cada punto es un estadio. La línea sigue al equipo de ciudad en ciudad, en "
+"el orden del calendario."
+msgstr ""
+"Each dot is a ballpark. The line follows the team from city to city, in "
+"schedule order."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "La regla del motor PG, como árbol"
+msgstr "The GP engine's rule, as a tree"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid ""
+"Este árbol decide cuánto empeoramiento acepta el algoritmo en cada paso. Lo "
+"diseñó la programación genética, no una persona."
+msgstr ""
+"This tree decides how much worsening the algorithm accepts at each step. "
+"Genetic programming designed it, not a person."
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "Ver cómo se aprendió, generación por generación"
+msgstr "See how it was learned, generation by generation"
+
+#: tesis/templates/tesis/demo/resultado.html
+msgid "El motor PG por dentro: su árbol y sus generaciones"
+msgstr "Inside the GP engine: its tree and its generations"
+
+#: tesis/templates/tesis/historia.html
+msgid "Ver una evolución real, generación por generación"
+msgstr "See a real evolution, generation by generation"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El motor PG por dentro"
+msgstr "Inside the GP engine"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El árbol de programación genética que usa el algoritmo de Koza-TTP y una "
+"evolución real, generación por generación."
+msgstr ""
+"The genetic programming tree used by the Koza-TTP algorithm and a real "
+"evolution, generation by generation."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Programación genética · Árboles · Generaciones"
+msgstr "Genetic programming · Trees · Generations"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El algoritmo prueba millones de cambios al calendario. Algunos cambios "
+"empeoran el viaje un poco, pero ayudan a encontrar algo mejor después. La "
+"<strong>regla</strong> decide cuánto empeoramiento se acepta en cada paso. "
+"La programación genética no escribe esa regla a mano: la <strong>hace "
+"evolucionar</strong> como un árbol."
+msgstr ""
+"The algorithm tries millions of changes to the schedule. Some changes make "
+"travel a little worse, but help find something better later. The "
+"<strong>rule</strong> decides how much worsening is accepted at each step. "
+"Genetic programming does not write that rule by hand: it <strong>evolves "
+"it</strong> as a tree."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "La regla que usa el algoritmo hoy"
+msgstr "The rule the algorithm uses today"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Se lee de abajo hacia arriba. Cada caja recibe los resultados de las cajas "
+"de abajo y hace una operación. Arriba sale la temperatura: cuántos km de "
+"empeoramiento se aceptan."
+msgstr ""
+"Read it from the bottom up. Each box takes the results of the boxes below "
+"and does one operation. The top gives the temperature: how many km of "
+"worsening are accepted."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "avance"
+msgstr "progress"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué tanto lleva la búsqueda: 0 al inicio y 1 al final."
+msgstr "How far the search has gone: 0 at the start and 1 at the end."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "aceptados"
+msgstr "accepted"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Qué parte de los cambios recientes se aceptó: de 0 a 1."
+msgstr "What share of recent changes was accepted: from 0 to 1."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "suma, resta, por, entre"
+msgstr "plus, minus, times, divided by"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Las cuatro operaciones de siempre. Si se divide entre 0, el resultado es 1."
+msgstr "The four usual operations. Dividing by 0 gives 1."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "mínimo, máximo"
+msgstr "minimum, maximum"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "El menor o el mayor de dos números."
+msgstr "The smaller or the larger of two numbers."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "decae"
+msgstr "decay"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Un número que baja rápido cuando el de abajo crece (e elevado a menos x)."
+msgstr "A number that drops fast when the one below grows (e to the minus x)."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Cómo se aprende: generación tras generación"
+msgstr "How it learns: generation after generation"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta es una evolución real, guardada para que la veas sin esperar: %(n)s "
+"árboles por generación, %(total)s generaciones, con los %(equipos)s equipos "
+"de las Grandes Ligas. Cada árbol se prueba en 2 calendarios de práctica. Su "
+"<strong>costo</strong> es el viaje que logra: menos es mejor."
+msgstr ""
+"This is a real evolution, saved so you can watch it without waiting: %(n)s "
+"trees per generation, %(total)s generations, with the %(equipos)s Major "
+"League teams. Each tree is tested on 2 practice schedules. Its "
+"<strong>cost</strong> is the travel it achieves: lower is better."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"El mejor árbol bajó de %(a)s a %(b)s millones de km. La regla hecha a mano "
+"logra %(m)s con el mismo esfuerzo."
+msgstr ""
+"The best tree went from %(a)s to %(b)s million km. The hand-made rule "
+"reaches %(m)s with the same effort."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Esta corrida es un ejemplo con las mismas piezas. Su mejor árbol puede ser "
+"distinto del que usa la demo, porque cada evolución empieza con árboles al "
+"azar."
+msgstr ""
+"This run is an example with the same pieces. Its best tree may differ from "
+"the one the demo uses, because each evolution starts with random trees."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver todas las generaciones en una tabla"
+msgstr "See all generations in a table"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor costo (millones de km)"
+msgstr "Best cost (million km)"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mediana"
+msgstr "Median"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Mejor árbol"
+msgstr "Best tree"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Probar la demo con un torneo"
+msgstr "Try the demo with a tournament"
+
+#: tesis/motor_pg.py
+msgid "entre"
+msgstr "divided by"
+
+#: tesis/motor_pg.py
+msgid "por"
+msgstr "times"
+
+#: tesis/motor_pg.py
+msgid "resta"
+msgstr "minus"
+
+#: tesis/motor_pg.py
+msgid "suma"
+msgstr "plus"
+
+#: tesis/motor_pg.py
+msgid "máximo"
+msgstr "maximum"
+
+#: tesis/motor_pg.py
+msgid "mínimo"
+msgstr "minimum"
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol de la regla: cada caja es una operación y las hojas son datos o "
+"números"
+msgstr ""
+"Rule tree: each box is an operation and the leaves are data or numbers"
+
+#: tesis/motor_pg.py
+msgid "Costo de cada árbol en cada generación"
+msgstr "Cost of each tree in each generation"
+
+#: tesis/motor_pg.py
+msgid "Costo (millones de km)"
+msgstr "Cost (million km)"
+
+#: tesis/motor_pg.py
+msgid "El mejor árbol de cada generación"
+msgstr "The best tree of each generation"
+
+#: tesis/motor_pg.py
+msgid "La mitad de los árboles está por debajo de esta línea"
+msgstr "Half of the trees are below this line"
+
+#: tesis/motor_pg.py
+msgid "Regla hecha a mano (referencia)"
+msgstr "Hand-made rule (reference)"
+
+#: tesis/motor_pg.py
+msgid "Un árbol de la población"
+msgstr "One tree in the population"
+
+#: tesis/motor_pg.py
+msgid "Árboles con costo más alto que el borde de arriba"
+msgstr "Trees with a cost above the top edge"
+
+#: tesis/motor_pg.py
+msgid ""
+"Generación {gen} de {total}. Mejor costo: {mejor} millones de km. Mediana: "
+"{mediana}."
+msgstr ""
+"Generation {gen} of {total}. Best cost: {mejor} million km. Median: "
+"{mediana}."
+
+#: tesis/motor_pg.py
+msgid "De dónde vienen sus {n} árboles: {lista}."
+msgstr "Where its {n} trees come from: {lista}."
+
+#: tesis/motor_pg.py
+msgid "{n} de élite (los 2 mejores pasan igual)"
+msgstr "{n} elite (the 2 best pass unchanged)"
+
+#: tesis/motor_pg.py
+msgid "{n} de cruce"
+msgstr "{n} from crossover"
+
+#: tesis/motor_pg.py
+msgid "{n} de mutación"
+msgstr "{n} from mutation"
+
+#: tesis/motor_pg.py
+msgid "{n} copiados por torneo"
+msgstr "{n} copied by tournament"
+
+#: tesis/motor_pg.py
+msgid "{n} nuevos al azar"
+msgstr "{n} new at random"
+
+#: tesis/motor_pg.py
+msgid "Es de élite: ya era el mejor y pasó igual."
+msgstr "It is elite: it was already the best and passed unchanged."
+
+#: tesis/motor_pg.py
+msgid "Nació de un cruce entre dos árboles."
+msgstr "It was born from a crossover of two trees."
+
+#: tesis/motor_pg.py
+msgid "Nació de una mutación."
+msgstr "It was born from a mutation."
+
+#: tesis/motor_pg.py
+msgid "Es la copia de un árbol que ganó un torneo."
+msgstr "It is a copy of a tree that won a tournament."
+
+#: tesis/motor_pg.py
+msgid "Es un árbol nuevo, hecho al azar."
+msgstr "It is a new tree, made at random."
+
+#: tesis/motor_pg.py
+msgid "Mejor árbol de la generación {gen}: {nodos} piezas."
+msgstr "Best tree of generation {gen}: {nodos} pieces."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Árbol genealógico"
+msgstr "Family tree"
+
+#: tesis/templates/tesis/motor_pg.html
+msgid ""
+"Cada fila es una generación y cada círculo es un árbol, del mejor "
+"(izquierda) al peor (derecha). Las líneas unen a cada árbol con sus padres "
+"de la generación anterior. Toca un círculo para ver ese árbol y toda su "
+"familia."
+msgstr ""
+"Each row is a generation and each circle is a tree, from best (left) to "
+"worst (right). Lines join each tree to its parents in the previous "
+"generation. Tap a circle to see that tree and its whole family."
+
+#: tesis/templates/tesis/motor_pg.html
+msgid "Ver un árbol de esta generación"
+msgstr "Show a tree from this generation"
+
+#: tesis/motor_pg.py
+msgid "Árbol en el lugar {pos} de la generación {gen}: {nodos} piezas."
+msgstr "Tree in place {pos} of generation {gen}: {nodos} pieces."
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos} de {n} en la generación {gen}"
+msgstr "Place {pos} of {n} in generation {gen}"
+
+#: tesis/motor_pg.py
+msgid "Lugar {pos}: {costo} millones de km"
+msgstr "Place {pos}: {costo} million km"
+
+#: tesis/motor_pg.py
+msgid "Costo: {costo} millones de km."
+msgstr "Cost: {costo} million km."
+
+#: tesis/motor_pg.py
+msgid "Su padre fue el árbol en el lugar {a} de la generación {gen}."
+msgstr "Its parent was the tree in place {a} of generation {gen}."
+
+#: tesis/motor_pg.py
+msgid ""
+"Sus padres fueron los árboles en los lugares {a} y {b} de la generación "
+"{gen}."
+msgstr "Its parents were the trees in places {a} and {b} of generation {gen}."
+
+#: tesis/motor_pg.py
+msgid ""
+"Árbol genealógico: una fila por generación y una línea de cada árbol a sus "
+"padres"
+msgstr ""
+"Family tree: one row per generation and a line from each tree to its parents"
+
+#: tesis/motor_pg.py
+msgid "Gen {gen}"
+msgstr "Gen {gen}"
+
+#: tesis/motor_pg.py
+msgid "Mejor que la regla hecha a mano"
+msgstr "Better than the hand-made rule"
+
+#: tesis/motor_pg.py
+msgid "Hasta 1 % peor"
+msgstr "Up to 1% worse"
+
+#: tesis/motor_pg.py
+msgid "Hasta 5 % peor"
+msgstr "Up to 5% worse"
+
+#: tesis/motor_pg.py
+msgid "Más de 5 % peor"
+msgstr "More than 5% worse"
+
+#: tesis/motor_pg.py
+msgid "La familia del árbol elegido"
+msgstr "The chosen tree's family"
+
+#: documentacion/templates/404.html
+msgid "No encontramos esta página"
+msgstr "We could not find this page"
+
+#: documentacion/templates/404.html
+msgid "Puede que la dirección esté mal escrita o que la página ya no exista."
+msgstr "The address may be misspelled, or the page may no longer exist."
+
+#: documentacion/templates/404.html
+msgid "Ir a la portada"
+msgstr "Go to the home page"
+
+#: documentacion/templates/404.html
+msgid "Ver la demo"
+msgstr "See the demo"
+
+#: tesis/templates/tesis/demo/_base.html
+msgid "Elige un torneo"
+msgstr "Choose a tournament"
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid ""
+"El algoritmo armó un calendario para cada torneo y buscó el que tiene menos "
+"viaje. Elige uno para ver su calendario, el mapa de sus estadios y los "
+"viajes de cada equipo."
+msgstr ""
+"The algorithm built a schedule for each tournament and searched for the one "
+"with the least travel. Choose one to see its schedule, the map of its "
+"ballparks and each team's trips."
+
+#: tesis/templates/tesis/demo/equipos.html
+msgid "Ver el calendario"
+msgstr "See the schedule"
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Calendario de %(t)s hecho por el algoritmo más nuevo de Koza-TTP, con mapa "
+"de estadios y viajes."
+msgstr ""
+"%(t)s schedule made by Koza-TTP's newest algorithm, with a map of ballparks "
+"and trips."
+
+#: tesis/templates/tesis/demo/torneo.html
+msgid ""
+"Resultado ya calculado: el algoritmo probó %(pasos)s cambios en una "
+"computadora y aquí se guardó lo que encontró."
+msgstr ""
+"Precomputed result: the algorithm tried %(pasos)s changes on a computer, and"
+" what it found is saved here."
+
+#: tesis/templates/tesis/inicio.html
+msgid "5 minutos"
+msgstr "5 minutes"
+
+#: tesis/templates/tesis/inicio.html
+msgid ""
+"Elige un torneo de béisbol y ve el calendario del algoritmo, el mapa de sus "
+"estadios y los viajes de cada equipo."
+msgstr ""
+"Choose a baseball tournament and see the algorithm's schedule, the map of "
+"its ballparks and each team's trips."
+
+#: tesis/templates/tesis/inicio.html
+msgid "Abrir la demo"
+msgstr "Open the demo"
+
+#: tesis/torneos.py
+msgid "10 de los 30 equipos, de costa a costa."
+msgstr "10 of the 30 teams, from coast to coast."

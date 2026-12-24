@@ -68,7 +68,7 @@ body {
     margin: 0;
     background: var(--fondo);
     color: var(--texto);
-    font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif, "Noto Sans";
     font-size: 1.125rem;
     line-height: 1.65;
 }
@@ -119,7 +119,39 @@ a:hover { text-decoration-thickness: 2px; }
     border-bottom: 3px solid transparent;
 }
 .menu a:hover { border-bottom-color: var(--borde-fuerte); }
-.menu a[aria-current="page"] { border-bottom-color: var(--foco); font-weight: 600; }
+.menu a[aria-current="page"], .menu a[aria-current="true"] { border-bottom-color: var(--foco); font-weight: 600; }
+
+/* Barra del sitio principal: mismo fondo oscuro que lesliedickinson.dev */
+.sitio-padre { background: #1c1426; color: #ffffff; }
+.sitio-padre-interior { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+.sitio-padre a, .sitio-padre a:visited {
+    display: inline-block; padding: 0.6rem 0; min-height: 44px;
+    color: #ffffff; font-size: 1rem; text-underline-offset: 0.2em;
+}
+.sitio-padre a:focus-visible { outline: 3px solid #b8ecf2; outline-offset: 2px; }
+
+/* Menú y ajustes de la cabecera */
+.cabecera-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.cabecera-ajustes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.boton-menu {
+    display: none; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.3rem 1rem;
+    font: inherit; font-size: 1rem; color: var(--cabecera-texto); background: transparent;
+    border: 1px solid var(--borde-fuerte); border-radius: 999px; cursor: pointer;
+}
+.boton-menu svg { width: 1.2rem; height: 1.2rem; }
+.boton-menu[aria-expanded="true"] { background: var(--destacado); }
+/* Con JavaScript, en pantallas angostas el menú se guarda detrás del botón */
+@media (max-width: 56rem) {
+    .js .boton-menu { display: inline-flex; }
+    .js .cabecera-menu { display: none; }
+    .js .cabecera-menu.abierto {
+        display: flex; flex-direction: column; align-items: stretch; width: 100%;
+        padding: 0.5rem 0 0.75rem; border-top: 1px solid var(--borde);
+    }
+    .js .cabecera-menu.abierto .menu { flex-direction: column; }
+    .js .cabecera-menu.abierto .menu a { display: block; border-bottom: 0; border-inline-start: 4px solid transparent; }
+    .js .cabecera-menu.abierto .menu a[aria-current] { border-inline-start-color: var(--foco); }
+}
 
 .idioma { display: flex; align-items: center; gap: 0.5rem; }
 .idioma label { font-size: 0.95rem; }
@@ -140,7 +172,7 @@ main:focus { outline: none; }
 .envoltura { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
 
 h1, h2, h3 { line-height: 1.25; }
-/* Bodoni con tamaño óptico de texto: sus trazos finos quedan gruesos y legibles en títulos grandes */
+/* Títulos grandes en Bodoni (Les los prefiere así). Tamaño óptico de texto: trazos gruesos y legibles */
 h1 { font-family: "Bodoni Moda", Didot, Georgia, serif; font-weight: 600; font-optical-sizing: none; font-variation-settings: "opsz" 11; font-size: 2.4rem; margin: 0.25rem 0 1rem; }
 h2 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; }
 h3 { font-size: 1.15rem; margin: 0.25rem 0 0.5rem; }
@@ -237,6 +269,9 @@ thead th { font-size: 0.92rem; }
     color: var(--texto-suave);
 }
 .pie p { margin: 0.25rem 0; }
+.pie-enlaces { list-style: none; margin: 0 0 0.75rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
+.pie-enlaces li + li { margin-top: 0; }
+.pie-enlaces a { display: inline-block; min-height: 44px; padding: 0.6rem 0.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -289,6 +324,7 @@ thead th { font-size: 0.92rem; }
 .error-resumen { border-inline-start: 5px solid var(--error); background: var(--superficie); padding: 0.5rem 1rem; margin: 1rem 0; }
 .mensajes .mensaje { padding: 0.5rem 1rem; border-radius: 6px; background: var(--hecho-fondo); color: var(--hecho-texto); }
 .aviso-honesto { border-inline-start: 5px solid var(--curso-texto); background: var(--curso-fondo); color: var(--curso-texto); padding: 0.5rem 1rem; border-radius: 6px; }
+.etiqueta-motor { display: inline-block; margin: 0 0 0.75rem; padding: 0.2rem 0.75rem; font-size: 0.95rem; font-weight: 600; color: var(--plan-texto); background: var(--plan-fondo); border: 1px solid var(--borde-fuerte); border-radius: 999px; }
 .opcion input { width: 1.2rem; height: 1.2rem; }
 
 /* Botón de modo claro u oscuro */
@@ -357,8 +393,177 @@ thead th { font-size: 0.92rem; }
 .columnas > div { flex: 1 1 26rem; min-width: 0; }
 
 /* Ventana del árbol */
-.modal { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.7); padding: 2rem 1rem; overflow: auto; }
-.modal-content { max-width: 90rem; margin: 0 auto; padding: 1rem; background: #ffffff; border-radius: 12px; overflow: auto; }
 /* Tamaño real: el texto del árbol se lee a 16 puntos; si no cabe, se desplaza. */
 .modal-content svg { display: block; width: auto; max-width: none; height: auto; }
-.close-btn { position: fixed; top: 1rem; right: 1rem; min-width: 44px; min-height: 44px; font-size: 1.75rem; line-height: 1; color: #17181c; background: #ffffff; border: 0; border-radius: 50%; cursor: pointer; }
+
+/* Espera de la optimización (árbol animado con Lottie) */
+.espera { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--borde-fuerte); border-radius: 8px; background: var(--superficie); }
+.espera[hidden] { display: none; }
+.espera p { margin: 0.25rem 0; }
+.espera-titulo { font-weight: 600; }
+.espera-animacion { flex: 0 0 auto; width: 150px; height: 125px; }
+.espera-animacion .rama path { stroke: var(--borde-fuerte); }
+.espera-animacion .nodo path, .espera-animacion .nodo-raiz path, .espera-animacion .hoja path,
+.espera-animacion .hoja-a path, .espera-animacion .hoja-b path { fill: var(--superficie); }
+.espera-animacion .nodo path { stroke: var(--texto); }
+.espera-animacion .nodo-raiz path { stroke: var(--enlace); }
+.espera-animacion .hoja path { stroke: var(--acento); }
+.espera-animacion .hoja-a path, .espera-animacion .hoja-b path { stroke: var(--enlace); fill: var(--destacado); }
+.espera-animacion .mutacion path { stroke: var(--acento); fill: none; }
+.boton-ocupado { opacity: 0.7; cursor: progress; }
+
+/* Ventana del árbol (<dialog>) */
+.modal { width: min(92vw, 90rem); max-height: 90vh; padding: 0; border: 0; border-radius: 12px; background: var(--superficie); color: var(--texto); }
+.modal::backdrop { background: rgba(0, 0, 0, 0.7); }
+.modal-barra { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.modal-barra h2 { margin: 0; font-size: 1.15rem; }
+.modal-content { padding: 1rem; background: #ffffff; overflow: auto; }
+.close-btn { min-width: 44px; min-height: 44px; padding: 0.3rem 1rem; font: inherit; font-weight: 600; color: var(--texto); background: transparent; border: 1px solid var(--borde-fuerte); border-radius: 999px; cursor: pointer; }
+.resumen-arbol { font-size: 1rem; }
+
+/* Demo corta en 3 pasos */
+.demo-corta .acciones { margin: 1rem 0; }
+.grupo-campos { border: 1px solid var(--borde); border-radius: 8px; padding: 0.75rem 1rem 0.25rem; margin: 0 0 1.25rem; }
+.grupo-campos > legend { font-weight: 700; font-size: 1.15rem; padding: 0 0.4rem; }
+.demo-corta .campo .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.25rem 1rem; }
+.demo-corta .campo .opcion { min-height: 44px; }
+.resumen-demo li { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+.resumen-demo strong { font-size: 1.4rem; }
+.curva-demo { margin: 1rem 0; }
+.curva-demo svg { width: 100%; height: 12rem; color: var(--acento); background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; }
+.acciones-lista li { margin: 0.4rem 0; }
+.acciones-lista a { display: inline-block; min-height: 44px; padding: 0.55rem 0; }
+
+/* Demo: torneos ya configurados */
+.demo-corta .opciones-torneo { grid-template-columns: 1fr; gap: 0.5rem; }
+.demo-corta .campo .opcion-torneo { align-items: flex-start; padding: 0.75rem 1rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+.demo-corta .campo .opcion-torneo:has(input:checked) { border-color: var(--acento); box-shadow: inset 4px 0 0 var(--acento); }
+.opcion-torneo input { margin-top: 0.2rem; flex: none; }
+.opcion-detalle { display: block; font-size: 0.95rem; color: var(--texto-suave, inherit); margin-top: 0.15rem; }
+
+/* Calendario dinámico (static/js/calendario.js) */
+.cal-controles { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; margin: 1rem 0; }
+.cal-campo { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+.cal-campo select { min-height: 44px; font: inherit; font-weight: 400; padding: 0.4rem 0.6rem; border: 1px solid var(--borde); border-radius: 6px; background: var(--superficie); color: inherit; }
+.cal-controles .boton-secundario { min-height: 44px; }
+.cal-controles .boton-secundario:disabled { opacity: 0.45; cursor: not-allowed; }
+.cal-titulo { font-size: 1.5rem; margin: 0.5rem 0 0; }
+.cal-desliza { overflow-x: auto; }
+.cal-mes { width: 100%; table-layout: fixed; border-collapse: collapse; min-width: 44rem; }
+.cal-mes th { text-transform: capitalize; font-size: 0.95rem; padding: 0.4rem; text-align: start; border-bottom: 2px solid var(--borde); }
+.cal-mes td { vertical-align: top; height: 6.5rem; padding: 0.35rem; border: 1px solid var(--borde); }
+.cal-mes td.cal-vacio { background: transparent; border-color: transparent; }
+.cal-mes td.cal-con-juegos { background: var(--superficie); }
+.cal-numero { display: block; font-weight: 700; margin-bottom: 0.2rem; }
+.cal-lista { list-style: none; margin: 0; padding: 0; }
+.cal-juego { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.875rem; line-height: 1.4; white-space: nowrap; }
+.cal-casa { font-weight: 700; }
+.cal-en-casa, .cal-de-visita { font-family: inherit; white-space: normal; padding: 0.1rem 0.35rem; border-radius: 4px; margin-bottom: 0.15rem; border-inline-start: 4px solid; }
+.cal-en-casa { border-color: var(--acento); }
+.cal-de-visita { border-color: var(--texto-suave); border-inline-start-style: dashed; }
+.cal-lugar { font-weight: 700; }
+.cal-agenda { display: none; list-style: none; padding: 0; margin: 0; }
+.cal-agenda > li { border-bottom: 1px solid var(--borde); padding: 0.5rem 0; }
+.cal-dia { margin: 0 0 0.25rem; font-size: 1rem; text-transform: capitalize; }
+.cal-agenda .cal-lista { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.cal-vistas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.cal-vistas .boton-secundario { min-height: 44px; min-width: 6rem; }
+.cal-vistas .boton-secundario[aria-pressed="true"] { background: var(--enlace); color: var(--superficie); }
+.cal-titulo:focus { outline: none; }
+.cal-titulo:focus-visible { outline: 3px solid var(--enlace); outline-offset: 4px; }
+.cal-semana td { height: 7rem; }
+.cal-semana th { text-transform: capitalize; }
+/* Año: un mes pequeño por cada mes con juegos */
+.cal-campo[hidden] { display: none; }
+.cal-anio { display: grid; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); gap: 1.5rem 2rem; margin-top: 1rem; }
+.cal-mini { border-collapse: separate; border-spacing: 3px; width: auto; min-width: 0; table-layout: auto; }
+.cal-mini caption { text-align: start; font-weight: 700; font-size: 1.1rem; padding-bottom: 0.25rem; }
+.cal-mini th { width: 2.4rem; padding: 0.15rem; text-align: center; font-size: 0.875rem; border: 0; color: var(--texto-suave); }
+.cal-mini td { padding: 0; border: 0; text-align: center; }
+.cal-mini-dia, .cal-mini-libre { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; padding: 0; font: inherit; font-size: 0.95rem; border-radius: 4px; }
+.cal-mini-libre { color: var(--texto-suave); }
+.cal-mini-dia { cursor: pointer; border: 2px solid var(--enlace); background: var(--superficie); color: var(--texto); font-weight: 700; }
+.cal-mini-dia:hover { background: var(--enlace); color: var(--superficie); }
+.cal-mini-dia:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+.cal-mini-casa { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+.cal-mini-visita { border-style: dashed; border-color: var(--texto); }
+@media (max-width: 48rem) {
+    .cal-desliza { display: none; }
+    .cal-agenda { display: block; }
+}
+/* El calendario necesita más ancho que el texto: la página se ensancha, el texto no */
+.envoltura.calendario-pagina { max-width: 72rem; }
+.calendario-pagina > p, .calendario-pagina > section > p, .calendario-pagina > .tarjetas { max-width: 46rem; }
+.calendario-tesis { margin-top: 2.5rem; }
+
+/* Mapa de un torneo (static/js/mapa_torneo.js) */
+.mapa-figura { margin: 1rem 0; }
+.mapa-figura svg { width: 100%; height: auto; max-height: 70vh; display: block; border: 1px solid var(--borde); border-radius: 8px; }
+.mapa-mar { fill: var(--fondo); }
+.mapa-tierra { fill: var(--superficie); stroke: var(--texto-suave); stroke-width: 0.8; }
+.mapa-fronteras { fill: none; stroke: var(--texto-suave); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.mapa-estadio { cursor: pointer; }
+.mapa-estadio circle { fill: var(--enlace); stroke: var(--fondo); stroke-width: 2; }
+.mapa-estadio text { font: 700 15px "IBM Plex Mono", ui-monospace, monospace; fill: var(--texto); paint-order: stroke; stroke: var(--fondo); stroke-width: 4px; stroke-linejoin: round; }
+.mapa-estadio:hover circle, .mapa-estadio:focus-visible circle { r: 10; }
+.mapa-guia { stroke: var(--texto-suave); stroke-width: 1; }
+.mapa-estadio:focus { outline: none; }
+.mapa-estadio:focus-visible circle { stroke: var(--texto); stroke-width: 3; }
+.mapa-elegido circle { fill: var(--acento); r: 10; }
+.mapa-apagado { opacity: 0.7; }
+.mapa-ruta path { fill: none; stroke: var(--acento); stroke-width: 2.5; stroke-linecap: round; opacity: 0.85; }
+.mapa-flecha { fill: var(--acento); stroke: none; }
+.mapa-estado { font-weight: 600; }
+.mapa-recorrido ol { columns: 2 16rem; }
+
+/* El motor PG por dentro (static/js/motor_pg.js) */
+.pg-figura { margin: 1rem 0 1.5rem; }
+.pg-lienzo { overflow-x: auto; }
+.pg-arbol { display: block; height: auto; margin: 0 auto; }
+.pg-rama { stroke: var(--texto-suave); stroke-width: 2; }
+.pg-nodo rect { fill: var(--superficie); stroke: var(--texto); stroke-width: 1.5; }
+.pg-hoja rect { fill: var(--fondo); stroke: var(--acento); stroke-width: 2; }
+.pg-nodo text { font: 600 16px "IBM Plex Mono", ui-monospace, monospace; fill: var(--texto); }
+.pg-formula { font-size: 0.95rem; overflow-wrap: anywhere; }
+.pg-piezas { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; max-width: 46rem; }
+.pg-piezas dt { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 700; }
+.pg-piezas dd { margin: 0; }
+.pg-grafica { width: 100%; min-width: 620px; height: auto; display: block; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+.pg-rejilla { stroke: var(--borde); stroke-width: 1; }
+.pg-eje { font: 14px "Atkinson Hyperlegible Next", system-ui, sans-serif; fill: var(--texto-suave); }
+.pg-eje-titulo { fill: var(--texto); font-weight: 700; }
+.pg-poblacion circle { fill: var(--enlace); opacity: 0.45; }
+.pg-fuera { fill: var(--texto-suave); }
+.pg-mejor { fill: none; stroke: var(--acento); stroke-width: 3.5; }
+.pg-mejor-punto { fill: var(--acento); }
+.pg-mediana { fill: none; stroke: var(--enlace); stroke-width: 2.5; stroke-dasharray: 8 5; }
+.pg-mano { stroke: var(--texto); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.pg-banda { fill: var(--enlace); opacity: 0.12; }
+.pg-marca { fill: none; stroke: var(--texto); stroke-width: 2.5; }
+.pg-columna { fill: transparent; cursor: pointer; }
+.pg-leyenda { list-style: none; padding: 0; margin: 0.75rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.pg-leyenda li { display: flex; align-items: center; gap: 0.25rem; }
+.pg-controles { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin: 0.5rem 0; }
+.pg-controles label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 600; }
+.pg-controles input[type="range"] { width: min(22rem, 70vw); min-height: 44px; accent-color: var(--enlace); }
+.pg-estado { font-weight: 700; margin-bottom: 0.25rem; }
+/* Árbol genealógico de la evolución */
+.pg-genealogia { display: block; width: 100%; height: auto; }
+.pg-linea { stroke: var(--texto-suave); stroke-width: 1; opacity: 0.35; }
+.pg-linea-elite { stroke-width: 2; }
+.pg-linea.pg-linaje { stroke: var(--acento); stroke-width: 3; opacity: 1; }
+.pg-gen-nodo { stroke: var(--fondo); stroke-width: 1.5; cursor: pointer; }
+.pg-gen-nodo.pg-en-linaje { stroke: var(--texto); stroke-width: 2.5; }
+.pg-gen-nodo.pg-elegido { stroke: var(--acento); stroke-width: 4; }
+.pg-c0 { fill: #0b6e4f; } .pg-c1 { fill: #2f6fb0; } .pg-c2 { fill: #b5651d; } .pg-c3 { fill: #8a3b3b; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .pg-c0 { fill: #5fd3a3; } :root:not([data-tema="claro"]) .pg-c1 { fill: #7fb2ec; }
+    :root:not([data-tema="claro"]) .pg-c2 { fill: #f0a35c; } :root:not([data-tema="claro"]) .pg-c3 { fill: #e8838a; }
+}
+:root[data-tema="oscuro"] .pg-c0 { fill: #5fd3a3; } :root[data-tema="oscuro"] .pg-c1 { fill: #7fb2ec; }
+:root[data-tema="oscuro"] .pg-c2 { fill: #f0a35c; } :root[data-tema="oscuro"] .pg-c3 { fill: #e8838a; }
+.pg-elegir { margin: 1rem 0 0.5rem; max-width: 24rem; }
+/* Sitio estático: lista de torneos ya calculados */
+.torneos-guardados { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.torneos-guardados li { margin: 0; }
+.torneos-guardados .ruta { height: 100%; box-sizing: border-box; }

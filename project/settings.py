@@ -105,6 +105,9 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.template.context_processors.i18n',
                 'project.context_processors.languages',
+                'project.context_processors.estatico',
+                'project.context_processors.analitica',
+                'project.estado_motor.motor',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -179,3 +182,7 @@ INSTALLED_APPS.append("django.contrib.humanize")
 
 MEDIA_URL = "/media/"  # Base URL to serve media files
 MEDIA_ROOT = BASE_DIR / 'media'  # Path where media files are stored
+
+# Microsoft Clarity y Bing Webmaster Tools (IDs públicos; vacíos = apagado)
+CLARITY_ID = os.environ.get('CLARITY_ID', '')
+BING_VERIFICATION = os.environ.get('BING_VERIFICATION', '')
