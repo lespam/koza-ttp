@@ -166,13 +166,14 @@ def e9(carpeta: Path) -> str:
         g, n = int(f["generacion"]), int(f["recetas"])
         tramo = "La primera" if g == 0 else "2 a 5" if g < 5 else "6 a 10" if g < 10 else "11 en adelante"
         distintas, resultados, mejoran = (int(f[c]) for c in ("distintas", "resultados", "mejoran"))
-        grupos[tramo, f["metodo"]].append((distintas / n, resultados / n, mejoran / n, resultados == 1))
+        grupos[tramo, f["metodo"]].append((distintas / n, resultados / n, mejoran / n, resultados == 1,
+                                           float(f["movimientos"]) / 100))
     if not grupos:
         return ""
     return "De cada 100 recetas de una generación, en promedio:\n\n" + tabla(
         ["Generación", "Método", "Programas distintos", "Resultados distintos", "Mejoran el calendario",
-         "Generaciones en que todas dan lo mismo"],
-        [[tramo, f"`{metodo}`", *(f"{100 * mean(x):.0f}" for x in zip(*grupos[tramo, metodo]))]
+         "Generaciones en que todas dan lo mismo, de cada 100", "Movimientos por receta"],
+        [[tramo, f"`{metodo}`", *(f"{100 * mean(x):,.0f}" for x in zip(*grupos[tramo, metodo]))]
          for tramo, metodo in sorted(grupos, key=lambda c: ("La primera", "2 a 5", "6 a 10", "11 en adelante").index(c[0]))])
 
 

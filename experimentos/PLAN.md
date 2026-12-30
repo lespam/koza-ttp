@@ -258,7 +258,7 @@ Después se pregunta si esos tres datos distinguen los cambios que mejoran. El m
 
 ### E9. Cuánta diversidad conserva la PG de recetas
 
-Es una medición, sin hipótesis. Se agregó el 30 de diciembre, cuando E7 ya corría. Repite corridas de E3 (semillas 1001 a 1005 en los 5 calendarios) y anota tres datos en cada generación: cuántas recetas son distintas entre sí (genotipo), cuántos costos distintos dan (fenotipo) y cuántas mejoran el calendario. Sirve para explicar por qué las recetas al azar ganaron en E3.
+Es una medición, sin hipótesis. Se agregó el 30 de diciembre, cuando E7 ya corría. Repite corridas de E3 (semillas 1001 a 1005 en los 5 calendarios) y anota en cada generación cuántas recetas son distintas entre sí (genotipo), cuántos costos distintos dan (fenotipo), cuántas mejoran el calendario y cuántos movimientos gasta cada una. Sirve para explicar por qué las recetas al azar ganaron en E3.
 
 ### Lo que ya sabemos
 

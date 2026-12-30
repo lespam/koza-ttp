@@ -1,14 +1,15 @@
 """E9. ¿Cuánta diversidad conserva la PG de recetas?
 
 Es una medición, sin hipótesis. Repite corridas de E3 con las mismas semillas y
-anota cinco datos en cada generación:
+anota estos datos en cada generación:
 
 - ``recetas``: cuántas se midieron;
 - ``distintas``: cuántas son diferentes entre sí (el genotipo);
 - ``resultados``: cuántos costos diferentes dan (el fenotipo). Todas parten del
   mismo calendario;
 - ``mejoran``: cuántas bajan el costo de ese calendario;
-- ``baja``: cuánto lo baja la mejor, en porcentaje.
+- ``baja``: cuánto lo baja la mejor, en porcentaje;
+- ``movimientos``: cuántos cambios mide cada receta, en promedio.
 
     python -m experimentos.e9_diversidad
 
@@ -21,12 +22,14 @@ import argparse
 import csv
 import multiprocessing
 from pathlib import Path
+from statistics import mean
 
 from experimentos.e3_recetas import MOVIMIENTOS, POBLACION, REPETICIONES, RESULTADOS, TORNEOS, calendario
 from programa_genetico.motor_turnos_pg import evolucionar
 
 METODOS = ("pg", "recetas_al_azar")
-CAMPOS = ("torneo", "metodo", "semilla", "generacion", "recetas", "distintas", "resultados", "mejoran", "baja")
+CAMPOS = ("torneo", "metodo", "semilla", "generacion", "recetas", "distintas", "resultados", "mejoran", "baja",
+          "movimientos")
 
 
 def una_corrida(trabajo: tuple) -> list:
@@ -38,7 +41,8 @@ def una_corrida(trabajo: tuple) -> list:
         filas.append(dict(torneo=torneo, metodo=metodo, semilla=semilla, generacion=gen, recetas=len(recetas),
                           distintas=len({tuple(map(str, i)) for i in recetas}),
                           resultados=len({round(c, 3) for c in costos}), mejoran=sum(c < costo - 1e-6 for c in costos),
-                          baja=round(100 * (1 - min(costos) / costo), 4)))
+                          baja=round(100 * (1 - min(costos) / costo), 4),
+                          movimientos=round(mean(i.resultado.movimientos for i in recetas), 1)))
 
     evoluciona = metodo == "pg"
     r = evolucionar(calendario(torneo, semilla), generaciones=10 ** 9, tam_poblacion=POBLACION,
