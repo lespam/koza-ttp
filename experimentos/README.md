@@ -18,8 +18,9 @@ En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la reg
 Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RESUMEN.md](resultados/RESUMEN.md).
 
 1. **Dos piezas dan casi toda la mejora.** Sin los movimientos que cambian quién juega contra quién en un turno, el costo sube 24.9 %. Sin aceptar cambios que empeoran, sube 22.4 %.
-2. **Basta uno de esos movimientos.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
+2. **Uno solo de esos movimientos da casi toda la mejora.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
 3. **La PG no superó al azar** en ninguno de los tres niveles: el calendario, la receta de movimientos y la regla de temperatura.
+4. **Las cadenas de Kempe valen menos con el mismo tiempo.** Si todas las variantes reciben el mismo tiempo en lugar de los mismos pasos, quitarlas cuesta 0.7 %. Esta comprobación no estaba en el plan ([resultados/EXTRA.md](resultados/EXTRA.md)).
 
 ## Qué necesitas
 
@@ -55,8 +56,8 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E3, probar la temperatura | `python -m experimentos.e3_temperatura probar` | 20 min |
 | E3, entrenar con 10 veces más evaluaciones | `python -m experimentos.e3_temperatura entrenar --nombre e3_temperatura_larga --entrenamientos 201 215 --poblacion 100 --generaciones 24 --pasos 100000` | 40 min |
 | E3, probar esas reglas | `python -m experimentos.e3_temperatura probar --nombre e3_temperatura_larga` | 1 min |
-| Comprobación extra con el mismo tiempo | `python -m experimentos.extra_mismo_tiempo medir`, luego `correr` y `tabla` | 45 min |
-| Comprobación extra con 200 millones de pasos | `python -m experimentos.e2_piezas correr --pasos 200000000 --inicios 1001 1005` | 140 min |
+| Comprobaciones extra, corridas | `python -m experimentos.extras correr` | 3 h |
+| Comprobaciones extra, tablas | `python -m experimentos.extras tablas` | 2 s |
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
@@ -79,5 +80,6 @@ Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las 
 - `rapido.py` compila y ejecuta `cpp/recocido.cpp`: el mismo recocido de `motor_turnos.py`, para torneos donde cada serie ocupa un turno.
 - `analisis.py` lee los CSV y escribe las tablas. `figuras.py` dibuja los mismos números.
 - `cota.py` calcula lo mínimo que viajaría cada equipo si estuviera solo. Ningún calendario puede bajar de esa suma.
-- `extra_mismo_tiempo.py` es una comprobación agregada después de los resultados de E2 (sección 11 del plan).
+- `extras.py` tiene tres comprobaciones agregadas después de los resultados de E2 (sección 11 del plan).
+- `soluciones.py` mide otra vez las mejores soluciones, guardadas en `mejores/`.
 - `tests.py` compara el programa rápido con el revisor, las fórmulas de E1 con el cruce real de la tesis y el análisis con datos inventados.

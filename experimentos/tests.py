@@ -21,10 +21,10 @@ try:
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import (analisis, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extra_mismo_tiempo,
-                          figuras, rapido)
-from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, Torneo, calendario_inicial, como_solucion,
-                                  comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
+from experimentos import (analisis, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extras, figuras,
+                          rapido, soluciones)
+from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
+                                  como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
 
 class TorneosTests(SimpleTestCase):
@@ -47,6 +47,16 @@ class TorneosTests(SimpleTestCase):
             _, problemas = revisar(torneo, como_solucion(torneo, calendario))
             permitidos = ("seguidas", "repite rival")  # el recocido corrige estas dos reglas
             self.assertTrue(all(any(p in problema for p in permitidos) for problema in problemas), problemas[:3])
+
+
+class SolucionesTests(SimpleTestCase):
+    def test_mejores_soluciones_guardadas(self):
+        """No rompen reglas y viajan más que la cota inferior y menos que la referencia."""
+        cotas = {f["torneo"]: float(f["millas"]) for f in rapido.leer_filas(cota.RESULTADOS / "cota.csv")}
+        for nombre, referencia in {**PUBLICADO, **OFICIAL}.items():
+            millas, problemas = soluciones.medir(nombre)
+            self.assertEqual(problemas, [], nombre)
+            self.assertTrue(cotas[nombre] < millas < referencia, f"{nombre}: {millas}")
 
 
 class CotaTests(SimpleTestCase):
@@ -232,8 +242,9 @@ class AnalisisTests(SimpleTestCase):
         """Una variante que tarda la mitad por paso recibe el doble de pasos."""
         filas = [dict(variante=v, torneo="DIV1", segundos=s) for v, tiempos in
                  {"completo": (2, 4), "sin_kempe": (1, 2), "sin_sede": (5, 5)}.items() for s in tiempos]
-        self.assertEqual(extra_mismo_tiempo.pasos_en_el_mismo_tiempo(filas),
-                         {("sin_kempe", "DIV1"): 40_000_000, ("sin_sede", "DIV1"): 12_000_000})
+        self.assertEqual(extras.pasos_en_el_mismo_tiempo(filas),
+                         {("completo", "DIV1"): 20_000_000, ("sin_kempe", "DIV1"): 40_000_000,
+                          ("sin_sede", "DIV1"): 12_000_000})
 
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
