@@ -48,6 +48,7 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E3, entrenar con 10 veces más evaluaciones | `python -m experimentos.e3_temperatura entrenar --nombre e3_temperatura_larga --entrenamientos 201 215 --poblacion 100 --generaciones 24 --pasos 100000` | 40 min |
 | E3, probar esas reglas | `python -m experimentos.e3_temperatura probar --nombre e3_temperatura_larga` | 1 min |
 | Comprobación extra con el mismo tiempo | `python -m experimentos.extra_mismo_tiempo medir`, luego `correr` y `tabla` | 45 min |
+| Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
 
@@ -68,5 +69,6 @@ Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las 
 
 - `rapido.py` compila y ejecuta `cpp/recocido.cpp`: el mismo recocido de `motor_turnos.py`, para torneos donde cada serie ocupa un turno.
 - `analisis.py` lee los CSV y escribe las tablas. `figuras.py` dibuja los mismos números.
+- `cota.py` calcula lo mínimo que viajaría cada equipo si estuviera solo. Ningún calendario puede bajar de esa suma.
 - `extra_mismo_tiempo.py` es una comprobación agregada después de los resultados de E2 (sección 11 del plan).
 - `tests.py` compara el programa rápido con el revisor, las fórmulas de E1 con el cruce real de la tesis y el análisis con datos inventados.

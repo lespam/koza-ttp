@@ -21,9 +21,9 @@ try:
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import (analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extra_mismo_tiempo, figuras,
-                          rapido)
-from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, como_solucion,
+from experimentos import (analisis, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extra_mismo_tiempo,
+                          figuras, rapido)
+from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, Torneo, calendario_inicial, como_solucion,
                                   comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
 
@@ -47,6 +47,32 @@ class TorneosTests(SimpleTestCase):
             _, problemas = revisar(torneo, como_solucion(torneo, calendario))
             permitidos = ("seguidas", "repite rival")  # el recocido corrige estas dos reglas
             self.assertTrue(all(any(p in problema for p in permitidos) for problema in problemas), problemas[:3])
+
+
+class CotaTests(SimpleTestCase):
+    def test_contra_todas_las_giras_posibles(self):
+        rng = random.Random(1)
+        for _ in range(5):
+            distancia, series = ([[0 if i == j else rng.randint(*rango) for j in range(4)] for i in range(4)]
+                                 for rango in ((10, 99), (1, 2)))
+            torneo = Torneo("prueba", distancia, series)
+            fuera = [j for j in range(1, 4) for _ in range(series[j][0])]
+            minimo = min(self.viaje([0, *orden, 0], cortes, distancia) for orden in itertools.permutations(fuera)
+                         for cortes in itertools.product((False, True), repeat=len(fuera) - 1))
+            self.assertAlmostEqual(cota.viaje_minimo(torneo, 0), minimo, places=3)
+
+    def viaje(self, ruta, cortes, distancia):
+        """Millas de la ruta si el equipo pasa por casa en cada corte. Infinito si rompe una regla."""
+        seguidas, millas = 1, distancia[ruta[0]][ruta[1]] + distancia[ruta[-2]][ruta[-1]]
+        for a, b, por_casa in zip(ruta[1:], ruta[2:-1], cortes):
+            seguidas = 1 if por_casa else seguidas + 1
+            if seguidas > 3 or (a == b and not por_casa):
+                return float("inf")
+            millas += distancia[a][0] + distancia[0][b] if por_casa else distancia[a][b]
+        return millas
+
+    def test_menor_que_la_solucion_publicada(self):
+        self.assertLess(cota.cota(leer_torneo("DIV1")), PUBLICADO["DIV1"])
 
 
 @unittest.skipUnless(rapido.compilador(), "Falta un compilador de C++")
