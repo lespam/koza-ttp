@@ -256,6 +256,10 @@ Es una medición, sin hipótesis. El algoritmo completo de E2 corre en los 7 tor
 
 Después se pregunta si esos tres datos distinguen los cambios que mejoran. El modelo se ajusta con la mitad de las corridas y se prueba con la otra mitad.
 
+### E9. Cuánta diversidad conserva la PG de recetas
+
+Es una medición, sin hipótesis. Se agregó el 30 de diciembre, cuando E7 ya corría. Repite corridas de E3 (semillas 1001 a 1005 en los 5 calendarios) y anota tres datos en cada generación: cuántas recetas son distintas entre sí (genotipo), cuántos costos distintos dan (fenotipo) y cuántas mejoran el calendario. Sirve para explicar por qué las recetas al azar ganaron en E3.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -278,6 +282,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **E7, recetas.** Una semilla (9001) en DIV4. La PG cuesta 8.6 % más sin la ADF, 0.8 % más con una ADF por turno y 8.7 % más sin heredar el calendario.
 
 **E8.** Cuatro calendarios (8001 a 8004) y 2 millones de pasos. Mejoran 6 de cada 1,000 cambios. El área bajo la curva fue 0.83 en el torneo de 6 equipos y de 0.88 a 0.94 en los demás (0.5 es adivinar y 1 es acertar siempre).
+
+**E9.** Una semilla (9001) en DIV2, con 200,000 movimientos. Después de la primera generación, las 16 recetas casi siempre eran distintas, pero daban entre 1 y 7 resultados distintos.
 
 **La fórmula escrita a mano.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 

@@ -1,4 +1,4 @@
-"""Análisis de E6, E7 y E8: variantes de ADF, herencia y cambios de turnos.
+"""Análisis de E6 a E9: variantes de ADF, herencia, cambios de turnos y diversidad.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -160,12 +160,29 @@ def e8(carpeta: Path) -> str:
     return "\n\n".join(partes)
 
 
+def e9(carpeta: Path) -> str:
+    grupos = defaultdict(list)
+    for f in leer_filas(carpeta / "e9_diversidad.csv"):
+        g, n = int(f["generacion"]), int(f["recetas"])
+        tramo = "La primera" if g == 0 else "2 a 5" if g < 5 else "6 a 10" if g < 10 else "11 en adelante"
+        distintas, resultados, mejoran = (int(f[c]) for c in ("distintas", "resultados", "mejoran"))
+        grupos[tramo, f["metodo"]].append((distintas / n, resultados / n, mejoran / n, resultados == 1))
+    if not grupos:
+        return ""
+    return "De cada 100 recetas de una generación, en promedio:\n\n" + tabla(
+        ["Generación", "Método", "Programas distintos", "Resultados distintos", "Mejoran el calendario",
+         "Generaciones en que todas dan lo mismo"],
+        [[tramo, f"`{metodo}`", *(f"{100 * mean(x):.0f}" for x in zip(*grupos[tramo, metodo]))]
+         for tramo, metodo in sorted(grupos, key=lambda c: ("La primera", "2 a 5", "6 a 10", "11 en adelante").index(c[0]))])
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
     a = p.parse_args()
     for titulo, analizar in (("E6. Una ADF por nodo del recocido", e6), ("E7. Qué ADF y qué se hereda", e7),
-                             ("E8. Qué tienen los cambios que mejoran", e8)):
+                             ("E8. Qué tienen los cambios que mejoran", e8),
+                             ("E9. Cuánta diversidad conserva la PG de recetas", e9)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")

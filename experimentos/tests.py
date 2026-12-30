@@ -25,7 +25,7 @@ except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
-                          e7_programas, e8_cambios, extras, figuras, rapido, soluciones)
+                          e7_programas, e8_cambios, e9_diversidad, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -325,6 +325,17 @@ class CambiosTests(SimpleTestCase):
         x = np.column_stack([rng.normal(size=20_000), np.ones(20_000)])
         y = (rng.random(20_000) < 1 / (1 + np.exp(-(2 * x[:, 0] - 1)))).astype(float)
         self.assertTrue(np.allclose(e8_cambios.ajustar_logistica(x, y), (2, -1), atol=0.15))
+
+
+class DiversidadTests(SimpleTestCase):
+    def test_cuenta_por_generacion(self):
+        for metodo in e9_diversidad.METODOS:
+            filas = e9_diversidad.una_corrida(("DIV1", metodo, 7, 30_000, None))
+            self.assertEqual([f["generacion"] for f in filas], list(range(len(filas))))
+            self.assertGreater(len(filas), 1)
+            for f in filas:
+                self.assertTrue(1 <= f["resultados"] <= f["distintas"] <= f["recetas"])
+                self.assertEqual(f["mejoran"] > 0, f["baja"] > 0)
 
 
 class AnalisisTests(SimpleTestCase):
