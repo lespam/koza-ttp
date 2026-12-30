@@ -4,6 +4,7 @@ Necesitan los paquetes de ``experimentos/requisitos.txt``. Las del programa
 rápido necesitan además un compilador de C++. Sin ellos, se saltan.
 """
 
+import csv
 import itertools
 import random
 import tempfile
@@ -20,7 +21,7 @@ try:
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, rapido
+from experimentos import analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, figuras, rapido
 from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, como_solucion,
                                   comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -199,3 +200,37 @@ class AnalisisTests(SimpleTestCase):
                  for t in e2_piezas.TORNEOS_AJUSTE for regla in e2_piezas.OPCIONES[e2_piezas.AJUSTADA]]
         with mock.patch.object(e2_piezas, "leer_filas", return_value=filas):
             self.assertEqual(e2_piezas.reglas_elegidas("x"), {"completo": "geometrica 600 100"})
+
+    def test_figura_con_los_numeros_de_las_tablas(self):
+        rng = random.Random(1)
+
+        def escribir(nombre, filas):
+            with open(Path(carpeta) / nombre, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, filas[0])
+                w.writeheader()
+                w.writerows(filas)
+
+        with tempfile.TemporaryDirectory() as carpeta:
+            escribir("e1_corridas.csv", [
+                {**dict.fromkeys(("generacion_del_mejor", "iguales_hijos", "iguales_validos", "distintos_hijos",
+                                  "distintos_validos", "hijos_que_mejoran", "mutaciones", "mutaciones_validas",
+                                  "mutaciones_validas_con_otra_distancia"), 0),
+                 "equipos": n, "dias": 10, "semilla": r, "km_final": rng.gauss(100, 1), "km_azar": rng.gauss(103, 1)}
+                for n in (4, 10, 20) for r in range(5)])
+            escribir("e2.csv", [{"variante": v, "inicio": r, "torneo": t, "pasos": 1000, "reglas": 0, "segundos": 1,
+                                 "distancia": rng.gauss(100, 1)}
+                                for v in e2_piezas.VARIANTES for r in range(5) for t in TORNEOS])
+            escribir("e3_recetas.csv", [{"metodo": m, "semilla": r, "torneo": t, "km": rng.gauss(100, 1), "reglas": 0}
+                                        for m in ("pg", "recetas_al_azar") for r in range(5)
+                                        for t in e3_recetas.TORNEOS])
+            escribir("e3_temperatura.csv", [{"variante": f"{m}_{r}", "inicio": i, "torneo": t, "reglas": 0,
+                                             "distancia": rng.gauss(100, 1)}
+                                            for m in ("pg", "arboles_al_azar") for r in range(5) for i in range(2)
+                                            for t in TORNEOS])
+            tablas = "".join(f(Path(carpeta)) for f in (analisis.e1, analisis.e2, analisis.e3))
+            efectos = figuras.efectos(Path(carpeta), 1000)
+            figuras.dibujar(efectos, "en", [Path(carpeta) / "figura.pdf"])
+        numeros = [x for grupo in efectos.values() for x in grupo.values()]
+        self.assertEqual(len(numeros), 12)
+        for media, bajo, alto, _ in numeros:
+            self.assertIn(f"{media:+.2f} % ({bajo:+.2f} a {alto:+.2f})", tablas)
