@@ -26,7 +26,8 @@ except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
-                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, extras, figuras, rapido, soluciones)
+                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, extras, figuras,
+                          rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -370,6 +371,34 @@ class DiversidadTests(SimpleTestCase):
                 self.assertEqual(f["mejoran"] > 0, f["baja"] > 0)
 
 
+class ConfiguracionTests(SimpleTestCase):
+    """El barrido de los números de la PG de recetas."""
+
+    def test_el_barrido_encuentra_la_mejor(self):
+        """Los dos métodos gastan lo mismo, y una corrida que ya está en el archivo no se repite."""
+        rng, corridas = random.Random(1), []
+
+        def inventada(trabajo):
+            fila, numeros, _ = trabajo
+            corridas.append(fila)
+            km = 1e6 * (1 if fila["configuracion"] == 17 else 1.05) * rng.gauss(1, 5e-3)
+            return {**fila, **numeros, "movimientos": 1, "reglas": 0, "km": km, "generaciones": 1, "segundos": 0}
+
+        grupo = mock.Mock(imap_unordered=map)
+        with tempfile.TemporaryDirectory() as carpeta, mock.patch.object(e11_configuracion, "una_corrida", inventada):
+            for _ in range(2):
+                for metodo in e11_configuracion.METODOS:
+                    self.assertEqual(e11_configuracion.barrer(metodo, Path(carpeta) / "x.csv", 1, grupo), 17)
+        self.assertEqual([sum(f["metodo"] == m for f in corridas) for m in e11_configuracion.METODOS], [162, 162])
+
+    def test_cada_metodo_con_sus_numeros(self):
+        pg, azar = (e11_configuracion.configuraciones(m) for m in e11_configuracion.METODOS)
+        self.assertEqual([{n: c[n] for n in azar[0]} for c in pg], azar)
+        for metodo, numeros in zip(e11_configuracion.METODOS, (pg[1], azar[1])):
+            fila = dict(metodo=metodo, configuracion=1, torneo="DIV2", semilla=3)
+            self.assertGreaterEqual(e11_configuracion.una_corrida((fila, numeros, 800))["movimientos"], 800)
+
+
 class AnalisisTests(SimpleTestCase):
     def costos(self, efecto, ruido=0.002, repeticiones=30):
         """Costos inventados: «sin» cuesta ``efecto`` veces más que «con»."""
@@ -423,7 +452,7 @@ class AnalisisTests(SimpleTestCase):
                           ("sin_sede", "DIV1"): 12_000_000})
 
     def test_variantes_de_adf(self):
-        """Las tablas de E6, E7 y E10 encuentran efectos conocidos y solo deciden con los torneos del plan."""
+        """Las tablas de E6, E7, E10 y E11 encuentran efectos conocidos y solo deciden con los torneos del plan."""
         rng = random.Random(1)
         extra = {"azar": 1.03, "juntas": 1, "a_mano": 1.02, "a_mano_en_nodos": 1.01}
         with tempfile.TemporaryDirectory() as carpeta:
@@ -450,9 +479,18 @@ class AnalisisTests(SimpleTestCase):
                     {"variante": f"{m}_{r}", "inicio": i, "torneo": t, "reglas": 0, "distancia": 1e6 * rng.gauss(1, 1e-3)
                      * ((1.04 if m == "pg" else 1) if t in analisis.NUEVOS else 2)}
                     for m in metodos for r in range(101, 106) for i in range(2) for t in TORNEOS])
-            nodos, recetas, terminales = (f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7, analisis_adf.e10))
+            escribir_csv(Path(carpeta) / "e11_configuracion.csv", [
+                {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, **e11_configuracion.REPOSITORIO,
+                 "km": 1e6 * rng.gauss(1, 1e-3) / (1.02 if m == "pg_ajustada" else 1)}
+                for m in e11_configuracion.METODOS for r in range(5) for t in e11_configuracion.DECIDEN])
+            escribir_csv(Path(carpeta) / "e11_barrido.csv", [
+                {"metodo": m, "configuracion": c, "semilla": e11_configuracion.CALENDARIO, "torneo": t, "reglas": 0,
+                 "km": 1e6 * (1 + c / 10)}
+                for m in e11_configuracion.METODOS for c in range(3) for t in e11_configuracion.PRACTICA])
+            nodos, recetas, terminales, numeros = (
+                f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7, analisis_adf.e10, analisis_adf.e11))
         renglones = {tuple(c.strip(" `") for c in r.split("|")[2:4]): [c.strip() for c in r.split("|")[4:7]]
-                     for r in "\n".join((nodos, recetas, terminales)).splitlines() if r.startswith("| ")}
+                     for r in "\n".join((nodos, recetas, terminales, numeros)).splitlines() if r.startswith("| ")}
         for pareja, efecto, conclusion in ((("azar", "una_por_nodo"), 3, "ayuda"),
                                            (("juntas", "una_por_nodo"), 0, "no ayuda"),
                                            (("a_mano", "a_mano_en_nodos"), 1, None),
@@ -461,12 +499,15 @@ class AnalisisTests(SimpleTestCase):
                                            (("series movimientos_sueltos", "series pg"), -50, "no ayuda"),
                                            (("bloques programas_al_azar", "bloques pg"), 0, "no ayuda"),
                                            (("arboles_al_azar_mas_datos", "pg_mas_datos"), 0, "no ayuda"),
-                                           (("pg", "pg_mas_datos"), 4, "ayuda")):
+                                           (("pg", "pg_mas_datos"), 4, "ayuda"),
+                                           (("recetas_al_azar_ajustadas", "pg_ajustada"), 2, "ayuda"),
+                                           (("recetas_al_azar", "recetas_al_azar_ajustadas"), 0, "no ayuda")):
             repeticiones, texto, dice = renglones[pareja]
             self.assertEqual(repeticiones, "5")
             self.assertAlmostEqual(float(texto.split(" ")[0]), efecto, delta=0.2)
             self.assertIn(dice, (conclusion,) if conclusion else ("ayuda", "no ayuda", "sin conclusión"))
         self.assertIn("| `azar` | 2.00 |", nodos)
+        self.assertIn("| `pg_ajustada` | 3 | +0.0 % | +10.0 % | +20.0 % |", numeros)
         self.assertRegex(recetas, r"\n\| 200 \| -[56]\.\d\d % .*\n\| 4,000 \| [-+]0\.\d\d % ")
 
     def test_figura_con_los_numeros_de_las_tablas(self):

@@ -209,8 +209,10 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H14 | La ADF de los turnos ayuda | Sin ella, la PG cuesta más de 1 % más | E7 |
 | H15 | Con más datos, la PG de temperatura tampoco le gana al azar | El azar cuesta menos de 1 % más | E10 |
 | H16 | Ver más datos no ayuda a la PG de temperatura | Sin ellos, cuesta menos de 1 % más | E10 |
+| H17 | Con sus números ajustados, la PG de recetas tampoco le gana al azar | El azar ajustado cuesta menos de 1 % más | E11 |
+| H18 | Ajustar los números de la PG de recetas ayuda | Con los del repositorio, cuesta más de 1 % más | E11 |
 
-Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10.
+Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11.
 
 ### E6. Cada nodo del recocido es su propia ADF
 
@@ -290,6 +292,25 @@ Les pidió explorar la configuración de la PG. Esta es la primera prueba. En E3
 - **Prueba:** la de E3. Son los 7 torneos con los calendarios 4001 a 4010. Deciden DIV5, MLB2016, MLB2019 y MLB2023, porque nadie practicó en ellos.
 - **La fórmula** la propuso Claude. Los rangos de `sube` (0.1 a 1,000) y `baja` (0.000001 a 0.003) van de un efecto casi nulo a uno muy fuerte, con los valores medidos en el calendario 8001.
 
+### E11. ¿La PG de recetas pierde porque sus números no son los mejores?
+
+Les pidió incluir el barrido de parámetros. En E3 y E7, la PG de recetas usa los números del repositorio. Aquí un barrido los elige, y las recetas al azar reciben el mismo trato.
+
+| Número | Valor del repositorio | Lo que prueba el barrido | Lo usan las recetas al azar |
+| --- | --- | --- | --- |
+| Recetas por generación | 16 | De 4 a 128 | Sí |
+| Veces que se repite la mejor receta | 16 | De 1 a 64 | Sí |
+| Probabilidad de cruce | 0.8 | De 0 a 1 | No |
+| Probabilidad de mutación | 0.3 | De 0 a 1 | No |
+| Recetas por torneo de selección | 3 | De 1 a 8 | No |
+| Recetas que pasan sin cambios | 2 | De 0 a 3 | No |
+| Altura máxima | 6 | De 3 a 8 | No |
+
+- **El barrido:** 36 configuraciones por método, la del repositorio y 35 al azar. Todas se prueban en un calendario de DIV4 y uno de MLB2016. Las 9 mejores siguen con tres calendarios más de cada torneo, y las 3 mejores con otros seis. Son 162 corridas por método, con los calendarios 9101 a 9110.
+- **La prueba:** la mejor configuración de cada método, con los 30 calendarios de E3 (1001 a 1030) en MODELO2023, DIV5 y MLB2023. El barrido no los usa.
+- **Esfuerzo:** un millón de movimientos por corrida, como en E3.
+- **Secundario:** cada método ajustado contra el mismo método con los números del repositorio, que ya se corrió en E3.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -318,6 +339,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **E9.** Una semilla (9001) en DIV2, con 200,000 movimientos. Después de la primera generación, las 16 recetas casi siempre eran distintas, pero daban entre 1 y 7 resultados distintos.
 
 **E10.** No hay prueba corta de los costos. Solo se comprobó que el programa corre, con dos entrenamientos de 100,000 pasos que no se usan. La predicción sale de E2 y E3: con la escala correcta, la forma de la regla de temperatura cambia poco el costo.
+
+**E11.** No hay prueba corta de los costos. Solo se comprobó que el programa corre. La predicción sale de E9: las recetas crecen y casi todas dan el mismo resultado. Otros números pueden corregir una parte.
 
 **La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 

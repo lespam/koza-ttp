@@ -1,4 +1,4 @@
-"""Análisis de E6 a E10: variantes de ADF, herencia, cambios de turnos, diversidad y terminales nuevos.
+"""Análisis de E6 a E11: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -15,8 +15,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from experimentos import e2_piezas, e3_recetas, e10_terminales
-from experimentos.analisis import NUEVOS, agrupar, efecto, en_un_torneo, porcentaje, tabla
+from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion
+from experimentos.analisis import NUEVOS, agrupar, diferencias, efecto, en_un_torneo, porcentaje, tabla
 from experimentos.e6_nodos import PRACTICA
 from experimentos.e8_cambios import TRAMOS
 from experimentos.rapido import CASTIGO, MOVIMIENTOS, leer_filas
@@ -71,6 +71,12 @@ PIEZAS_E10 = (
     ("Los datos nuevos, en el barrido", "ajuste", "ajuste_mas_datos"),
     ("Evolucionar en lugar de ajustar la fórmula, con más datos", "ajuste_mas_datos", "pg_mas_datos"),
     ("La PG con más datos, contra el barrido de dos números", "ajuste", "pg_mas_datos"),
+)
+PIEZAS_E11 = (
+    ("Evolucionar, con los números ajustados", "recetas_al_azar_ajustadas", "pg_ajustada"),
+    ("Ajustar los números de la PG", "pg", "pg_ajustada"),
+    ("Ajustar los números de las recetas al azar", "recetas_al_azar", "recetas_al_azar_ajustadas"),
+    ("La PG ajustada, contra recetas al azar sin ajustar", "recetas_al_azar", "pg_ajustada"),
 )
 
 
@@ -278,6 +284,31 @@ def e10(carpeta: Path) -> str:
              for dato in e10_terminales.PSET.arguments])))
 
 
+def e11(carpeta: Path) -> str:
+    nuevas, barrido = (leer_filas(carpeta / f"e11_{x}.csv") for x in ("configuracion", "barrido"))
+    if not nuevas:
+        return ""
+    # Cada corrida se compara con la de E3 que empieza del mismo calendario.
+    costos = agrupar((f["metodo"], f["semilla"], f["torneo"], costo_en_km(f))
+                     for f in nuevas + leer_filas(carpeta / "e3_recetas.csv"))
+    deciden, numeros = e11_configuracion.DECIDEN, e11_configuracion.NUMEROS
+    elegidas = [("pg", e11_configuracion.REPOSITORIO)] + [
+        (m, next(f for f in nuevas if f["metodo"] == m)) for m in e11_configuracion.METODOS]
+    primera = agrupar((f"{f['metodo']} {f['configuracion']}", f["torneo"], "", costo_en_km(f)) for f in barrido
+                      if int(f["semilla"]) == e11_configuracion.CALENDARIO)
+    renglones = []
+    for m in e11_configuracion.METODOS:
+        contra = sorted(mean(diferencias(primera, c, f"{m} 0", [""]).values()) for c in primera if c.split()[0] == m)
+        renglones.append([f"`{m}`", len(contra), *(porcentaje(contra[k]) for k in (0, len(contra) // 2, -1))])
+    return "\n\n".join((
+        f"Decide el promedio de {', '.join(deciden)}.\n\n" + comparar(costos, PIEZAS_E11, deciden, deciden, len(PIEZAS_E11)),
+        "Los números que eligió el barrido:\n\n" + tabla(
+            ["Método", *(f"`{n}`" for n in numeros)],
+            [[f"`{m}`", *(f.get(n) or "no lo usa" for n in numeros)] for m, f in elegidas]),
+        "Cuánto cambia el costo con otros números, en los dos primeros calendarios del barrido, contra los del "
+        "repositorio:\n\n" + tabla(["Método", "Configuraciones", "La mejor", "La de en medio", "La peor"], renglones)))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
@@ -285,7 +316,8 @@ def main() -> None:
     for titulo, analizar in (("E6. Una ADF por nodo del recocido", e6), ("E7. Qué ADF y qué se hereda", e7),
                              ("E8. Qué tienen los cambios que mejoran", e8),
                              ("E9. Cuánta diversidad conserva la PG de recetas", e9),
-                             ("E10. Terminales nuevos para la regla de temperatura", e10)):
+                             ("E10. Terminales nuevos para la regla de temperatura", e10),
+                             ("E11. Los números de la PG de recetas", e11)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")
