@@ -20,7 +20,7 @@ Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RE
 1. **Dos piezas dan casi toda la mejora.** Sin los movimientos que cambian quién juega contra quién en un turno, el costo sube 24.9 %. Sin aceptar cambios que empeoran, sube 22.4 %.
 2. **Uno solo de esos movimientos da casi toda la mejora.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
 3. **La PG no superó al azar** en ninguno de los tres niveles: el calendario, la receta de movimientos y la regla de temperatura.
-4. **Las cadenas de Kempe valen menos con el mismo tiempo.** Si todas las variantes reciben el mismo tiempo en lugar de los mismos pasos, quitarlas cuesta 0.7 %.
+4. **Las cadenas de Kempe valen menos con el mismo tiempo.** Si todas las variantes reciben el mismo tiempo en lugar de los mismos pasos, quitarlas cuesta 0.7 %. Es menos que el margen de 1 %, así que con la regla del plan ahí no ayudan.
 5. **Con 10 veces más pasos, las dos piezas más importantes son las mismas.** Cuestan 26.9 y 27.1 %. Las cadenas de Kempe cuestan 1.0 %, y con 5 repeticiones no alcanza para concluir.
 
 Las comprobaciones 4 y 5 no estaban en el plan. Se reportan aparte, en [resultados/EXTRA.md](resultados/EXTRA.md).
