@@ -83,7 +83,10 @@ def tablas(carpeta: Path) -> str:
               "La sección 11 de [PLAN.md](../PLAN.md) las explica. Se reportan aparte, porque no estaban en el plan. "
               "Las tablas muestran cuánto empeora el costo contra el algoritmo completo."]
     if tiempo:
-        partes += ["## A. El mismo tiempo de cálculo", tabla(tiempo, analisis.GRANDES, "10 equipos o más")]
+        partes += ["## A. El mismo tiempo de cálculo",
+                   "Los tiempos son de la versión de `recocido.cpp` del commit `8f43fe5`. La versión actual da los mismos "
+                   "resultados y es cerca de dos veces más rápida.",
+                   tabla(tiempo, analisis.GRANDES, "10 equipos o más")]
     if largas:
         partes += ["## B. 200 millones de pasos", tabla(largas, analisis.GRANDES, "10 equipos o más"),
                    "Costo promedio del algoritmo completo, en millas:", mejora_con_mas_pasos(e2, largas, cotas)]

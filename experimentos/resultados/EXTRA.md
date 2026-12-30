@@ -4,6 +4,8 @@ La sección 11 de [PLAN.md](../PLAN.md) las explica. Se reportan aparte, porque 
 
 ## A. El mismo tiempo de cálculo
 
+Los tiempos son de la versión de `recocido.cpp` del commit `8f43fe5`. La versión actual da los mismos resultados y es cerca de dos veces más rápida.
+
 | Variante | Repeticiones | 10 equipos o más | La pieza | DIV1 | DIV2 | DIV4 | DIV5 | MLB2016 | MLB2019 | MLB2023 | Tiempo contra el completo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sin_kempe | 30 | +0.74 % (+0.49 a +0.99) | no ayuda | +0.1 % | +0.1 % | +1.0 % | +0.6 % | +0.4 % | +0.5 % | +1.8 % | +2.9 % |
