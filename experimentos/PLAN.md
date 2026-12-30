@@ -254,6 +254,11 @@ Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se 
 - **Cada variante** se corre con evolución (`pg`) y con recetas al azar (`recetas_al_azar`).
 - **Repeticiones:** 10 semillas (1001 a 1010) en los 5 calendarios. Se comparan con las mismas semillas de E3.
 
+**Agregado después de ver los resultados de E7.** No es parte de las hipótesis, y las tablas lo dicen.
+
+- **Con menos programas.** Las tres variantes de programas se repitieron con 2, 5 y 12 generaciones en lugar de 50, y con las mismas semillas. Pregunta cuántos programas necesita probar la PG para ganarle al azar.
+- **Heredar las dos cosas contra no heredar nada:** la PG de E3 contra las recetas al azar que siempre empiezan del calendario de inicio.
+
 ### E8. Qué tienen los cambios que sí mejoran
 
 Es una medición, sin hipótesis. El algoritmo completo de E2 corre en los 7 torneos con 10 calendarios nuevos (6001 a 6010) y 5 millones de pasos. Se anota uno de cada 250 cambios: cuántas series cambia, qué tan separados están los turnos, qué tan lejos están los lugares y si mejoró.

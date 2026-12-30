@@ -23,6 +23,9 @@ movimiento es usar una vez una primitiva que cambia el calendario:
 
     python -m experimentos.e7_programas --semillas 1001 1010
 
+Con ``--generaciones``, la PG prueba menos programas y los demás métodos gastan
+menos. Con ``--metodos`` se corren solo algunos.
+
 Solo usa Python. Con PyPy tarda menos.
 """
 
@@ -208,10 +211,10 @@ def medir_aparte(p: Problema, cal) -> tuple:
 
 def una_corrida(trabajo: tuple) -> list:
     """Los métodos que faltan de una variante, desde el mismo inicio. Los hechos dan el presupuesto."""
-    variante, semilla, hechos, opciones = trabajo
+    variante, semilla, hechos, faltan, opciones = trabajo
     p, filas, presupuesto = Problema(variante, semilla), [], hechos.get("pg")
     for k, metodo in enumerate(METODOS[variante]):
-        if metodo in hechos:
+        if metodo not in faltan:
             continue
         inicio, programas = time.process_time(), ""
         with contar_movimientos(p.modulo, p.nombre) as cuenta:
@@ -239,6 +242,8 @@ def main() -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--semillas", type=int, nargs=2, default=(1001, 1010), metavar=("PRIMERA", "ÚLTIMA"))
     a.add_argument("--variantes", nargs="+", default=tuple(METODOS), choices=METODOS)
+    a.add_argument("--metodos", nargs="+", default=METODOS["bloques"], choices=METODOS["bloques"])
+    a.add_argument("--generaciones", type=int, default=50, help="de la PG del repositorio, con 100 programas cada una")
     a.add_argument("--procesos", type=int, default=4)
     a.add_argument("--salida", type=Path, default=RESULTADOS / "e7_programas.csv")
     a = a.parse_args()
@@ -247,8 +252,13 @@ def main() -> None:
         with open(a.salida, newline="", encoding="utf-8") as f:
             for x in csv.DictReader(f):
                 hechas.setdefault((x["variante"], int(x["semilla"])), {})[x["metodo"]] = int(x["movimientos"])
-    trabajos = [(v, s, hechas.get((v, s), {}), {}) for s in range(a.semillas[0], a.semillas[1] + 1) for v in a.variantes
-                if not hechas.get((v, s), {}).keys() >= set(METODOS[v])]
+    trabajos = []
+    for s in range(a.semillas[0], a.semillas[1] + 1):
+        for v in a.variantes:
+            hechos = hechas.get((v, s), {})
+            faltan = [m for m in METODOS[v] if m in a.metodos and m not in hechos]
+            if faltan:
+                trabajos.append((v, s, hechos, faltan, dict(generaciones=a.generaciones)))
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     nuevo = not a.salida.exists()
     with open(a.salida, "a", newline="", encoding="utf-8") as f, \

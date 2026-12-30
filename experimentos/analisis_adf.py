@@ -164,11 +164,27 @@ def costo_en_km(f: dict) -> float:
     return float(f["km"]) + CASTIGO * KM_POR_MILLA * int(f["reglas"])
 
 
+def costos_de_programas(filas: list) -> dict:
+    return agrupar((f"{f['variante']} {f['metodo']}", f["semilla"], "", costo_en_km(f)) for f in filas)
+
+
+def con_menos_programas(carpeta: Path) -> str:
+    """Cuánto más cuestan los programas al azar, según cuántos programas prueba la PG."""
+    renglones = []
+    for ruta in (*carpeta.glob("e7_programas_*.csv"), carpeta / "e7_programas.csv"):
+        filas = leer_filas(ruta)
+        costos = costos_de_programas(filas)
+        renglones.append((mean(int(f["programas"]) for f in filas if f["metodo"] == "pg"),
+                          [efecto(costos, sin, con, [""])[1] for _, sin, con in PROGRAMAS_E7[:3]]))
+    return tabla(["Programas que prueba la PG", *(pieza for pieza, *_ in PROGRAMAS_E7[:3])],
+                 [[f"{n:,.0f}", *efectos] for n, efectos in sorted(renglones)])
+
+
 def e7(carpeta: Path) -> str:
     partes = []
     programas = leer_filas(carpeta / "e7_programas.csv")
     if programas:
-        costos = agrupar((f"{f['variante']} {f['metodo']}", f["semilla"], "", costo_en_km(f)) for f in programas)
+        costos = costos_de_programas(programas)
         grupos = defaultdict(list)
         for f in programas:
             grupos[f["variante"], f["metodo"]].append(f)
@@ -179,7 +195,9 @@ def e7(carpeta: Path) -> str:
                          [[f"`{v}`", f"`{m}`", f"{mean(float(f['km']) for f in g):,.0f}",
                            f"{sum(f['reglas'] == '0' for f in g)} de {len(g)}",
                            *(f"{mean(float(f[c]) for f in g):,.0f}" for c in ("movimientos", "segundos"))]
-                          for (v, m), g in grupos.items()])]
+                          for (v, m), g in grupos.items()]),
+                   "Cuánto más cuestan los programas al azar si la PG prueba menos programas (comprobación agregada "
+                   "después de ver los resultados):\n\n" + con_menos_programas(carpeta)]
     nuevas = leer_filas(carpeta / "e7_recetas.csv")
     if nuevas:
         semillas = {f["semilla"] for f in nuevas}  # las recetas de E3 con esas semillas ya están corridas

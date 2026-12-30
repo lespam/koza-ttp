@@ -308,7 +308,7 @@ class ProgramasTests(SimpleTestCase):
 
     def test_mismo_inicio_y_mismo_esfuerzo(self):
         for variante, metodos in e7_programas.METODOS.items():
-            filas = e7_programas.una_corrida((variante, 7, {}, dict(generaciones=2, tam_poblacion=6)))
+            filas = e7_programas.una_corrida((variante, 7, {}, metodos, dict(generaciones=2, tam_poblacion=6)))
             self.assertEqual([f["metodo"] for f in filas], list(metodos))
             presupuesto = filas[0]["movimientos"]
             for f in filas[1:]:  # el último programa al azar puede pasarse un poco
@@ -436,10 +436,12 @@ class AnalisisTests(SimpleTestCase):
             escribir_csv(Path(carpeta) / "e7_recetas.csv", [
                 {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": (1.05 if m == "pg_sin_adf" else 1) * 1e6
                  * rng.gauss(1, 1e-3)} for m in e3_recetas.VARIANTES for r in range(5) for t in e3_recetas.TORNEOS])
-            escribir_csv(Path(carpeta) / "e7_programas.csv", [
-                {"variante": v, "metodo": m, "semilla": r, "reglas": 0, "movimientos": 10, "segundos": 1,
-                 "km": (0.5 if m == "movimientos_sueltos" else 1) * 1e6 * rng.gauss(1, 1e-3)}
-                for v, metodos in e7_programas.METODOS.items() for m in metodos for r in range(5)])
+            for nombre, programas, azar in (("e7_programas", 4000, 1), ("e7_programas_2", 200, 0.94)):
+                escribir_csv(Path(carpeta) / f"{nombre}.csv", [
+                    {"variante": v, "metodo": m, "semilla": r, "reglas": 0, "movimientos": 10, "segundos": 1,
+                     "programas": programas, "km": 1e6 * rng.gauss(1, 1e-3) * {
+                         "movimientos_sueltos": 0.5, "programas_al_azar": azar}.get(m, 1)}
+                    for v, metodos in e7_programas.METODOS.items() for m in metodos for r in range(5)])
             escribir_csv(Path(carpeta) / "e3_recetas.csv", [
                 {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": 1e6 * rng.gauss(1, 1e-3)}
                 for m in ("pg", "recetas_al_azar") for r in range(9) for t in e3_recetas.TORNEOS])
@@ -465,6 +467,7 @@ class AnalisisTests(SimpleTestCase):
             self.assertAlmostEqual(float(texto.split(" ")[0]), efecto, delta=0.2)
             self.assertIn(dice, (conclusion,) if conclusion else ("ayuda", "no ayuda", "sin conclusión"))
         self.assertIn("| `azar` | 2.00 |", nodos)
+        self.assertRegex(recetas, r"\n\| 200 \| -[56]\.\d\d % .*\n\| 4,000 \| [-+]0\.\d\d % ")
 
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
