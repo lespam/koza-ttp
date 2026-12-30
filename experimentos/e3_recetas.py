@@ -8,6 +8,13 @@ movimientos. Los cuatro son los del repositorio:
 - ``movimientos_al_azar``: movimientos sueltos que se aceptan solo si mejoran;
 - ``recocido``: movimientos sueltos con recocido simulado.
 
+Variantes para E7. ``pg`` y ``recetas_al_azar`` usan la misma ADF en todos los
+turnos y cada generación empieza del calendario de la anterior:
+
+- ``_por_turno``: una ADF distinta para cada turno;
+- ``_sin_adf``: solo ``AJUSTE``;
+- ``_desde_el_inicio``: cada generación empieza otra vez del calendario de inicio.
+
 Los torneos son el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos, con
 descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km. En
 los compactos, cada pareja conserva cuántas series juega en cada sede.
@@ -35,6 +42,7 @@ RESULTADOS = Path(__file__).resolve().parent / "resultados"
 MODELO_SITIO = "MODELO2023"
 TORNEOS = (MODELO_SITIO, "DIV2", "DIV4", "DIV5", "MLB2023")
 METODOS = ("pg", "recetas_al_azar", "movimientos_al_azar", "recocido")
+VARIANTES = tuple(m + v for v in ("_sin_adf", "_por_turno", "_desde_el_inicio") for m in METODOS[:2])
 MOVIMIENTOS = 1_000_000  # lo que gasta comparar_turnos_pg.py con sus valores por defecto
 POBLACION = REPETICIONES = 16  # los valores de comparar_turnos_pg.py
 CAMPOS = ("torneo", "metodo", "semilla", "movimientos", "reglas", "km", "generaciones", "segundos")
@@ -79,10 +87,12 @@ def una_corrida(trabajo: tuple) -> dict:
     torneo, metodo, semilla, presupuesto = trabajo
     cal = calendario(torneo, semilla)
     inicio, usados, generaciones = time.process_time(), presupuesto, ""
-    if metodo in ("pg", "recetas_al_azar"):
+    if metodo.startswith(("pg", "recetas_al_azar")):
+        evoluciona = metodo.startswith("pg")
         r = evolucionar(cal, generaciones=10 ** 9, tam_poblacion=POBLACION, repeticiones=REPETICIONES,
-                        semilla=semilla + (50_000 if metodo == "recetas_al_azar" else 0),
-                        max_movimientos=presupuesto, heredar=metodo == "pg")
+                        semilla=semilla + (0 if evoluciona else 50_000), max_movimientos=presupuesto,
+                        heredar=evoluciona, acumular=not metodo.endswith("_desde_el_inicio"),
+                        adf=next((a for a in ("sin_adf", "por_turno") if metodo.endswith(a)), "compartida"))
         final, (reglas, km), usados, generaciones = r.mejor_calendario, r.fitness, r.movimientos, len(r.historial)
     elif metodo == "movimientos_al_azar":
         final, (reglas, km) = busqueda_aleatoria(cal, presupuesto, random.Random(10_000 + semilla))
@@ -98,7 +108,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1030), metavar=("PRIMERA", "ÚLTIMA"))
     p.add_argument("--torneos", nargs="+", default=TORNEOS, choices=TORNEOS)
-    p.add_argument("--metodos", nargs="+", default=METODOS, choices=METODOS)
+    p.add_argument("--metodos", nargs="+", default=METODOS, choices=(*METODOS, *VARIANTES))
     p.add_argument("--movimientos", type=int, default=MOVIMIENTOS)
     p.add_argument("--procesos", type=int, default=4)
     p.add_argument("--salida", type=Path, default=RESULTADOS / "e3_recetas.csv")

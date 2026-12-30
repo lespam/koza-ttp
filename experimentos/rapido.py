@@ -39,8 +39,8 @@ def compilar() -> Path:
     return PROGRAMA
 
 
-def regla_de_arbol(texto: str) -> str:
-    """Pasa un árbol de PG, como ``por(avance, 0.5)``, a la notación del programa."""
+def _piezas(texto: str) -> list:
+    """Un árbol de PG, como ``por(avance, 0.5)``, en el orden en que se calcula."""
     salida, pendientes = [], []
     for pieza in re.findall(r"[A-Za-z_]+\(|[A-Za-z_]+|-?\d+\.?\d*(?:e[-+]?\d+)?|[(),]", texto):
         if pieza.endswith("("):
@@ -49,19 +49,34 @@ def regla_de_arbol(texto: str) -> str:
             salida.append(pendientes.pop())
         elif pieza != ",":
             salida.append(pieza)
-    return "arbol " + " ".join(salida)
+    return salida
+
+
+def regla_de_arbol(texto: str) -> str:
+    """Regla de temperatura escrita como árbol, en la notación del programa."""
+    return "arbol " + " ".join(_piezas(texto))
+
+
+def nodos_de_arboles(textos) -> str:
+    """Las cuatro calificaciones, en el orden de ``MOVIMIENTOS``, en la notación del programa."""
+    return ";".join(",".join(_piezas(t)) for t in textos)
 
 
 def correr(corridas: list, hilos: int = 4) -> Iterator[tuple]:
     """Ejecuta las corridas y entrega ``(índice, resultado)`` conforme terminan.
 
     Cada corrida es un diccionario con torneo (archivo), semilla, pasos,
-    castigo, movimientos (4 fracciones), regla y, si se quiere, salida.
+    castigo, movimientos (4 fracciones, o el texto de los nodos), regla y, si se
+    quiere, salida.
     """
     renglones = []
     for c in corridas:
-        campos = dict(c, movimientos=",".join(repr(float(x)) for x in c["movimientos"]))
-        regla = campos.pop("regla")
+        campos = dict(c)
+        movimientos, regla = campos.pop("movimientos"), campos.pop("regla")
+        if isinstance(movimientos, str):
+            campos["nodos"] = movimientos
+        else:
+            campos["movimientos"] = ",".join(repr(float(x)) for x in movimientos)
         renglones.append(" ".join(f"{k}={v}" for k, v in campos.items()) + f" regla={regla}\n")
     proceso = subprocess.Popen([str(compilar()), str(hilos)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     try:

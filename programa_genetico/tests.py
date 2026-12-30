@@ -318,6 +318,57 @@ class MotorTurnosTests(SimpleTestCase):
         self.assertAlmostEqual(m["km"], cal.evaluar()[1], delta=1)
 
 
+class MotorNodosTests(SimpleTestCase):
+    """PG de estructura fija: un programa por nodo."""
+
+    def evolucionar(self, variante, semilla=1):
+        from programa_genetico.motor_turnos_nodos import VARIANTES, evolucionar
+
+        medidas = []
+
+        def evaluar(programas, generacion):
+            # Costo inventado: cuántas veces falta «series» en cada nodo de movimiento.
+            costos = [sum("series" not in texto for texto in p[1:]) for p in programas]
+            medidas.append((generacion, costos))
+            return costos
+
+        return evolucionar(VARIANTES[variante], evaluar, generaciones=5, evaluaciones=30, semilla=semilla), medidas
+
+    def test_mismo_esfuerzo_y_mismos_resultados(self):
+        for variante in ("una_por_nodo", "juntas", "compartida", "sin_informacion"):
+            finalistas, medidas = self.evolucionar(variante)
+            self.assertEqual(sum(len(c) for _, c in medidas), 5 * 30)
+            self.assertEqual({g for g, _ in medidas}, set(range(5)))
+            self.assertEqual(len(finalistas), len(set(finalistas)))
+            self.assertEqual(len(finalistas), 10)
+            self.assertEqual((finalistas, medidas), self.evolucionar(variante))
+            for programa in finalistas:
+                self.assertEqual(len(programa), 5)
+                self.assertFalse(any(t in programa[0] for t in ("series", "lejos", "separacion")))
+                self.assertEqual(variante == "compartida", len(set(programa[1:])) == 1)
+                if variante == "sin_informacion":
+                    self.assertFalse(any(t in "".join(programa) for t in ("series", "lejos", "separacion")))
+
+    def test_evolucionar_encuentra_lo_que_se_pide(self):
+        for variante in ("una_por_nodo", "juntas", "compartida"):
+            _, medidas = self.evolucionar(variante)
+            self.assertEqual(min(medidas[-1][1]), 0)
+
+    def test_los_padres_no_cambian(self):
+        import random
+
+        from programa_genetico.motor_turnos_nodos import VARIANTES, al_azar, cruzar, mutar
+
+        random.seed(1)
+        psets = VARIANTES["juntas"].adf
+        for _ in range(200):
+            a, b = al_azar(psets), al_azar(psets)
+            antes = [[str(x) for x in i] for i in (a, b)]
+            hijo = mutar(cruzar(a, b, 5), psets, 5)
+            self.assertEqual([[str(x) for x in i] for i in (a, b)], antes)
+            self.assertTrue(all(x.height <= 5 for x in hijo))
+
+
 class DemoTurnosTests(SimpleTestCase):
     """El algoritmo más nuevo en la demo: valores ya elegidos, de 3 a 10 equipos."""
 

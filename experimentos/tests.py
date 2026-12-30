@@ -18,15 +18,23 @@ from xml.etree import ElementTree
 from django.test import SimpleTestCase
 
 try:
+    import numpy as np
     import networkx  # noqa: F401
     import scipy  # noqa: F401
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import (analisis, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extras, figuras,
-                          rapido, soluciones)
+from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
+                          e7_programas, e8_cambios, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
+
+
+def escribir_csv(ruta, filas) -> None:
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, filas[0])
+        w.writeheader()
+        w.writerows(filas)
 
 
 class TorneosTests(SimpleTestCase):
@@ -148,6 +156,28 @@ class RapidoTests(SimpleTestCase):
             self.assertAlmostEqual(r["distancia"], distancia, places=3)
             self.assertEqual(r["reglas"], len(problemas))
 
+    def test_nodos_contra_el_revisor(self):
+        nodos = rapido.nodos_de_arboles(("decae(por(0.2, series))", "0.01", "por(exito, decae(lejos))",
+                                         "resta(avance, separacion)"))
+        self.assertEqual(nodos, "0.2,series,por,decae;0.01;exito,lejos,decae,por;avance,separacion,resta")
+        torneos = ("DIV1", "DIV4", "MLB2023")
+        corridas = [self.corrida(t, "geometrica 600 100", movimientos=nodos, salida=self.carpeta / f"{t}.csv")
+                    for t in torneos]
+        for k, r in rapido.correr(corridas):
+            distancia, problemas = revisar(leer_torneo(torneos[k]), leer_solucion(corridas[k]["salida"]))
+            self.assertAlmostEqual(r["distancia"], distancia, places=3)
+            self.assertEqual(r["reglas"], len(problemas))
+            self.assertTrue(all(n > 0 for n in r["evaluados"]))
+
+    def test_muestra_de_cambios(self):
+        ruta = self.carpeta / "muestra.csv"
+        (_, r), = rapido.correr([self.corrida("DIV2", "geometrica 600 100", muestra=ruta, cada=10)])
+        filas = rapido.leer_filas(ruta)
+        self.assertAlmostEqual(10 * len(filas), sum(r["evaluados"]), delta=0.1 * sum(r["evaluados"]))
+        for f in filas:
+            self.assertTrue(f["aceptado"] == "1" or float(f["diferencia"]) > 0)
+            self.assertTrue(f["vacio"] == "0" or (f["tipo"], f["series"], f["diferencia"]) == ("kempe", "2", "0"))
+
     def test_misma_semilla_mismo_resultado(self):
         """También con otro número de hilos. Un árbol constante equivale a la temperatura fija."""
         self.assertEqual(rapido.regla_de_arbol("por(avance, suma(aceptados, 0.5))"),
@@ -174,6 +204,16 @@ class RapidoTests(SimpleTestCase):
         self.assertEqual(filas, e3_temperatura.entrenar(1, pasos=2000, hilos=2, generaciones=2, poblacion=6))
         pruebas = e3_temperatura.corridas_de_prueba(filas, range(1, 3))
         self.assertEqual(len(pruebas), (3 + 2) * 2 * len(TORNEOS))
+
+    def test_nodos_con_el_mismo_esfuerzo(self):
+        with mock.patch.multiple(e6_nodos, PRACTICA=("DIV1", "DIV2"), PRUEBAS_FINALES=2):
+            filas = [[e6_nodos.entrenar(m, 1, pasos=1000, hilos=hilos, generaciones=2, por_generacion=30)
+                      for m in e6_nodos.METODOS] for hilos in (4, 2)]
+        self.assertEqual(filas[0], filas[1])
+        self.assertEqual({f["evaluaciones"] for f in filas[0]}, {2 * 30 + e6_nodos.FINALISTAS * 2})
+        pruebas = e6_nodos.corridas_de_prueba(filas[0], ("DIV1",), (1, 2), 1000)
+        self.assertEqual(len(pruebas), (len(e6_nodos.METODOS) + 2) * 2)
+        rapido.completar(self.carpeta / "e6.csv", pruebas)  # el revisor mide cada solución
 
 
 class OperadoresTests(SimpleTestCase):
@@ -231,7 +271,7 @@ class RecetasTests(SimpleTestCase):
         reglas, km = e3_recetas.calendario("DIV2", 3).evaluar()
         self.assertEqual(reglas, len(problemas))
         self.assertAlmostEqual(km, distancia * KM_POR_MILLA, places=3)
-        for metodo in e3_recetas.METODOS:
+        for metodo in (*e3_recetas.METODOS, *e3_recetas.VARIANTES):
             fila = e3_recetas.una_corrida(("DIV2", metodo, 3, 800))
             self.assertGreaterEqual(fila["movimientos"], 800)
             self.assertLess(fila["movimientos"], 800 * 5)
@@ -241,6 +281,50 @@ class RecetasTests(SimpleTestCase):
         """``una_corrida`` falla si el revisor no mide lo mismo que el algoritmo."""
         for metodo in ("recocido", "movimientos_al_azar"):
             e3_recetas.una_corrida(("DIV2", metodo, 7, 20_000))
+
+
+class ProgramasTests(SimpleTestCase):
+    """Los motores con ADF por serie y por nivel, contra sus controles."""
+
+    def test_mismo_inicio_y_mismo_esfuerzo(self):
+        for variante, metodos in e7_programas.METODOS.items():
+            filas = e7_programas.una_corrida((variante, 7, dict(generaciones=2, tam_poblacion=6)))
+            self.assertEqual([f["metodo"] for f in filas], list(metodos))
+            presupuesto = filas[0]["movimientos"]
+            for f in filas[1:]:  # el último programa al azar puede pasarse un poco
+                self.assertTrue(presupuesto <= f["movimientos"] < 2 * presupuesto)
+
+    def test_ejecuta_los_programas_como_el_motor(self):
+        for variante in e7_programas.METODOS:
+            p = e7_programas.Problema(variante, 7)
+            r = p.evolucionar(1, generaciones=2, tam_poblacion=6)
+            cal = p.ejecutar(r.mejor_individuo, p.psets())
+            self.assertEqual(p.instancia.evaluar(cal), r.fitness)
+            self.assertEqual(tuple(cal), tuple(r.mejor_calendario))
+
+    def test_el_revisor_nota_las_reglas_rotas(self):
+        """En un calendario al azar, el revisor cuenta lo mismo que el motor."""
+        for variante in e7_programas.METODOS:
+            p = e7_programas.Problema(variante, 7)
+            reglas, km = e7_programas.costo(p.instancia.evaluar(p.calendario))
+            aparte = e7_programas.medir_aparte(p, p.calendario)
+            self.assertGreater(reglas, 0)
+            self.assertEqual(aparte[0], reglas)
+            self.assertAlmostEqual(aparte[1], km, delta=1)
+
+
+class CambiosTests(SimpleTestCase):
+    def test_area_bajo_la_curva(self):
+        y = np.array([0, 0, 1, 1])
+        for puntos, area in (((1, 2, 3, 4), 1), ((4, 3, 2, 1), 0), ((1, 1, 1, 1), 0.5), ((1, 3, 2, 4), 0.75)):
+            self.assertAlmostEqual(e8_cambios.area_bajo_la_curva(np.array(puntos), y), area)
+
+    def test_regresion_logistica(self):
+        """Recupera los pesos con los que se crearon los datos."""
+        rng = np.random.default_rng(1)
+        x = np.column_stack([rng.normal(size=20_000), np.ones(20_000)])
+        y = (rng.random(20_000) < 1 / (1 + np.exp(-(2 * x[:, 0] - 1)))).astype(float)
+        self.assertTrue(np.allclose(e8_cambios.ajustar_logistica(x, y), (2, -1), atol=0.15))
 
 
 class AnalisisTests(SimpleTestCase):
@@ -285,14 +369,48 @@ class AnalisisTests(SimpleTestCase):
                          {("completo", "DIV1"): 20_000_000, ("sin_kempe", "DIV1"): 40_000_000,
                           ("sin_sede", "DIV1"): 12_000_000})
 
+    def test_variantes_de_adf(self):
+        """Las tablas de E6 y E7 encuentran efectos conocidos y solo deciden con los torneos del plan."""
+        rng = random.Random(1)
+        extra = {"azar": 1.03, "juntas": 1, "a_mano": 1.02, "a_mano_en_nodos": 1.01}
+        with tempfile.TemporaryDirectory() as carpeta:
+            escribir_csv(Path(carpeta) / "e6_nodos.csv", [
+                {"variante": m if m.startswith("a_mano") else f"{m}_{r}", "inicio": i, "torneo": t, "pasos": 1000,
+                 "reglas": 0, "segundos": 2 if m == "azar" else 1,
+                 "distancia": 1e6 * rng.gauss(1, 1e-3) * (extra.get(m, 1) if t in analisis_adf.DECIDEN_E6 else 2)}
+                for m in (*e6_nodos.METODOS, "a_mano", "a_mano_en_nodos") for i in range(2) for t in TORNEOS
+                for r in (range(1) if m.startswith("a_mano") else range(301, 306))])
+            escribir_csv(Path(carpeta) / "e7_recetas.csv", [
+                {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": (1.05 if m == "pg_sin_adf" else 1) * 1e6
+                 * rng.gauss(1, 1e-3)} for m in e3_recetas.VARIANTES for r in range(5) for t in e3_recetas.TORNEOS])
+            escribir_csv(Path(carpeta) / "e7_programas.csv", [
+                {"variante": v, "metodo": m, "semilla": r, "reglas": 0, "movimientos": 10, "segundos": 1,
+                 "km": (0.5 if m == "movimientos_sueltos" else 1) * 1e6 * rng.gauss(1, 1e-3)}
+                for v, metodos in e7_programas.METODOS.items() for m in metodos for r in range(5)])
+            escribir_csv(Path(carpeta) / "e3_recetas.csv", [
+                {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": 1e6 * rng.gauss(1, 1e-3)}
+                for m in ("pg", "recetas_al_azar") for r in range(9) for t in e3_recetas.TORNEOS])
+            nodos, recetas = (f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7))
+        renglones = {tuple(c.strip(" `") for c in r.split("|")[2:4]): [c.strip() for c in r.split("|")[4:7]]
+                     for r in (nodos + "\n" + recetas).splitlines() if r.startswith("| ")}
+        for pareja, efecto, conclusion in ((("azar", "una_por_nodo"), 3, "ayuda"),
+                                           (("juntas", "una_por_nodo"), 0, "no ayuda"),
+                                           (("a_mano", "a_mano_en_nodos"), 1, None),
+                                           (("pg_sin_adf", "pg"), 5, "ayuda"),
+                                           (("recetas_al_azar_por_turno", "pg_por_turno"), 0, "no ayuda"),
+                                           (("series movimientos_sueltos", "series pg"), -50, "no ayuda"),
+                                           (("bloques programas_al_azar", "bloques pg"), 0, "no ayuda")):
+            repeticiones, texto, dice = renglones[pareja]
+            self.assertEqual(repeticiones, "5")
+            self.assertAlmostEqual(float(texto.split(" ")[0]), efecto, delta=0.2)
+            self.assertIn(dice, (conclusion,) if conclusion else ("ayuda", "no ayuda", "sin conclusión"))
+        self.assertIn("| `azar` | 2.00 |", nodos)
+
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
 
         def escribir(nombre, filas):
-            with open(Path(carpeta) / nombre, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, filas[0])
-                w.writeheader()
-                w.writerows(filas)
+            escribir_csv(Path(carpeta) / nombre, filas)
 
         with tempfile.TemporaryDirectory() as carpeta:
             escribir("e1_corridas.csv", [

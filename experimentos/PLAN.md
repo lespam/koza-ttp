@@ -189,3 +189,96 @@ A y B se agregaron el 30 de diciembre de 2026, con E1 y E2 terminados y antes de
 
 - **Razón:** dos de los seis torneos que deciden (DIV2 y DIV4) también sirvieron para elegir la temperatura de cada variante.
 - **Qué se hace:** la misma cuenta de E2, solo con DIV5 y las tres temporadas de MLB. No necesita corridas nuevas.
+
+## 12. Ampliación: variantes de ADF, herencia y cambios de turnos
+
+Les pidió esta ampliación el 30 de diciembre de 2026, con E1, E2 y E3 terminados. Esta sección se escribió ese día, antes de correr las versiones finales de E6, E7 y E8. No cambia las hipótesis ni los resultados anteriores. Va al artículo largo.
+
+La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más cuesta y el intervalo se compara con 1 %. Cada tabla tiene 95 % de confianza para todas sus comparaciones a la vez (Bonferroni, 6 por tabla). El programa `analisis_adf.py` ya está escrito.
+
+### Hipótesis
+
+| | Hipótesis | Predicción | Experimento |
+| --- | --- | --- | --- |
+| H8 | Con una estructura fija, evolucionar ayuda más que probar programas al azar | El azar cuesta más de 1 % más | E6 |
+| H9 | Dar a cada nodo su propia población no ayuda más que evolucionar las cinco ADF juntas | Diferencia menor que 1 % | E6 |
+| H10 | La PG no le gana a una fórmula sencilla que ve lo mismo | Diferencia menor que 1 % | E6 |
+| H11 | Evolucionar programas que siempre empiezan del mismo calendario ayuda más que probarlos al azar | El azar cuesta más de 1 % más en las tres variantes | E7 |
+| H12 | Esa PG no le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos | E7 |
+| H13 | Heredar el calendario ayuda | Sin heredarlo, la PG cuesta más de 1 % más | E7 |
+| H14 | La ADF de los turnos ayuda | Sin ella, la PG cuesta más de 1 % más | E7 |
+
+Las demás comparaciones no tienen predicción. Se reportan igual.
+
+### E6. Cada nodo del recocido es su propia ADF
+
+**La estructura fija** es el algoritmo completo de E2. Tiene cinco nodos: la temperatura y la calificación de cada movimiento. En cada paso se sortea un cambio de cada tipo, cada nodo califica el suyo y una ruleta elige uno según las calificaciones. La PG escribe los programas de los nodos.
+
+**Lo que ve el nodo de un movimiento:** el avance de la corrida, la fracción reciente de aceptados, la separación entre los turnos, la distancia entre los lugares que se intercambian y cuántas series cambian.
+
+| Método | Qué hace |
+| --- | --- |
+| `una_por_nodo` | Cada nodo es su propia PG, con su propia población |
+| `juntas` | Un individuo lleva las cinco ADF |
+| `compartida` | Los cuatro movimientos usan la misma ADF |
+| `sin_informacion` | Una PG por nodo, pero los nodos no ven el cambio que califican |
+| `azar` | Programas al azar, sin evolucionar |
+| `ajuste` | Barrido de seis números: un peso por movimiento y dos temperaturas |
+| `ajuste_con_informacion` | Barrido de los números de una fórmula escrita a mano: peso · e^(−a · series − b · lejos) |
+
+- **Esfuerzo:** 1,000 evaluaciones por método. Cada una son dos corridas de 300,000 pasos, en DIV4 y MLB2016.
+- **Repeticiones:** 12 entrenamientos (301 a 312), con calendarios distintos.
+- **Prueba:** los 7 torneos con 10 calendarios nuevos (5001 a 5010) y 300,000 pasos. Deciden DIV5, MLB2019 y MLB2023, porque nadie practicó en ellos.
+- **Secundario:** 10 millones de pasos en esos tres torneos, con los calendarios 5001 y 5002, y el tiempo de cada método.
+
+### E7. Qué ADF y qué se hereda
+
+**Programas** (`e7_programas.py`). Son las variantes de ADF que ya tenía el repositorio: una ADF por serie, dos ADF, y una ADF por nivel de la liga (`motor_bloques.py`). Cada programa empieza de nuevo desde el mismo calendario.
+
+- **Métodos:** la PG, programas al azar y movimientos sueltos. Los tres hacen el mismo número de movimientos, cerca de 1.5 millones. Con dos ADF, los movimientos sueltos serían los mismos que con una, así que no se repiten.
+- **Repeticiones:** 10 semillas (1001 a 1010).
+- **Costo:** km, más 8,047 km (5,000 millas) por cada juego que rompe una regla.
+
+**Recetas** (`e3_recetas.py`). Es la PG de recetas de E3 con otra ADF o con otra herencia. Usa los mismos calendarios y el mismo millón de movimientos.
+
+| Variante | Qué cambia contra E3 |
+| --- | --- |
+| `_sin_adf` | La receta es solo `AJUSTE` |
+| `_por_turno` | Cada turno tiene su propia ADF |
+| `_desde_el_inicio` | Cada generación empieza otra vez del calendario de inicio: se hereda la receta, pero no el calendario |
+
+- **Cada variante** se corre con evolución (`pg`) y con recetas al azar (`recetas_al_azar`).
+- **Repeticiones:** 10 semillas (1001 a 1010) en los 5 calendarios. Se comparan con las mismas semillas de E3.
+
+### E8. Qué tienen los cambios que sí mejoran
+
+Es una medición, sin hipótesis. El algoritmo completo de E2 corre en los 7 torneos con 10 calendarios nuevos (6001 a 6010) y 5 millones de pasos. Se anota uno de cada 250 cambios: cuántas series cambia, qué tan separados están los turnos, qué tan lejos están los lugares y si mejoró.
+
+Después se pregunta si esos tres datos distinguen los cambios que mejoran. El modelo se ajusta con la mitad de las corridas y se prueba con la otra mitad.
+
+### Lo que ya sabemos
+
+Las predicciones salen de pruebas cortas con otros calendarios.
+
+**E6.** Cuatro entrenamientos (901 a 904), medidos en los torneos de práctica. Los dos barridos solo se corrieron en el primero.
+
+| Método | Costo contra `una_por_nodo` | Menor y mayor |
+| --- | --- | --- |
+| `azar` | +2.8 % | +2.2 y +3.0 % |
+| `juntas` | +0.4 % | +0.1 y +0.6 % |
+| `compartida` | +1.3 % | +0.1 y +2.1 % |
+| `sin_informacion` | +0.7 % | −1.0 y +1.3 % |
+| `ajuste` | +1.2 % | Un entrenamiento |
+| `ajuste_con_informacion` | −0.7 % | Un entrenamiento |
+
+Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. Alcanzan para H8. Un efecto cercano a 1 % puede quedar sin conclusión.
+
+**E7, programas.** Una semilla (8001). Los programas al azar cuestan entre 11 y 25 % más que la PG. Los movimientos sueltos cuestan 61 % menos que la PG con una ADF por serie, y 22 % menos con una ADF por nivel.
+
+**E7, recetas.** Una semilla (9001) en DIV4. La PG cuesta 8.6 % más sin la ADF, 0.8 % más con una ADF por turno y 8.7 % más sin heredar el calendario.
+
+**E8.** Cuatro calendarios (8001 a 8004) y 2 millones de pasos. Mejoran 6 de cada 1,000 cambios. El área bajo la curva fue 0.83 en el torneo de 6 equipos y de 0.88 a 0.94 en los demás (0.5 es adivinar y 1 es acertar siempre).
+
+**La fórmula escrita a mano.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
+
+**Versión del programa.** Para E6 y E8, `recocido.cpp` se hizo cerca de dos veces más rápido. Da los mismos resultados que antes, número por número. Los tiempos de E2 y de la comprobación A son de la versión anterior (commit `8f43fe5`).
