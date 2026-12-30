@@ -1,0 +1,166 @@
+# Hipótesis y plan de análisis
+
+**Versión 1, 29 de diciembre de 2026.** Este plan se escribió antes de los resultados finales. Si algo cambia después, el cambio se anota al final con su fecha y su razón.
+
+## 1. Pregunta
+
+**¿Qué piezas reducen el viaje en torneos como el de MLB, y evolucionar programas es una de ellas?**
+
+Una pieza es algo que se puede quitar del algoritmo: un movimiento, la regla que acepta cambios o la evolución misma.
+
+## 2. Regla para decidir
+
+Es la misma para todas las piezas.
+
+1. Se corre el algoritmo con la pieza y sin la pieza, desde los mismos calendarios.
+2. Se mide cuánto empeora el resultado al quitarla, en porcentaje.
+3. Se calcula un intervalo de confianza de ese porcentaje y se compara con 1 %.
+
+| Intervalo | Conclusión |
+| --- | --- |
+| Todo arriba de 1 % | La pieza ayuda |
+| Todo debajo de 1 % | La pieza no ayuda |
+| Contiene 1 % | No hay conclusión |
+
+**Por qué 1 %.** En la temporada 2023 de MLB, 1 % son 10,800 millas en total, o 360 por equipo. Es cerca de un viaje corto por equipo en toda la temporada. También es el tamaño de la diferencia entre dos temperaturas bien elegidas.
+
+## 3. Hipótesis
+
+| | Hipótesis | Predicción | Experimento |
+| --- | --- | --- | --- |
+| H1 | Si el árbol es el calendario, evolucionar no ayuda más que elegir el mejor de muchos calendarios al azar | Con 10 equipos o más, el mejor calendario sale de la generación 0 en al menos 90 % de las corridas | E1 |
+| H2 | Las cadenas de Kempe y el intercambio de equipos se sustituyen | Quitar solo uno empeora entre 0 y 4 %. Quitar los dos empeora entre 10 y 30 % | E2 |
+| H3 | Aceptar cambios que empeoran ayuda | Sin eso, el resultado empeora entre 10 y 30 % | E2 |
+| H4 | Intercambiar turnos completos no ayuda | Quitarlo cambia el resultado menos de 1 % | E2 |
+| H5 | Los torneos públicos y los de MLB ordenan las piezas de forma parecida | Las dos variantes que más empeoran son las mismas en los dos grupos | E2 |
+| H6 | Evolucionar recetas de movimientos no ayuda más que probar recetas al azar | Diferencia menor que 1 % | E3 |
+| H7 | Evolucionar la regla de temperatura no ayuda más que elegir la mejor de muchas reglas al azar | Diferencia menor que 1 % | E3 |
+
+Si los datos contradicen una hipótesis, el artículo lo dirá.
+
+## 4. Experimentos
+
+### E1. El árbol como calendario
+
+- **Algoritmo:** el de la tesis (`ProgramaGenetico`), sin cambios.
+- **Control:** el mejor de una cantidad igual de calendarios al azar, cerca de 1,700.
+- **Medida:** la distancia que usa la tesis, que suma las distancias entre rivales.
+- **Tamaños:** 4 × 6, 6 × 10, 10 × 20, 20 × 20, 30 × 30 y 30 × 163 (equipos × días).
+- **Repeticiones:** 30 por tamaño, semillas 1001 a 1030.
+- **También se mide:** cada cruce y cada mutación. ¿El hijo es un calendario válido? ¿Mejora a sus padres?
+
+**Una cuenta exacta.** Con *m* juegos y dos padres iguales, la proporción de hijos válidos es (4*m* − 3) / (2*m* − 1)², casi 1/*m*. Con padres independientes es menor. Una temporada de 30 equipos y 163 días tiene 2,445 juegos: menos de 1 hijo de cada 2,000 es válido. E1 compara estas fórmulas con dos cosas:
+
+1. Las corridas. Con padres iguales esperamos la primera proporción. Con padres distintos esperamos un valor entre las dos, porque comparten ancestros.
+2. Un conteo directo de todos los cortes posibles en 2,000 pares de calendarios independientes por tamaño.
+
+### E2. Piezas del recocido
+
+- **Algoritmo completo:** recocido con cuatro movimientos (cadenas de Kempe, intercambio de turnos, cambio de sede e intercambio parcial de equipos) y temperatura ajustada.
+- **Torneos:** los 4 públicos de Moody (6, 10, 20 y 30 equipos) y 3 temporadas de MLB (2016, 2019 y 2023).
+- **Repeticiones:** 30 calendarios iniciales por torneo, números 1001 a 1030, los mismos para todas las variantes.
+- **Duración:** 20 millones de pasos. Se repite con 1 millón como análisis secundario.
+- **Costo:** millas, más 5,000 por cada regla rota.
+
+| Variante | Qué cambia |
+| --- | --- |
+| `sin_kempe` | Quita las cadenas de Kempe |
+| `sin_equipos` | Quita el intercambio de equipos. Quedan los movimientos del algoritmo publicado en el sitio |
+| `sin_kempe_ni_equipos` | Quita los dos |
+| `sin_turnos` | Quita el intercambio de turnos completos |
+| `sin_sede` | Quita el cambio de sede |
+| `solo_si_no_empeora` | Nunca acepta un cambio que empeora |
+| `temperatura_fija` | La temperatura no baja |
+| `enfriamiento_original` | Usa las temperaturas del repositorio |
+| `regla_pg_del_repositorio` | Usa la regla que la PG aprendió en noviembre |
+
+**Ajuste justo.** Las siete variantes con temperatura propia prueban 30 opciones cada una, en DIV2 y DIV4, con 4 calendarios que no se usan después (101 a 104).
+
+### E3. Valor de la evolución
+
+**Recetas de movimientos** (`motor_turnos_pg.py`). Es la versión con un programa por turno: `ADF_turno` se aplica en cada turno y `AJUSTE` al final.
+
+- **Métodos:** PG, recetas al azar, movimientos al azar y recocido. Cada uno gasta 1 millón de movimientos.
+- **Control principal:** recetas al azar. Es el mismo ciclo, pero cada generación usa recetas nuevas, sin selección ni cruce ni mutación.
+- **Calendarios:** el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos), DIV2, DIV4, DIV5 y MLB 2023.
+- **Repeticiones:** 30 semillas por calendario, 1001 a 1030.
+- **Más presupuesto:** 10 semillas (2001 a 2010) con 10 millones de movimientos en el modelo de MLB 2023, solo PG contra recetas al azar. Con 1 millón, la PG completó entre 9 y 30 generaciones en ese calendario. Esta parte dice si necesitaba más. Es un análisis secundario.
+
+**Regla de temperatura** (`motor_turnos_temperatura.py`).
+
+- **Métodos:** PG, árboles al azar y ajuste de dos números. Los tres evalúan el mismo número de reglas, cerca de 230.
+- **Control principal:** árboles al azar.
+- **Entrenamiento:** 40 por método, en DIV2 y DIV4, con 1 millón de pasos por corrida.
+- **Prueba:** cada regla se prueba en los 7 torneos con 10 calendarios nuevos (4001 a 4010) y la misma duración.
+- **Qué decide:** los 4 torneos grandes que la regla no vio al entrenar (DIV5 y las 3 temporadas de MLB).
+- **Más presupuesto:** 15 entrenamientos con 10 veces más evaluaciones (100 árboles, 24 generaciones) y corridas 10 veces más cortas. Sirve para saber si la PG solo necesitaba más generaciones. Es un análisis secundario.
+
+## 5. Análisis
+
+El programa `analisis.py` ya está escrito y hace estos cálculos:
+
+1. Para cada torneo y cada calendario inicial, calcula el logaritmo del cociente entre el costo sin la pieza y el costo con la pieza.
+2. Cada repetición aporta un solo número: el promedio de sus torneos. En la regla de temperatura, la repetición es el entrenamiento.
+3. El promedio usa los torneos de 10 equipos o más. En la regla de temperatura usa solo los 4 que no sirvieron para entrenar. El torneo de 6 equipos se reporta aparte en todos los experimentos, porque es mucho más chico que MLB y se comporta distinto (sección 7).
+4. El intervalo usa la t de Student. La confianza es de 95 % para todas las comparaciones de un grupo a la vez (corrección de Bonferroni): 9 en E2, y 3 para el valor de la PG (H1, H6 y H7).
+5. H2 se decide con una resta: lo que empeora al quitar los dos movimientos, menos la suma de quitar cada uno. Si todo su intervalo está arriba de 1 %, los dos movimientos se sustituyen.
+
+**Análisis secundarios,** sin conclusión formal: el efecto en cada torneo, la duración de 1 millón de pasos, el tiempo por paso, las corridas con reglas rotas, el orden de las piezas (tau de Kendall) y los controles que no son el principal.
+
+## 6. Reglas del estudio
+
+1. El número de corridas ya está fijo. No se agregan ni se quitan después de ver los resultados.
+2. Las semillas finales no se usaron en ninguna prueba anterior.
+3. Se publican todos los resultados, también los que contradigan las hipótesis.
+4. Si una corrida se corta por una falla técnica, se repite con la misma semilla.
+
+## 7. Lo que ya sabemos
+
+Las predicciones no son a ciegas. Salen de una prueba corta con otros calendarios iniciales:
+
+| Variante | 1 millón de pasos, 8 inicios | 20 millones de pasos, 2 inicios |
+| --- | --- | --- |
+| Sin Kempe | +2.7 % | +1.4 % |
+| Sin intercambio de equipos | +1.7 % | +2.0 % |
+| Sin los dos | +17.6 % | +22.6 % |
+| Sin intercambio de turnos | −0.5 % | −0.2 % |
+| Sin cambio de sede | +1.4 % | +0.5 % |
+| Solo si no empeora | +12.7 % | +22.2 % |
+| Temperatura fija | +0.8 % | +1.5 % |
+| Enfriamiento del repositorio | +3.1 % | +2.5 % |
+| Regla de la PG del repositorio | +3.1 % | +2.1 % |
+
+Son promedios de los 6 torneos con 10 equipos o más. Los torneos públicos y los de MLB ordenaron las variantes de forma parecida: tau de Kendall de 0.83 y 0.72.
+
+**Sobre el valor de la PG** hay tres antecedentes:
+
+1. **Calendarios.** En la evaluación, el mejor salió de la generación 0 en 77 de 80 corridas con 10 equipos o más.
+2. **Recetas.** Con 5 semillas, las recetas al azar cuestan 1.0 % menos que la PG (intervalo de 95 %: de −2.2 a +0.2 %).
+3. **Regla de temperatura.** Con 5 entrenamientos, los árboles al azar cuestan 1.0 % menos que la PG en los 4 torneos que deciden (de −3.0 a +1.1 %).
+
+**Hay un caso a favor de la PG.** En el torneo de 6 equipos, su regla de temperatura ganó por 4 a 5 % en los 5 entrenamientos. Ese torneo no entra en el promedio, pero el artículo lo reportará.
+
+**Para qué sirvió esta prueba:** para elegir las repeticiones. Si la PG y el azar dan lo mismo, la probabilidad de concluirlo es cercana a 90 % con 40 entrenamientos, y mayor con 30 semillas de recetas. La decisión usa solo las corridas finales.
+
+## 8. Cambios contra la evaluación aprobada
+
+1. **La hipótesis sobre Kempe.** La evaluación decía que quitar Kempe empeora al menos 5 %. Con el movimiento nuevo, el intercambio de equipos puede hacer el mismo trabajo. Por eso ahora se quitan por separado y juntos.
+2. **Los otros dos movimientos.** La evaluación decía que quitar los turnos o la sede cambia menos de 2 %. Ahora el margen es 1 % en todo el estudio. Para la sede no hay predicción, porque la prueba corta no fue clara. Su resultado se reporta igual.
+3. **Las unidades de la prueba piloto.** Las temperaturas del repositorio están en kilómetros y los torneos en millas. La prueba piloto no las convirtió, así que usó temperaturas 1.6 veces más altas. Ahora se convierten.
+4. **Una sola regla estadística.** Reemplaza a las pruebas de Wilcoxon, Mann-Whitney y el modelo mixto. Responde la misma pregunta en todos los experimentos y aprovecha que las corridas empiezan igual.
+5. **Más repeticiones en E3.** Son 40 entrenamientos y 30 semillas, en lugar de 20.
+6. **Un conteo directo en E1.** Reemplaza a la variante sin copias entre los padres. Mide lo mismo con menos error.
+7. **Más presupuesto en E3.** Es un análisis nuevo, para saber si la PG solo necesitaba más generaciones.
+
+## 9. Límites
+
+- Las conclusiones valen para estos 7 torneos. Las tres temporadas de MLB tienen los mismos 30 equipos.
+- Las variantes reciben los mismos pasos, no el mismo tiempo. El tiempo se reporta aparte.
+- Solo la temperatura se ajusta en cada variante. La proporción entre los demás movimientos no cambia.
+- La PG usa la configuración del repositorio. Otra configuración podría dar otro resultado.
+- En E2, dos torneos del promedio (DIV2 y DIV4) también sirvieron para ajustar la temperatura, con otros calendarios iniciales. La tabla muestra cada torneo por separado.
+- La comparación con otros métodos publicados (E4) y con más temporadas (E5) queda para el artículo largo.
+
+## 10. Cambios después de la aprobación
+
+Ninguno.

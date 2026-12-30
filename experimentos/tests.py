@@ -192,7 +192,7 @@ class AnalisisTests(SimpleTestCase):
     def test_reparto_y_ajuste(self):
         for movimientos, _ in e2_piezas.VARIANTES.values():
             self.assertAlmostEqual(sum(movimientos), 1)
-        self.assertEqual({len(x) for x in e2_piezas.OPCIONES.values()}, {27})
+        self.assertEqual({len(x) for x in e2_piezas.OPCIONES.values()}, {30})
         filas = [dict(torneo=t, variante=f"completo|{regla}", inicio=101, reglas=0,
                       distancia=1e5 if regla == "geometrica 600 100" else 2e5)
                  for t in e2_piezas.TORNEOS_AJUSTE for regla in e2_piezas.OPCIONES[e2_piezas.AJUSTADA]]

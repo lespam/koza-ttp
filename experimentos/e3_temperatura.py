@@ -10,7 +10,7 @@ En el entrenamiento ``r`` los tres practican con los mismos dos calendarios, que
 son distintos en cada entrenamiento. Después, cada regla se prueba en los 7
 torneos con calendarios nuevos y corridas de la misma duración.
 
-    python -m experimentos.e3_temperatura entrenar --entrenamientos 101 130
+    python -m experimentos.e3_temperatura entrenar --entrenamientos 101 140
     python -m experimentos.e3_temperatura probar
 """
 
@@ -90,7 +90,7 @@ def corridas_de_prueba(reglas: list, inicios) -> list:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("etapa", choices=("entrenar", "probar"))
-    p.add_argument("--entrenamientos", type=int, nargs=2, default=(101, 130), metavar=("PRIMERO", "ÚLTIMO"))
+    p.add_argument("--entrenamientos", type=int, nargs=2, default=(101, 140), metavar=("PRIMERO", "ÚLTIMO"))
     p.add_argument("--pasos", type=int, default=1_000_000)
     p.add_argument("--generaciones", type=int, default=12)
     p.add_argument("--poblacion", type=int, default=24)

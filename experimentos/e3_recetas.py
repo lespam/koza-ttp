@@ -11,7 +11,7 @@ movimientos. Los cuatro son los del repositorio, sin cambios:
 Los torneos son el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos, con
 descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km.
 
-    python -m experimentos.e3_recetas --semillas 1001 1020
+    python -m experimentos.e3_recetas --semillas 1001 1030
 
 Solo usa Python. Con PyPy tarda entre 3 y 7 veces menos que con CPython.
 """
@@ -75,8 +75,9 @@ def una_corrida(trabajo: tuple) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1020), metavar=("PRIMERA", "ÚLTIMA"))
+    p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1030), metavar=("PRIMERA", "ÚLTIMA"))
     p.add_argument("--torneos", nargs="+", default=TORNEOS, choices=TORNEOS)
+    p.add_argument("--metodos", nargs="+", default=METODOS, choices=METODOS)
     p.add_argument("--movimientos", type=int, default=MOVIMIENTOS)
     p.add_argument("--procesos", type=int, default=4)
     p.add_argument("--salida", type=Path, default=RESULTADOS / "e3_recetas.csv")
@@ -86,7 +87,7 @@ def main() -> None:
         with open(a.salida, newline="", encoding="utf-8") as f:
             hechas = {(x["torneo"], x["metodo"], int(x["semilla"])) for x in csv.DictReader(f)}
     trabajos = [(t, m, s, a.movimientos) for s in range(a.semillas[0], a.semillas[1] + 1) for t in a.torneos
-                for m in METODOS if (t, m, s) not in hechas]
+                for m in a.metodos if (t, m, s) not in hechas]
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     nuevo = not a.salida.exists()
     with open(a.salida, "a", newline="", encoding="utf-8") as f, \

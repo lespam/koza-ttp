@@ -24,12 +24,13 @@ from statistics import mean, stdev
 
 from scipy import stats
 
-from experimentos import e1_operadores, e2_piezas, e3_recetas
+from experimentos import e1_operadores, e2_piezas, e3_recetas, e3_temperatura
 from experimentos.rapido import CASTIGO, leer_filas
 from experimentos.torneos import KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS
 
 MARGEN = 1.0  # en %: una diferencia menor no cambia una decisión práctica
 GRANDES = tuple(t for t in TORNEOS if t != "DIV1")  # 10 equipos o más
+NUEVOS = tuple(t for t in GRANDES if t not in e3_temperatura.PRACTICA)  # la regla no practicó en ellos
 
 
 # ----------------------------------------------------------------------
@@ -82,6 +83,28 @@ def efecto(costos: dict, sin: str, con: str, torneos, comparaciones: int = 1) ->
     return [len(d), f"{media:+.2f} % ({bajo:+.2f} a {alto:+.2f})", conclusion(bajo, alto)]
 
 
+def en_un_torneo(costos: dict, sin: str, con: str, torneo: str) -> float:
+    """Promedio de ln(costo sin la pieza / costo con la pieza) en ese torneo."""
+    d = diferencias(costos, sin, con, [torneo])
+    return mean(d.values()) if d else math.nan
+
+
+def porcentaje(logaritmo: float) -> str:
+    return "" if math.isnan(logaritmo) else f"{100 * math.expm1(logaritmo):+.1f} %"
+
+
+def comparar_pg(costos: dict, principal: str, deciden, torneos, comparaciones: int = 3) -> str:
+    """¿Cuánto cuesta cada control contra la PG? Decide el promedio de los torneos ``deciden``.
+
+    El control principal se corrige por los tres niveles de la PG: calendario, receta y temperatura.
+    """
+    controles = [principal, *(m for m in costos if m not in ("pg", principal))]
+    return f"Decide el promedio de {', '.join(deciden)}.\n\n" + tabla(
+        ["Control", "Repeticiones", "Control contra PG", "La PG", *torneos],
+        [[m, *efecto(costos, m, "pg", deciden, comparaciones if m == principal else 1),
+          *(porcentaje(en_un_torneo(costos, m, "pg", t)) for t in torneos)] for m in controles])
+
+
 def e1(carpeta: Path) -> str:
     filas, partes = leer_filas(carpeta / "e1_corridas.csv"), []
     formula = leer_filas(carpeta / "e1_formula.csv")
@@ -100,11 +123,15 @@ def e1(carpeta: Path) -> str:
 
         renglones = []
         for (n, dias), g in sorted(grupos.items()):
-            esperados = total(g, "iguales_hijos") * e1_operadores.prob_padres_iguales(n, dias)
+            iguales, independientes = (f(n, dias) for f in (e1_operadores.prob_padres_iguales,
+                                                            e1_operadores.prob_padres_independientes))
+            distintos = total(g, "distintos_hijos")
             renglones.append([
                 f"{n} × {dias}", len(g), sum(int(f["generacion_del_mejor"]) == 0 for f in g),
-                f"{total(g, 'iguales_validos')} de {total(g, 'iguales_hijos')} ({esperados:.0f} esperados)",
-                f"{total(g, 'distintos_validos')} de {total(g, 'distintos_hijos')}", total(g, "hijos_que_mejoran"),
+                f"{total(g, 'iguales_validos')} de {total(g, 'iguales_hijos')} "
+                f"({total(g, 'iguales_hijos') * iguales:.0f} según la fórmula)",
+                f"{total(g, 'distintos_validos')} de {distintos} (entre {distintos * independientes:.0f} "
+                f"y {distintos * iguales:.0f} según las fórmulas)", total(g, "hijos_que_mejoran"),
                 f"{total(g, 'mutaciones_validas')} de {total(g, 'mutaciones')}",
                 total(g, "mutaciones_validas_con_otra_distancia")])
         partes.append("Corridas completas del algoritmo de la tesis:\n\n" + tabla(
@@ -112,11 +139,10 @@ def e1(carpeta: Path) -> str:
              "Hijos válidos, padres distintos", "Hijos que mejoran", "Mutaciones válidas", "Con otra distancia"],
             renglones))
         costos = agrupar((m, f["semilla"], f"{f['equipos']} × {f['dias']}", float(f[c])) for f in filas
-                         for m, c in (("pg", "km_final"), ("azar", "km_azar")))
-        tamanos = [f"{n} × {d}" for n, d in sorted(grupos) if n >= 10]
-        partes.append("¿Evolucionar calendarios ayuda más que elegir al azar? (10 equipos o más)\n\n" + tabla(
-            ["Control", "Repeticiones", "Control contra PG", "La PG"],
-            [["mejor de los mismos calendarios al azar", *efecto(costos, "azar", "pg", tamanos, 3)]]))
+                         for m, c in (("pg", "km_final"), ("calendarios_al_azar", "km_azar")))
+        tamanos = {f"{n} × {d}": n for n, d in sorted(grupos)}
+        partes.append("### Valor de evolucionar calendarios\n\n" + comparar_pg(
+            costos, "calendarios_al_azar", [t for t, n in tamanos.items() if n >= 10], tamanos))
     return "\n\n".join(partes)
 
 
@@ -126,12 +152,10 @@ def e2(carpeta: Path) -> str:
     for pasos in sorted({int(f["pasos"]) for f in todas}, reverse=True):
         filas = [f for f in todas if int(f["pasos"]) == pasos]
         costos = agrupar((f["variante"], f["inicio"], f["torneo"], e2_piezas.costo(f)) for f in filas)
-        medias = {(v, t): mean(d) if (d := list(diferencias(costos, v, "completo", [t]).values())) else math.nan
-                  for v in piezas for t in TORNEOS}
+        medias = {(v, t): en_un_torneo(costos, v, "completo", t) for v in piezas for t in TORNEOS}
         partes.append(f"### {pasos:,} pasos\n\nCuánto empeora el costo contra el algoritmo completo:\n\n" + tabla(
             ["Variante", "Repeticiones", "10 equipos o más", "La pieza", *TORNEOS],
-            [[v, *efecto(costos, v, "completo", GRANDES, len(piezas)),
-              *("" if math.isnan(m := medias[v, t]) else f"{100 * math.expm1(m):+.1f} %" for t in TORNEOS)]
+            [[v, *efecto(costos, v, "completo", GRANDES, len(piezas)), *(porcentaje(medias[v, t]) for t in TORNEOS)]
              for v in piezas]))
 
         juntas, kempe, equipos = (diferencias(costos, v, "completo", GRANDES)
@@ -170,11 +194,13 @@ def e2(carpeta: Path) -> str:
 
 def e3(carpeta: Path) -> str:
     partes = []
-    filas = leer_filas(carpeta / "e3_recetas.csv")
-    if filas:
+    for ruta in sorted(carpeta.glob("e3_recetas*.csv")):
+        filas = leer_filas(ruta)
         costos = agrupar((f["metodo"], f["semilla"], f["torneo"],
                           float(f["km"]) + CASTIGO * KM_POR_MILLA * int(f["reglas"])) for f in filas)
-        partes.append("### Recetas\n\n" + comparar_pg(costos, "recetas_al_azar", e3_recetas.TORNEOS))
+        torneos = [t for t in e3_recetas.TORNEOS if any(f["torneo"] == t for f in filas)]
+        partes.append(f"### Recetas ({ruta.stem})\n\n"
+                      + comparar_pg(costos, "recetas_al_azar", torneos, torneos, comparaciones(ruta)))
     for ruta in sorted(carpeta.glob("e3_temperatura*.csv")):
         if ruta.stem.endswith("_reglas"):
             continue
@@ -188,15 +214,13 @@ def e3(carpeta: Path) -> str:
             else:  # las reglas del repositorio no se entrenan: son las mismas en cada repetición
                 datos += [(f["variante"], x, f["torneo"], e2_piezas.costo(f)) for x in entrenamientos]
         partes.append(f"### Regla de temperatura ({ruta.stem})\n\n"
-                      + comparar_pg(agrupar(datos), "arboles_al_azar", GRANDES))
+                      + comparar_pg(agrupar(datos), "arboles_al_azar", NUEVOS, TORNEOS, comparaciones(ruta)))
     return "\n\n".join(partes)
 
 
-def comparar_pg(costos: dict, principal: str, torneos) -> str:
-    """El control principal lleva la corrección por los tres niveles (calendario, receta y temperatura)."""
-    controles = [principal, *(m for m in costos if m not in ("pg", principal))]
-    return tabla(["Control", "Repeticiones", "Control contra PG", "La PG"],
-                 [[m, *efecto(costos, m, "pg", torneos, 3 if m == principal else 1)] for m in controles])
+def comparaciones(ruta: Path) -> int:
+    """Los tres niveles de la PG comparten la corrección. Los archivos con más presupuesto son secundarios."""
+    return 3 if ruta.stem in ("e3_recetas", "e3_temperatura") else 1
 
 
 def main() -> None:

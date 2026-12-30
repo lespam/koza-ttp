@@ -6,7 +6,7 @@ de los mismos calendarios y reciben el mismo número de pasos.
     python -m experimentos.e2_piezas ajustar              (temperatura de cada variante)
     python -m experimentos.e2_piezas correr --pasos 20000000 --inicios 1001 1030
 
-Las variantes AJUSTADA y FIJA eligen su temperatura con el mismo presupuesto: 27
+Las variantes AJUSTADA y FIJA eligen su temperatura con el mismo presupuesto: 30
 opciones, con inicios que solo se usan para ajustar.
 """
 
@@ -49,14 +49,14 @@ VARIANTES = {
     "regla_pg_del_repositorio": (sin(), regla_de_arbol(f"entre({REGLA_PG_APRENDIDA}, {KM_POR_MILLA})")),
 }
 
-# Ajuste: 27 opciones por variante, en dos torneos y cuatro inicios.
+# Ajuste: 30 opciones por variante, en dos torneos y cuatro inicios.
 TORNEOS_AJUSTE = ("DIV2", "DIV4")
 INICIOS_AJUSTE = range(101, 105)
 PASOS_AJUSTE = 5_000_000
 OPCIONES = {
     AJUSTADA: [f"geometrica {t0} {t1}" for t0 in (150, 300, 600, 1200, 2400, 4800)
-               for t1 in (15, 40, 100, 200, 400) if t1 <= t0],
-    FIJA: [f"fija {round(20 * 1.25 ** k)}" for k in range(27)],
+               for t1 in (15, 40, 100, 200, 400, 800) if t1 <= t0],
+    FIJA: [f"fija {round(20 * 1.25 ** k)}" for k in range(30)],
 }
 
 
