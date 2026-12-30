@@ -108,6 +108,23 @@ def leer_solucion(ruta) -> list:
         return [[int(x) for x in fila if x.strip()] for fila in csv.reader(f) if fila and "Distance" not in fila[0]]
 
 
+def como_solucion(torneo: Torneo, calendario) -> list:
+    """Pasa ``[(local, visita, turno)]`` al formato de ``leer_solucion``."""
+    solucion = [[0] * torneo.turnos for _ in range(torneo.equipos)]
+    for local, visita, turno in calendario:
+        solucion[visita][turno] = local + 1
+        solucion[local][turno] = -(visita + 1)
+    return solucion
+
+
+def comprobar(torneo: Torneo, solucion: list, reglas: int, distancia: float, tolerancia: float = 0.01) -> None:
+    """Falla si ``revisar`` no obtiene la distancia y las reglas rotas que midió el algoritmo."""
+    total, problemas = revisar(torneo, solucion)
+    if abs(total - distancia) > tolerancia or len(problemas) != reglas:
+        raise RuntimeError(f"{torneo.nombre}: el algoritmo midió {distancia} millas y {reglas} reglas rotas, "
+                           f"y el revisor {total} y {len(problemas)}.")
+
+
 def revisar(torneo: Torneo, solucion: list) -> tuple:
     """(viaje total, lista de reglas rotas). No usa nada de los algoritmos."""
     n = torneo.equipos

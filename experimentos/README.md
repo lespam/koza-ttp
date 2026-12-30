@@ -51,6 +51,8 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 
 Si un paso se corta, repite el mismo comando: continúa donde se quedó. Cada corrida es un renglón de un CSV en `resultados/`.
 
+Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las soluciones de E2 y de la regla de temperatura quedan en una carpeta con el nombre del CSV.
+
 **Semillas.** Cada corrida depende solo de sus semillas. PyPy y CPython dan números distintos con la misma semilla en las recetas, porque ordenan los conjuntos de otra forma. Usa siempre el mismo.
 
 ## Datos

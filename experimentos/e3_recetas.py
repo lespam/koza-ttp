@@ -1,7 +1,7 @@
 """E3, recetas de movimientos. ¿Evolucionar recetas ayuda más que probarlas al azar?
 
 Cuatro métodos parten del mismo calendario y evalúan el mismo número de
-movimientos. Los cuatro son los del repositorio, sin cambios:
+movimientos. Los cuatro son los del repositorio:
 
 - ``pg``: recetas evolucionadas, con ``ADF_turno`` en cada turno y ``AJUSTE`` al final;
 - ``recetas_al_azar``: el mismo ciclo, con recetas nuevas en cada generación;
@@ -9,7 +9,8 @@ movimientos. Los cuatro son los del repositorio, sin cambios:
 - ``recocido``: movimientos sueltos con recocido simulado.
 
 Los torneos son el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos, con
-descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km.
+descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km. En
+los compactos, cada pareja conserva cuántas series juega en cada sede.
 
     python -m experimentos.e3_recetas --semillas 1001 1030
 
@@ -25,8 +26,9 @@ import random
 import time
 from pathlib import Path
 
-from experimentos.torneos import KM_POR_MILLA, MAXIMO_SEGUIDAS, calendario_inicial, leer_torneo
-from programa_genetico.motor_turnos import CalendarioTurnos, recocido
+from experimentos.torneos import (KM_POR_MILLA, MAXIMO_SEGUIDAS, calendario_inicial, como_solucion, comprobar,
+                                  leer_torneo)
+from programa_genetico.motor_turnos import CalendarioTurnos, medir_juegos, recocido
 from programa_genetico.motor_turnos_pg import busqueda_aleatoria, evolucionar
 
 RESULTADOS = Path(__file__).resolve().parent / "resultados"
@@ -50,10 +52,27 @@ def calendario(torneo: str, semilla: int) -> CalendarioTurnos:
         [(local, visita, 1) for local, visita, _ in inicio], range(datos.equipos),
         lambda a, b: datos.distancia[a][b] * KM_POR_MILLA, turnos=datos.turnos, dias=datos.turnos,
         max_seguidos=MAXIMO_SEGUIDAS, max_dias_seguidos=datos.turnos, casa=sum(datos.en_casa[0]), tolerancia_casa=0,
-        semana=False)
+        semana=False, casa_por_pareja=True)
     for k, (_, _, turno) in enumerate(inicio):
         cal._poner(k, turno)
     return cal
+
+
+def medir_aparte(torneo: str, final: CalendarioTurnos, reglas: int, km: float) -> None:
+    """Falla si un revisor que no usa los algoritmos no obtiene lo mismo."""
+    if torneo != MODELO_SITIO:
+        datos = leer_torneo(torneo)
+        solucion = como_solucion(datos, zip(final.local, final.visita, final.turno))
+        comprobar(datos, solucion, reglas, km / KM_POR_MILLA)
+        return
+    from programa_genetico.comparar_series import cargar_equipos
+
+    m = medir_juegos(final.juegos_por_fecha(), cargar_equipos(30))
+    cumple = (m["temporada_dias"] <= final.dias and max(m["max_visita"], m["max_casa"]) <= final.max_seguidos
+              and m["max_series_seguidas_mismo_rival"] == 1 and m["max_dias_seguidos"] <= final.max_dias_seguidos
+              and all(abs(x - final.casa) <= final.tolerancia_casa for x in m["en_casa"]))
+    if abs(m["km"] - km) > 1 or m["juegos"] != (162, 162) or cumple != (reglas == 0):
+        raise RuntimeError(f"{torneo}: el algoritmo midió {km} km y {reglas} reglas rotas, y el revisor {m}.")
 
 
 def una_corrida(trabajo: tuple) -> dict:
@@ -64,13 +83,15 @@ def una_corrida(trabajo: tuple) -> dict:
         r = evolucionar(cal, generaciones=10 ** 9, tam_poblacion=POBLACION, repeticiones=REPETICIONES,
                         semilla=semilla + (50_000 if metodo == "recetas_al_azar" else 0),
                         max_movimientos=presupuesto, heredar=metodo == "pg")
-        (reglas, km), usados, generaciones = r.fitness, r.movimientos, len(r.historial)
+        final, (reglas, km), usados, generaciones = r.mejor_calendario, r.fitness, r.movimientos, len(r.historial)
     elif metodo == "movimientos_al_azar":
-        _, (reglas, km) = busqueda_aleatoria(cal, presupuesto, random.Random(10_000 + semilla))
+        final, (reglas, km) = busqueda_aleatoria(cal, presupuesto, random.Random(10_000 + semilla))
     else:
-        reglas, km = recocido(cal, random.Random(20_000 + semilla), pasos=presupuesto)
+        final, (reglas, km) = cal, recocido(cal, random.Random(20_000 + semilla), pasos=presupuesto)
+    segundos = round(time.process_time() - inicio, 1)
+    medir_aparte(torneo, final, reglas, km)
     return dict(torneo=torneo, metodo=metodo, semilla=semilla, movimientos=usados, reglas=reglas, km=round(km, 1),
-                generaciones=generaciones, segundos=round(time.process_time() - inicio, 1))
+                generaciones=generaciones, segundos=segundos)
 
 
 def main() -> None:

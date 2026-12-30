@@ -163,4 +163,7 @@ Son promedios de los 6 torneos con 10 equipos o más. Los torneos públicos y lo
 
 ## 10. Cambios después de la aprobación
 
-Ninguno.
+Les aprobó el plan el 30 de diciembre de 2026 a la 01:48 UTC. Estos dos cambios son de ese día, antes de correr los experimentos finales. No cambian las hipótesis, las repeticiones ni el análisis.
+
+1. **Un revisor aparte mide cada solución.** Ya era una regla de la evaluación aprobada, pero solo se aplicaba en las pruebas. Si la medida no coincide con la del algoritmo, la corrida se detiene.
+2. **Un error en las recetas.** Los torneos fijan cuántas series juega cada pareja en cada sede. El revisor mostró que el recocido de `motor_turnos.py` no respetaba ese número: falló en 6 de 6 soluciones de prueba. También fallaron 2 de 6 de los movimientos al azar, y ninguna de las 12 de la PG y de las recetas al azar. Ahora los cuatro métodos lo respetan en DIV2, DIV4, DIV5 y MLB 2023. El modelo de MLB 2023 del sitio no tiene esa regla y sigue igual.

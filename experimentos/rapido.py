@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 from typing import Iterator
 
-from experimentos.torneos import calendario_inicial, escribir_entrada, leer_torneo
+from experimentos.torneos import calendario_inicial, comprobar, escribir_entrada, leer_solucion, leer_torneo
 
 AQUI = Path(__file__).resolve().parent
 FUENTE = AQUI / "cpp" / "recocido.cpp"
@@ -114,20 +114,27 @@ def completar(ruta, corridas: list, hilos: int = 4) -> None:
     Cada corrida tiene torneo, variante, inicio, pasos, movimientos y regla. El
     calendario inicial y la semilla dependen solo de ``inicio``, así que todas
     las variantes empiezan igual. Si el proceso se corta, basta repetirlo.
+
+    Las soluciones quedan en una carpeta con el nombre del CSV. El revisor de
+    ``torneos.py`` mide cada una antes de anotarla.
     """
     hechas = {tuple(fila[k] for k in CLAVE) for fila in leer_filas(ruta)}
     faltan = [c for c in corridas if tuple(str(c[k]) for k in CLAVE) not in hechas]
     if not faltan:
         return
-    Path(ruta).parent.mkdir(parents=True, exist_ok=True)
+    carpeta = Path(ruta).with_suffix("")
+    carpeta.mkdir(parents=True, exist_ok=True)
     nuevo = not Path(ruta).exists()
+    salidas = [carpeta / (re.sub(r"[^\w.]+", "-", "_".join(str(c[k]) for k in CLAVE)) + ".csv") for c in faltan]
     entradas = [{"torneo": archivo_inicial(c["torneo"], c["inicio"]), "semilla": c["inicio"], "pasos": c["pasos"],
-                 "castigo": CASTIGO, "movimientos": c["movimientos"], "regla": c["regla"]} for c in faltan]
+                 "castigo": CASTIGO, "movimientos": c["movimientos"], "regla": c["regla"], "salida": salida}
+                for c, salida in zip(faltan, salidas)]
     with open(ruta, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         if nuevo:
             w.writerow([*CLAVE, *MEDIDAS])
         for k, r in correr(entradas, hilos):
+            comprobar(leer_torneo(faltan[k]["torneo"]), leer_solucion(salidas[k]), r["reglas"], r["distancia"])
             w.writerow([*(faltan[k][x] for x in CLAVE),
                         *(" ".join(str(round(v)) for v in r[m]) if isinstance(r[m], list) else r[m] for m in MEDIDAS)])
             f.flush()

@@ -148,7 +148,8 @@ def _movs_invertir(c: CalendarioTurnos, a: int, e: int):
     if k < 0:
         return []
     u, v = c.local[k], c.visita[k]
-    grupos = [[k]] + [[k, x] for x in c.pareja[frozenset((u, v))] if c.local[x] == v]
+    solas = [] if c.casa_por_pareja else [[k]]
+    grupos = solas + [[k, x] for x in c.pareja[frozenset((u, v))] if c.local[x] == v]
     return [((lambda g=g: c.invertir(g)), (lambda g=g: c.invertir(g)), {u, v}, False) for g in grupos]
 
 

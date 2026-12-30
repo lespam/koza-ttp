@@ -21,16 +21,8 @@ except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
 from experimentos import analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, rapido
-from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, escribir_entrada,
-                                  leer_solucion, leer_torneo, revisar)
-
-
-def como_solucion(torneo, calendario) -> list:
-    solucion = [[0] * torneo.turnos for _ in range(torneo.equipos)]
-    for local, visita, turno in calendario:
-        solucion[visita][turno] = local + 1
-        solucion[local][turno] = -(visita + 1)
-    return solucion
+from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, como_solucion,
+                                  comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
 
 class TorneosTests(SimpleTestCase):
@@ -39,6 +31,10 @@ class TorneosTests(SimpleTestCase):
         for nombre, valor in PUBLICADO.items():
             solucion = leer_solucion(DATOS / "moody" / f"{nombre}-Solution.txt")
             self.assertEqual(revisar(leer_torneo(nombre), solucion), (valor, []))
+            comprobar(leer_torneo(nombre), solucion, 0, valor)
+            for reglas, distancia in ((1, valor), (0, valor - 1)):
+                with self.assertRaises(RuntimeError):
+                    comprobar(leer_torneo(nombre), solucion, reglas, distancia)
 
     def test_calendario_inicial(self):
         """Respeta las series de cada pareja, no tiene choques y depende solo de la semilla."""
@@ -163,6 +159,11 @@ class RecetasTests(SimpleTestCase):
             self.assertGreaterEqual(fila["movimientos"], 800)
             self.assertLess(fila["movimientos"], 800 * 5)
             self.assertLessEqual(fila["reglas"], reglas)
+
+    def test_cada_pareja_conserva_sus_sedes(self):
+        """``una_corrida`` falla si el revisor no mide lo mismo que el algoritmo."""
+        for metodo in ("recocido", "movimientos_al_azar"):
+            e3_recetas.una_corrida(("DIV2", metodo, 7, 20_000))
 
 
 class AnalisisTests(SimpleTestCase):

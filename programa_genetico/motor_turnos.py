@@ -133,7 +133,7 @@ class CalendarioTurnos:
     def __init__(self, series: Sequence[tuple], equipos: Sequence[str],
                  distancia: Callable[[str, str], float], turnos: int = 53, dias: int = 186,
                  max_seguidos: int = 12, max_dias_seguidos: int = 20, casa: int = 81,
-                 tolerancia_casa: int = 3, semana: bool = True):
+                 tolerancia_casa: int = 3, semana: bool = True, casa_por_pareja: bool = False):
         self.equipos = list(equipos)
         self.idx = {e: i for i, e in enumerate(self.equipos)}
         self.series = list(series)
@@ -147,6 +147,9 @@ class CalendarioTurnos:
         self.max_dias_seguidos = max_dias_seguidos
         self.casa = casa
         self.tolerancia_casa = tolerancia_casa
+        # Con True, cada pareja conserva cuántas series juega en cada sede: el
+        # cambio de sede solo intercambia dos series de la misma pareja.
+        self.casa_por_pareja = casa_por_pareja
         n = len(self.equipos)
         self.D = [[0.0 if a == b else float(distancia(a, b)) for b in self.equipos] for a in self.equipos]
         self.local = [self.idx[s[0]] for s in self.series]
@@ -436,6 +439,8 @@ def recocido(cal: CalendarioTurnos, rng: random.Random, pasos: int = 400_000,
             u, v = cal.local[k], cal.visita[k]
             otras = [x for x in cal.pareja[frozenset((u, v))] if cal.local[x] == v]
             series = [k] + ([rng.choice(otras)] if otras and rng.random() < 0.8 else [])
+            if cal.casa_por_pareja and len(series) == 1:
+                continue
             cal.invertir(series)
             deshacer = lambda s=series: cal.invertir(s)
             afectados = {u, v}

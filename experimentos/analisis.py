@@ -163,8 +163,8 @@ def e2(carpeta: Path) -> str:
         extra = [juntas[r] - kempe[r] - equipos[r] for r in juntas if r in kempe and r in equipos]
         if len(extra) > 1:
             media, bajo, alto = intervalo(extra)
-            partes.append(f"Quitar Kempe y equipos a la vez empeora {media:+.2f} % ({bajo:+.2f} a {alto:+.2f}) más que "
-                          "la suma de quitar cada uno.")
+            partes.append(f"Quitar Kempe y equipos a la vez empeora {media:+.2f} % ({bajo:+.2f} a {alto:+.2f}) más "
+                          "que la suma de quitar cada uno.")
         publicos, reales = ([mean(medias[v, t] for t in grupo) for v in piezas]
                             for grupo in ([t for t in GRANDES if t in PUBLICADO], OFICIAL))
         partes.append("Orden de las piezas en torneos públicos contra torneos de MLB: tau de Kendall = "
