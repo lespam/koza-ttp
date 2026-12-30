@@ -231,7 +231,7 @@ def _observar(trabajo):
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("etapa", choices=("corridas", "formula"))
-    p.add_argument("--semillas", type=int, nargs=2, default=(1, 30), metavar=("PRIMERA", "ÚLTIMA"))
+    p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1030), metavar=("PRIMERA", "ÚLTIMA"))
     p.add_argument("--pares", type=int, default=2000, help="pares de calendarios independientes por tamaño")
     p.add_argument("--tamanos", type=int, default=len(TAMANOS), help="cuántos tamaños usar, del más chico al más grande")
     p.add_argument("--procesos", type=int, default=4)

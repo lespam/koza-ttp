@@ -11,7 +11,7 @@ movimientos. Los cuatro son los del repositorio, sin cambios:
 Los torneos son el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos, con
 descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km.
 
-    python -m experimentos.e3_recetas --semillas 1 20
+    python -m experimentos.e3_recetas --semillas 1001 1020
 
 Solo usa Python. Con PyPy tarda entre 3 y 7 veces menos que con CPython.
 """
@@ -75,7 +75,7 @@ def una_corrida(trabajo: tuple) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--semillas", type=int, nargs=2, default=(1, 20), metavar=("PRIMERA", "ÚLTIMA"))
+    p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1020), metavar=("PRIMERA", "ÚLTIMA"))
     p.add_argument("--torneos", nargs="+", default=TORNEOS, choices=TORNEOS)
     p.add_argument("--movimientos", type=int, default=MOVIMIENTOS)
     p.add_argument("--procesos", type=int, default=4)
