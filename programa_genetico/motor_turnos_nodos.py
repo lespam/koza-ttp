@@ -28,6 +28,7 @@ Variantes de ADF:
   califican. Solo ven ``avance`` y ``exito``.
 
 El motor no sabe correr el recocido: recibe una función que mide los programas.
+Por eso sirve también con otra estructura fija, como la de ``motor_bloques``.
 No depende de Django.
 """
 
@@ -119,7 +120,9 @@ def mutar(individuo, psets, altura_max: int) -> list:
             valor = arbol[i].value * math.exp(random.gauss(0, 0.5))
             arbol[i] = gp.Terminal(float(f"{valor:.4g}"), False, arbol[i].ret)
         return hijo
-    gp.mutUniform(arbol, expr=lambda pset, type_: gp.genFull(pset, 0, 2, type_), pset=psets[k])
+    # La raíz de una ADF con tipos puede no tener terminales: ahí la altura mínima es 1.
+    gp.mutUniform(arbol, expr=lambda pset, type_: gp.genFull(pset, 0 if pset.terminals.get(type_) else 1, 2, type_),
+                  pset=psets[k])
     return hijo if arbol.height <= altura_max else [gp.PrimitiveTree(x) for x in individuo]
 
 
@@ -157,7 +160,8 @@ def siguiente_generacion(poblacion, costos, tamano: int, psets, prob_cruce: floa
 # Evolución
 # ----------------------------------------------------------------------
 def evolucionar(variante: Variante, evaluar: Callable[[list, int], list], generaciones: int = 15,
-                evaluaciones: int = 60, finalistas: int = 10, semilla: Optional[int] = None) -> list:
+                evaluaciones: int = 60, finalistas: int = 10, semilla: Optional[int] = None,
+                altura_max: int = 5) -> list:
     """Gasta ``generaciones × evaluaciones`` y devuelve los programas finalistas.
 
     ``evaluar(programas, g)`` devuelve el costo de cada programa (los cinco textos)
@@ -169,15 +173,15 @@ def evolucionar(variante: Variante, evaluar: Callable[[list, int], list], genera
     poblacion = [al_azar(psets) for _ in range(evaluaciones)]
     costos = evaluar([textos(variante, i) for i in poblacion], 0)
     if variante.separadas:
-        return _una_poblacion_por_adf(variante, evaluar, poblacion, costos, generaciones, finalistas)
+        return _una_poblacion_por_adf(variante, evaluar, poblacion, costos, generaciones, finalistas, altura_max)
     for g in range(1, generaciones):
-        poblacion = siguiente_generacion(poblacion, costos, evaluaciones, psets)
+        poblacion = siguiente_generacion(poblacion, costos, evaluaciones, psets, altura_max=altura_max)
         costos = evaluar([textos(variante, i) for i in poblacion], g)
     mejores = sorted(range(len(poblacion)), key=costos.__getitem__)[:finalistas]
     return [textos(variante, poblacion[i]) for i in mejores]
 
 
-def _una_poblacion_por_adf(variante, evaluar, inicial, costos, generaciones, finalistas) -> list:
+def _una_poblacion_por_adf(variante, evaluar, inicial, costos, generaciones, finalistas, altura_max) -> list:
     """Coevolución cooperativa (Potter y De Jong, 1994): cada ADF evoluciona aparte.
 
     Todas las poblaciones salen de los mismos programas completos. Después, cada
@@ -186,7 +190,8 @@ def _una_poblacion_por_adf(variante, evaluar, inicial, costos, generaciones, fin
     psets = variante.adf
     tamano = len(inicial) // len(psets)
     equipo = list(inicial[min(range(len(inicial)), key=costos.__getitem__)])
-    poblaciones = [siguiente_generacion([[i[k]] for i in inicial], costos, tamano, [ps]) for k, ps in enumerate(psets)]
+    poblaciones = [siguiente_generacion([[i[k]] for i in inicial], costos, tamano, [ps], altura_max=altura_max)
+                   for k, ps in enumerate(psets)]
     for g in range(1, generaciones):
         medidos = []  # (lugar en su población, programa)
         for k, ps in enumerate(psets):
@@ -195,5 +200,5 @@ def _una_poblacion_por_adf(variante, evaluar, inicial, costos, generaciones, fin
             orden = sorted(range(len(programas)), key=medidas.__getitem__)
             medidos += [(lugar, textos(variante, programas[i])) for lugar, i in enumerate(orden)]
             equipo = programas[orden[0]]
-            poblaciones[k] = siguiente_generacion(poblaciones[k], medidas, tamano, [ps])
+            poblaciones[k] = siguiente_generacion(poblaciones[k], medidas, tamano, [ps], altura_max=altura_max)
     return list(dict.fromkeys(p for _, p in sorted(medidos, key=lambda x: x[0])))[:finalistas]

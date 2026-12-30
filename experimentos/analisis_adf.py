@@ -46,6 +46,11 @@ PROGRAMAS_E7 = (
     ("La PG contra sus movimientos sueltos, por serie", "series movimientos_sueltos", "series pg"),
     ("La PG contra sus movimientos sueltos, por nivel", "bloques movimientos_sueltos", "bloques pg"),
 )
+OTROS_PROGRAMAS_E7 = (  # agregados cuando E7 ya corría
+    ("Una población aparte por ADF", "bloques juntas", "bloques una_por_nodo"),
+    ("Evolucionar, con una población por ADF", "bloques programas_al_azar", "bloques una_por_nodo"),
+    ("Una población por ADF, contra la PG del repositorio", "bloques pg", "bloques una_por_nodo"),
+)
 RECETAS_E7 = (
     ("La ADF de los turnos", "pg_sin_adf", "pg"),
     ("Que los turnos compartan la ADF", "pg_por_turno", "pg"),
@@ -111,6 +116,7 @@ def e7(carpeta: Path) -> str:
             grupos[f["variante"], f["metodo"]].append(f)
         partes += ["### Programas que siempre empiezan del mismo calendario\n\n"
                    + comparar(costos, PROGRAMAS_E7, [""], [], len(PROGRAMAS_E7)),
+                   "Comparaciones secundarias:\n\n" + comparar(costos, OTROS_PROGRAMAS_E7, [""], [], 1),
                    tabla(["Variante", "Método", "Km, en promedio", "Corridas sin reglas rotas", "Movimientos", "Segundos"],
                          [[f"`{v}`", f"`{m}`", f"{mean(float(f['km']) for f in g):,.0f}",
                            f"{sum(f['reglas'] == '0' for f in g)} de {len(g)}",

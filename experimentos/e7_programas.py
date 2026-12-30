@@ -16,7 +16,10 @@ movimiento es usar una vez una primitiva que cambia el calendario:
 - ``programas_al_azar``: programas nuevos de cualquier tamaño permitido. Queda el
   mejor;
 - ``movimientos_sueltos``: las primitivas «si mejora» de la variante, una tras otra
-  y con argumentos al azar, siempre sobre el último calendario.
+  y con argumentos al azar, siempre sobre el último calendario;
+- ``una_por_nodo`` y ``juntas``: la PG de ``motor_turnos_nodos`` con la estructura
+  fija de ``bloques``. En la primera, cada ADF es su propia PG, con su propia
+  población. En la segunda, un individuo lleva las cinco ADF.
 
     python -m experimentos.e7_programas --semillas 1001 1010
 
@@ -40,13 +43,15 @@ from haversine import haversine
 from programa_genetico import motor_bloques, motor_series
 from programa_genetico.comparar_series import cargar_equipos
 from programa_genetico.motor_series import MLB_DIVISIONES, Calendario, Instancia, Serie
+from programa_genetico.motor_turnos_nodos import Variante, evolucionar
 
 RESULTADOS = Path(__file__).resolve().parent / "resultados"
 METODOS = {"series": ("pg", "programas_al_azar", "movimientos_sueltos"),
            "series_dos_adf": ("pg", "programas_al_azar"),  # los movimientos sueltos serían los de «series»
-           "bloques": ("pg", "programas_al_azar", "movimientos_sueltos")}
+           "bloques": ("pg", "programas_al_azar", "movimientos_sueltos", "una_por_nodo", "juntas")}
 CAMPOS = ("variante", "metodo", "semilla", "movimientos", "programas", "reglas", "km", "segundos")
 SERIES, DIAS, CASA, TOLERANCIA = 54, 3, 81, 3
+POBLACION = 100  # la de los dos motores
 
 
 @contextmanager
@@ -134,6 +139,34 @@ def programas_al_azar(p: Problema, presupuesto: int, cuenta: list) -> tuple:
     return mejor[1], n
 
 
+class Agotado(Exception):
+    """Se gastó el presupuesto de movimientos."""
+
+
+def con_nodos(p: Problema, presupuesto: int, cuenta: list, semilla: int, separadas: bool) -> tuple:
+    """La estructura no cambia: cada ADF es un nodo, con su población o todas en un individuo."""
+    psets, mejor, n = p.psets(), None, 0
+
+    def evaluar(programas, _g):
+        nonlocal mejor, n
+        costos = []
+        for programa in programas:
+            if cuenta[0] >= presupuesto:
+                raise Agotado
+            cal = p.ejecutar(programa, psets)
+            n += 1
+            costos.append(costo(p.instancia.evaluar(cal)))
+            if mejor is None or costos[-1] < mejor[0]:
+                mejor = costos[-1], cal
+        return costos
+
+    try:
+        evolucionar(Variante(psets, tuple(range(len(psets))), separadas), evaluar, generaciones=10 ** 9,
+                    evaluaciones=POBLACION, semilla=semilla, altura_max=p.altura_max)
+    except Agotado:
+        return mejor[1], n
+
+
 def movimientos_sueltos(p: Problema, presupuesto: int) -> Calendario:
     """Las mismas primitivas «si mejora», sin programa. En los bloques nadie cambia de rival."""
     cruzar, invertir, intercambiar = motor_series.crear_primitivas_si_mejora(p.instancia)
@@ -174,10 +207,12 @@ def medir_aparte(p: Problema, cal) -> tuple:
 
 
 def una_corrida(trabajo: tuple) -> list:
-    """Los métodos de una variante, desde el mismo inicio."""
-    variante, semilla, opciones = trabajo
-    p, filas, presupuesto = Problema(variante, semilla), [], None
+    """Los métodos que faltan de una variante, desde el mismo inicio. Los hechos dan el presupuesto."""
+    variante, semilla, hechos, opciones = trabajo
+    p, filas, presupuesto = Problema(variante, semilla), [], hechos.get("pg")
     for k, metodo in enumerate(METODOS[variante]):
+        if metodo in hechos:
+            continue
         inicio, programas = time.process_time(), ""
         with contar_movimientos(p.modulo, p.nombre) as cuenta:
             if metodo == "pg":
@@ -187,6 +222,8 @@ def una_corrida(trabajo: tuple) -> list:
                 random.seed(50_000 * k + semilla)
                 if metodo == "programas_al_azar":
                     cal, programas = programas_al_azar(p, presupuesto, cuenta)
+                elif metodo in ("una_por_nodo", "juntas"):
+                    cal, programas = con_nodos(p, presupuesto, cuenta, semilla, metodo == "una_por_nodo")
                 else:
                     cal, cuenta[0] = movimientos_sueltos(p, presupuesto), presupuesto
         reglas, km = costo(p.instancia.evaluar(cal))
@@ -205,11 +242,13 @@ def main() -> None:
     a.add_argument("--procesos", type=int, default=4)
     a.add_argument("--salida", type=Path, default=RESULTADOS / "e7_programas.csv")
     a = a.parse_args()
-    hechas = set()
+    hechas = {}  # {(variante, semilla): {método: movimientos}}
     if a.salida.exists():
         with open(a.salida, newline="", encoding="utf-8") as f:
-            hechas = {(x["variante"], int(x["semilla"])) for x in csv.DictReader(f)}
-    trabajos = [(v, s, {}) for s in range(a.semillas[0], a.semillas[1] + 1) for v in a.variantes if (v, s) not in hechas]
+            for x in csv.DictReader(f):
+                hechas.setdefault((x["variante"], int(x["semilla"])), {})[x["metodo"]] = int(x["movimientos"])
+    trabajos = [(v, s, hechas.get((v, s), {}), {}) for s in range(a.semillas[0], a.semillas[1] + 1) for v in a.variantes
+                if not hechas.get((v, s), {}).keys() >= set(METODOS[v])]
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     nuevo = not a.salida.exists()
     with open(a.salida, "a", newline="", encoding="utf-8") as f, \

@@ -239,6 +239,8 @@ Las demás comparaciones no tienen predicción. Se reportan igual.
 - **Repeticiones:** 10 semillas (1001 a 1010).
 - **Costo:** km, más 8,047 km (5,000 millas) por cada juego que rompe una regla.
 
+**Una PG por ADF** (`una_por_nodo` y `juntas`). Se agregó el 30 de diciembre, cuando E7 ya corría. La estructura fija es la de `motor_bloques.py`: liga, división, interliga, serie y ajuste. En `una_por_nodo`, cada ADF es su propia PG, con su propia población. En `juntas`, un individuo lleva las cinco. Las dos usan los mismos operadores y los mismos movimientos que `pg`. Es una comparación secundaria, sin hipótesis.
+
 **Recetas** (`e3_recetas.py`). Es la PG de recetas de E3 con otra ADF o con otra herencia. Usa los mismos calendarios y el mismo millón de movimientos.
 
 | Variante | Qué cambia contra E3 |
@@ -278,6 +280,8 @@ Las predicciones salen de pruebas cortas con otros calendarios.
 Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. Alcanzan para H8. Un efecto cercano a 1 % puede quedar sin conclusión.
 
 **E7, programas.** Una semilla (8001). Los programas al azar cuestan entre 11 y 25 % más que la PG. Los movimientos sueltos cuestan 61 % menos que la PG con una ADF por serie, y 22 % menos con una ADF por nivel.
+
+**E7, una PG por ADF.** Una semilla (8001) con 400,000 movimientos. Las cinco ADF en un individuo costaron 3.3 % más que una población por ADF.
 
 **E7, recetas.** Una semilla (9001) en DIV4. La PG cuesta 8.6 % más sin la ADF, 0.8 % más con una ADF por turno y 8.7 % más sin heredar el calendario.
 

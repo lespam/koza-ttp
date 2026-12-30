@@ -288,7 +288,7 @@ class ProgramasTests(SimpleTestCase):
 
     def test_mismo_inicio_y_mismo_esfuerzo(self):
         for variante, metodos in e7_programas.METODOS.items():
-            filas = e7_programas.una_corrida((variante, 7, dict(generaciones=2, tam_poblacion=6)))
+            filas = e7_programas.una_corrida((variante, 7, {}, dict(generaciones=2, tam_poblacion=6)))
             self.assertEqual([f["metodo"] for f in filas], list(metodos))
             presupuesto = filas[0]["movimientos"]
             for f in filas[1:]:  # el último programa al azar puede pasarse un poco
@@ -301,6 +301,18 @@ class ProgramasTests(SimpleTestCase):
             cal = p.ejecutar(r.mejor_individuo, p.psets())
             self.assertEqual(p.instancia.evaluar(cal), r.fitness)
             self.assertEqual(tuple(cal), tuple(r.mejor_calendario))
+
+    def test_una_pg_por_nivel(self):
+        """Las ADF con tipos también evolucionan por separado, y los programas siguen siendo válidos."""
+        p = e7_programas.Problema("bloques", 7)
+        psets = p.psets()
+        for separadas in (True, False):
+            finalistas = e7_programas.evolucionar(
+                e7_programas.Variante(psets, tuple(range(len(psets))), separadas),
+                lambda programas, g: [-sum(map(len, x)) for x in programas],  # prefiere programas largos
+                generaciones=6, evaluaciones=40, semilla=1, altura_max=p.altura_max)
+            for programa in finalistas[:3]:
+                self.assertEqual(len(p.ejecutar(programa, psets)), e7_programas.SERIES)
 
     def test_el_revisor_nota_las_reglas_rotas(self):
         """En un calendario al azar, el revisor cuenta lo mismo que el motor."""
