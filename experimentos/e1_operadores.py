@@ -215,9 +215,10 @@ def observar(n: int, dias: int, semilla: int) -> dict:
         except TypeError:
             pass  # run() no devuelve nada y el planificador lee result[0]: defecto conocido, ya terminó la corrida
         # Control: el mejor de tantos calendarios al azar como evaluó la PG, con el mismo generador.
-        distancias = [sum(pg.calculadora.calcula_distancia(j["equipo1"], j["equipo2"]) for j in p.crear_calendario_inicial())
-                      for _ in range(evaluaciones[0])]
-    fila.update(evaluaciones=evaluaciones[0], km_generacion_0=round(mejores[0][1], 3), km_final=round(mejores[-1][1], 3),
+        distancias = [sum(pg.calculadora.calcula_distancia(juego["equipo1"], juego["equipo2"])
+                          for juego in p.crear_calendario_inicial()) for _ in range(evaluaciones[0])]
+    fila.update(evaluaciones=evaluaciones[0], km_generacion_0=round(mejores[0][1], 3),
+                km_final=round(mejores[-1][1], 3),
                 generacion_del_mejor=next(g for g, m in enumerate(mejores) if m[0] == mejores[-1][0]
                                           and abs(m[1] - mejores[-1][1]) < 1e-6), km_azar=round(min(distancias), 3),
                 segundos=round(time.process_time() - inicio, 1))
@@ -233,7 +234,7 @@ def main() -> None:
     p.add_argument("etapa", choices=("corridas", "formula"))
     p.add_argument("--semillas", type=int, nargs=2, default=(1001, 1030), metavar=("PRIMERA", "ÚLTIMA"))
     p.add_argument("--pares", type=int, default=2000, help="pares de calendarios independientes por tamaño")
-    p.add_argument("--tamanos", type=int, default=len(TAMANOS), help="cuántos tamaños usar, del más chico al más grande")
+    p.add_argument("--tamanos", type=int, default=len(TAMANOS), help="cuántos tamaños usar, desde el más chico")
     p.add_argument("--procesos", type=int, default=4)
     p.add_argument("--carpeta", type=Path, default=RESULTADOS)
     a = p.parse_args()
@@ -241,10 +242,11 @@ def main() -> None:
     if a.etapa == "formula":
         with open(a.carpeta / "e1_formula.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
-            w.writerow(("equipos", "dias", "pares", "proporcion", "error_estandar", "formula_independientes", "formula_iguales"))
+            w.writerow(("equipos", "dias", "pares", "proporcion", "error_estandar", "formula_independientes",
+                        "formula_iguales"))
             for n, dias in TAMANOS[:a.tamanos]:
                 rng = random.Random(n * 1000 + dias)
-                x = [proporcion_exacta(calendario_independiente(n, dias, rng), calendario_independiente(n, dias, rng), dias)
+                x = [proporcion_exacta(*(calendario_independiente(n, dias, rng) for _ in range(2)), dias)
                      for _ in range(a.pares)]
                 w.writerow((n, dias, a.pares, statistics.mean(x), statistics.stdev(x) / len(x) ** 0.5,
                             prob_padres_independientes(n, dias), prob_padres_iguales(n, dias)))
@@ -254,8 +256,8 @@ def main() -> None:
     if ruta.exists():
         with open(ruta, newline="", encoding="utf-8") as f:
             hechas = {(int(x["equipos"]), int(x["dias"]), int(x["semilla"])) for x in csv.DictReader(f)}
-    trabajos = [(n, dias, s) for n, dias in reversed(TAMANOS[:a.tamanos]) for s in range(a.semillas[0], a.semillas[1] + 1)
-                if (n, dias, s) not in hechas]
+    trabajos = [(n, dias, s) for n, dias in reversed(TAMANOS[:a.tamanos])
+                for s in range(a.semillas[0], a.semillas[1] + 1) if (n, dias, s) not in hechas]
     nuevo = not ruta.exists()
     with open(ruta, "a", newline="", encoding="utf-8") as f, \
             multiprocessing.get_context("fork").Pool(a.procesos, maxtasksperchild=4) as grupo:

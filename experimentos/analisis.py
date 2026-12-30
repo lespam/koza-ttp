@@ -86,7 +86,7 @@ def e1(carpeta: Path) -> str:
     filas, partes = leer_filas(carpeta / "e1_corridas.csv"), []
     formula = leer_filas(carpeta / "e1_formula.csv")
     if formula:
-        partes.append("Hijos válidos de dos calendarios independientes, contados en todos los cortes posibles:\n\n" + tabla(
+        partes.append("Hijos válidos de dos calendarios independientes, contados en todos los cortes:\n\n" + tabla(
             ["Equipos × días", "Pares", "Contados", "Error estándar", "Fórmula"],
             [[f"{f['equipos']} × {f['dias']}", f["pares"], f"{float(f['proporcion']):.6f}",
               f"{float(f['error_estandar']):.6f}", f"{float(f['formula_independientes']):.6f}"] for f in formula]))
@@ -109,7 +109,8 @@ def e1(carpeta: Path) -> str:
                 total(g, "mutaciones_validas_con_otra_distancia")])
         partes.append("Corridas completas del algoritmo de la tesis:\n\n" + tabla(
             ["Equipos × días", "Corridas", "Mejor en la generación 0", "Hijos válidos, padres iguales",
-             "Hijos válidos, padres distintos", "Hijos que mejoran", "Mutaciones válidas", "Con otra distancia"], renglones))
+             "Hijos válidos, padres distintos", "Hijos que mejoran", "Mutaciones válidas", "Con otra distancia"],
+            renglones))
         costos = agrupar((m, f["semilla"], f"{f['equipos']} × {f['dias']}", float(f[c])) for f in filas
                          for m, c in (("pg", "km_final"), ("azar", "km_azar")))
         tamanos = [f"{n} × {d}" for n, d in sorted(grupos) if n >= 10]
@@ -157,11 +158,12 @@ def e2(carpeta: Path) -> str:
 
         renglones = []
         for t, referencia in {**PUBLICADO, **OFICIAL}.items():
-            x = [float(f["distancia"]) for f in filas if (f["variante"], f["torneo"], f["reglas"]) == ("completo", t, "0")]
+            x = [float(f["distancia"]) for f in filas
+                 if (f["variante"], f["torneo"], f["reglas"]) == ("completo", t, "0")]
             if x:
                 renglones.append([t, len(x), f"{mean(x):,.0f}", f"{min(x):,.0f}", f"{referencia:,}",
                                   f"{100 * (mean(x) / referencia - 1):+.1f} %"])
-        partes.append("Algoritmo completo contra el valor de Moody (2010) o el calendario oficial, en millas:\n\n" + tabla(
+        partes.append("Algoritmo completo contra Moody (2010) o el calendario oficial, en millas:\n\n" + tabla(
             ["Torneo", "Corridas válidas", "Media", "Mejor", "Referencia", "Media contra referencia"], renglones))
     return "\n\n".join(partes)
 
@@ -185,7 +187,8 @@ def e3(carpeta: Path) -> str:
                 datos.append((metodo, r, f["torneo"], e2_piezas.costo(f)))
             else:  # las reglas del repositorio no se entrenan: son las mismas en cada repetición
                 datos += [(f["variante"], x, f["torneo"], e2_piezas.costo(f)) for x in entrenamientos]
-        partes.append(f"### Regla de temperatura ({ruta.stem})\n\n" + comparar_pg(agrupar(datos), "arboles_al_azar", TORNEOS))
+        partes.append(f"### Regla de temperatura ({ruta.stem})\n\n"
+                      + comparar_pg(agrupar(datos), "arboles_al_azar", GRANDES))
     return "\n\n".join(partes)
 
 

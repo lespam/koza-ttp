@@ -77,7 +77,8 @@ class RapidoTests(SimpleTestCase):
 
     def test_misma_semilla_mismo_resultado(self):
         """También con otro número de hilos. Un árbol constante equivale a la temperatura fija."""
-        self.assertEqual(rapido.regla_de_arbol("por(avance, suma(aceptados, 0.5))"), "arbol avance aceptados 0.5 suma por")
+        self.assertEqual(rapido.regla_de_arbol("por(avance, suma(aceptados, 0.5))"),
+                         "arbol avance aceptados 0.5 suma por")
         corridas = [self.corrida("DIV2", regla) for regla in ("fija 300", "arbol 300", "fija 300")]
         a, b = ([r["curva"] for _, r in sorted(rapido.correr(corridas, hilos), key=lambda x: x[0])] for hilos in (1, 3))
         self.assertEqual(a, b)
