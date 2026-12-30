@@ -1,4 +1,4 @@
-"""Análisis de E6 a E9: variantes de ADF, herencia, cambios de turnos y diversidad.
+"""Análisis de E6 a E10: variantes de ADF, herencia, cambios de turnos, diversidad y terminales nuevos.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -15,8 +15,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from experimentos import e2_piezas, e3_recetas
-from experimentos.analisis import agrupar, efecto, en_un_torneo, porcentaje, tabla
+from experimentos import e2_piezas, e3_recetas, e10_terminales
+from experimentos.analisis import NUEVOS, agrupar, efecto, en_un_torneo, porcentaje, tabla
 from experimentos.e6_nodos import PRACTICA
 from experimentos.e8_cambios import TRAMOS
 from experimentos.rapido import CASTIGO, MOVIMIENTOS, leer_filas
@@ -63,6 +63,14 @@ RECETAS_E7 = (
 )
 OTRAS_E7 = (("Evolucionar, con una ADF compartida (E3)", "recetas_al_azar", "pg"),
             ("Heredar el calendario, sin evolucionar", "recetas_al_azar_desde_el_inicio", "recetas_al_azar"))
+PIEZAS_E10 = (
+    ("Evolucionar, con más datos", "arboles_al_azar_mas_datos", "pg_mas_datos"),
+    ("Los datos nuevos, en la PG", "pg", "pg_mas_datos"),
+    ("Los datos nuevos, en los árboles al azar", "arboles_al_azar", "arboles_al_azar_mas_datos"),
+    ("Los datos nuevos, en el barrido", "ajuste", "ajuste_mas_datos"),
+    ("Evolucionar en lugar de ajustar la fórmula, con más datos", "ajuste_mas_datos", "pg_mas_datos"),
+    ("La PG con más datos, contra el barrido de dos números", "ajuste", "pg_mas_datos"),
+)
 
 
 def comparar(costos: dict, piezas, deciden, torneos, comparaciones: int) -> str:
@@ -232,13 +240,33 @@ def e9(carpeta: Path) -> str:
          for tramo, metodo in sorted(grupos, key=lambda c: ("La primera", "2 a 5", "6 a 10", "11 en adelante").index(c[0]))])
 
 
+def e10(carpeta: Path) -> str:
+    nuevas = leer_filas(carpeta / "e10_terminales.csv")
+    if not nuevas:
+        return ""
+    # Cada entrenamiento de E10 se compara con el mismo entrenamiento de E3.
+    reglas = {r for f in nuevas if (r := f["variante"].rpartition("_")[2]).isdigit()}
+    costos = agrupar(por_entrenamiento([f for f in leer_filas(carpeta / "e3_temperatura.csv") + nuevas
+                                        if f["variante"].rpartition("_")[2] in reglas]))
+    ganadoras = leer_filas(carpeta / "e10_terminales_reglas.csv")
+    metodos = e10_terminales.METODOS[:2]
+    return "\n\n".join((
+        f"Decide el promedio de {', '.join(NUEVOS)}.\n\n" + comparar(costos, PIEZAS_E10, NUEVOS, TORNEOS, len(PIEZAS_E10)),
+        "Cuántas reglas ganadoras usan cada dato:\n\n" + tabla(
+            ["Dato", *(f"`{m}`" for m in metodos)],
+            [[f"`{dato}`", *(f"{sum(dato in f['regla'].split() for f in g)} de {len(g)}"
+                             for g in ([f for f in ganadoras if f["metodo"] == m] for m in metodos))]
+             for dato in e10_terminales.PSET.arguments])))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
     a = p.parse_args()
     for titulo, analizar in (("E6. Una ADF por nodo del recocido", e6), ("E7. Qué ADF y qué se hereda", e7),
                              ("E8. Qué tienen los cambios que mejoran", e8),
-                             ("E9. Cuánta diversidad conserva la PG de recetas", e9)):
+                             ("E9. Cuánta diversidad conserva la PG de recetas", e9),
+                             ("E10. Terminales nuevos para la regla de temperatura", e10)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")

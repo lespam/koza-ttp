@@ -16,7 +16,7 @@ En el entrenamiento ``r`` todos practican con los mismos calendarios, distintos 
 cada entrenamiento. Al final, los 10 mejores programas de cada método se prueban
 en 10 calendarios nuevos y queda el de mejor promedio.
 
-    python -m experimentos.e6_nodos entrenar --entrenamientos 301 320
+    python -m experimentos.e6_nodos entrenar --entrenamientos 301 312
     python -m experimentos.e6_nodos probar
 """
 
@@ -130,7 +130,7 @@ def corridas_de_prueba(reglas: list, torneos, inicios, pasos: int) -> list:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("etapa", choices=("entrenar", "probar"))
-    p.add_argument("--entrenamientos", type=int, nargs=2, default=(301, 320), metavar=("PRIMERO", "ÚLTIMO"))
+    p.add_argument("--entrenamientos", type=int, nargs=2, default=(301, 312), metavar=("PRIMERO", "ÚLTIMO"))
     p.add_argument("--metodos", nargs="+", choices=METODOS, default=METODOS)
     p.add_argument("--pasos", type=int, default=300_000)
     p.add_argument("--generaciones", type=int, default=15)

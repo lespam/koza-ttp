@@ -60,9 +60,9 @@ def _fraccion():
     return round(random.random(), 3)
 
 
-def crear_pset() -> gp.PrimitiveSet:
-    ps = gp.PrimitiveSet("TEMPERATURA", 2)
-    ps.renameArguments(ARG0="avance", ARG1="aceptados")
+def crear_pset(terminales=("avance", "aceptados")) -> gp.PrimitiveSet:
+    ps = gp.PrimitiveSet("TEMPERATURA", len(terminales))
+    ps.renameArguments(**{f"ARG{i}": t for i, t in enumerate(terminales)})
     ps.addPrimitive(operator.add, 2, name="suma")
     ps.addPrimitive(operator.sub, 2, name="resta")
     ps.addPrimitive(operator.mul, 2, name="por")
@@ -135,9 +135,9 @@ class Resultado:
     evaluaciones: int = 0
 
 
-def arbol_al_azar() -> gp.PrimitiveTree:
+def arbol_al_azar(pset: gp.PrimitiveSet = PSET) -> gp.PrimitiveTree:
     """Un árbol como los de la generación 0."""
-    return creator.IndividuoTemperatura(gp.genHalfAndHalf(pset=PSET, min_=1, max_=3))
+    return creator.IndividuoTemperatura(gp.genHalfAndHalf(pset=pset, min_=1, max_=3))
 
 
 def evolucionar(coords: dict, semillas_practica=(100, 101), pasos_entrenamiento: int = 30_000,
@@ -152,25 +152,31 @@ def evolucionar(coords: dict, semillas_practica=(100, 101), pasos_entrenamiento:
 def evolucionar_regla(evaluar_lote: Callable[[list], list], generaciones: int = 12, tam_poblacion: int = 24,
                       prob_cruce: float = 0.8, prob_mutacion: float = 0.3, tam_torneo: int = 3, elite: int = 2,
                       altura_max: int = 7, sin_duplicados: bool = True, semilla: Optional[int] = None,
-                      on_generation: Optional[Callable[[int, float, str], None]] = None) -> Resultado:
-    """Ciclo evolutivo. ``evaluar_lote(textos)`` devuelve el costo de cada árbol escrito como texto."""
+                      on_generation: Optional[Callable[[int, float, str], None]] = None,
+                      pset: gp.PrimitiveSet = PSET, max_evaluaciones: Optional[int] = None) -> Resultado:
+    """Ciclo evolutivo. ``evaluar_lote(textos)`` devuelve el costo de cada árbol escrito como texto.
+
+    Con ``max_evaluaciones``, para cuando ha medido ese número de árboles distintos.
+    """
     random.seed(semilla)
     tb = base.Toolbox()
     tb.register("expr_mut", gp.genFull, min_=0, max_=2)
-    pop = [arbol_al_azar() for _ in range(tam_poblacion)]
+    pop = [arbol_al_azar(pset) for _ in range(tam_poblacion)]
     memo: dict = {}
     historial = []
     for gen in range(generaciones):
         pendientes = sorted({str(i) for i in pop if str(i) not in memo})
+        if max_evaluaciones is not None:
+            pendientes = pendientes[:max_evaluaciones - len(memo)]
         for texto, valor in zip(pendientes, evaluar_lote(pendientes)):
             memo[texto] = valor
-        for ind in pop:
-            ind.fitness.values = (memo[str(ind)],)
+        for ind in pop:  # los que ya no caben en el presupuesto no se miden
+            ind.fitness.values = (memo.get(str(ind), math.inf),)
         mejor = min(pop, key=lambda i: i.fitness.values[0])
         historial.append((gen, mejor.fitness.values[0], str(mejor)))
         if on_generation is not None:
             on_generation(gen, mejor.fitness.values[0], str(mejor))
-        if gen == generaciones - 1:
+        if gen == generaciones - 1 or len(memo) == max_evaluaciones:
             break
         elites = [tb.clone(i) for i in sorted(pop, key=lambda i: i.fitness.values[0])[:elite]]
         hijos = [tb.clone(i) for i in tools.selTournament(pop, tam_poblacion - elite, tournsize=tam_torneo)]
@@ -183,7 +189,7 @@ def evolucionar_regla(evaluar_lote: Callable[[list], list], generaciones: int = 
                     hijos[i] = b
         for i, ind in enumerate(hijos):
             if random.random() < prob_mutacion:
-                nuevo, = gp.mutUniform(tb.clone(ind), expr=tb.expr_mut, pset=PSET)
+                nuevo, = gp.mutUniform(tb.clone(ind), expr=tb.expr_mut, pset=pset)
                 if nuevo.height <= altura_max:
                     hijos[i] = nuevo
         pop = elites + hijos
@@ -192,6 +198,6 @@ def evolucionar_regla(evaluar_lote: Callable[[list], list], generaciones: int = 
             vistos = set()
             for i in range(len(pop)):
                 while str(pop[i]) in vistos:
-                    pop[i] = arbol_al_azar()
+                    pop[i] = arbol_al_azar(pset)
                 vistos.add(str(pop[i]))
     return Resultado(mejor=mejor, fitness=mejor.fitness.values[0], historial=historial, evaluaciones=len(memo))

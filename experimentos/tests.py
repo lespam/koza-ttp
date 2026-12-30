@@ -26,7 +26,7 @@ except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
-                          e7_programas, e8_cambios, e9_diversidad, extras, figuras, rapido, soluciones)
+                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -205,6 +205,25 @@ class RapidoTests(SimpleTestCase):
         self.assertEqual(filas, e3_temperatura.entrenar(1, pasos=2000, hilos=2, generaciones=2, poblacion=6))
         pruebas = e3_temperatura.corridas_de_prueba(filas, range(1, 3))
         self.assertEqual(len(pruebas), (3 + 2) * 2 * len(TORNEOS))
+
+    def test_terminales_nuevos_con_el_esfuerzo_de_e3(self):
+        with mock.patch.object(e10_terminales, "evaluaciones_de_e3", return_value=15):
+            filas = [e10_terminales.entrenar(1, 2000, hilos, 0, poblacion=6) for hilos in (4, 2)]
+        self.assertEqual(filas[0], filas[1])
+        self.assertEqual([f["metodo"] for f in filas[0]], list(e10_terminales.METODOS))
+        self.assertEqual({f["evaluaciones"] for f in filas[0]}, {15})
+        rapido.completar(self.carpeta / "e10.csv", e3_temperatura.corridas_de_prueba(filas[0], (1,)))
+
+    def test_los_datos_nuevos_cambian_la_temperatura(self):
+        """Sin lo que agregan los datos nuevos, la fórmula del barrido es el enfriamiento de E3."""
+        def curva(regla):
+            (_, r), = rapido.correr([dict(torneo=rapido.archivo_inicial("DIV2", 1), semilla=1, pasos=20_000,
+                                          castigo=rapido.CASTIGO, movimientos=e3_temperatura.MOVIMIENTOS, regla=regla)])
+            return r["curva"]
+        simple = curva(f"geometrica 1000 {1000 * math.exp(-1.5)!r}")
+        for sube, baja, igual in ((0, 0, True), (50, 0, False), (0, 0.001, False)):
+            regla = rapido.regla_de_arbol(e10_terminales.formula(1000, 1000 * math.exp(-1.5), sube, baja))
+            self.assertEqual(curva(regla) == simple, igual)
 
     def test_nodos_con_el_mismo_esfuerzo(self):
         with mock.patch.multiple(e6_nodos, PRACTICA=("DIV1", "DIV2"), PRUEBAS_FINALES=2):
@@ -404,7 +423,7 @@ class AnalisisTests(SimpleTestCase):
                           ("sin_sede", "DIV1"): 12_000_000})
 
     def test_variantes_de_adf(self):
-        """Las tablas de E6 y E7 encuentran efectos conocidos y solo deciden con los torneos del plan."""
+        """Las tablas de E6, E7 y E10 encuentran efectos conocidos y solo deciden con los torneos del plan."""
         rng = random.Random(1)
         extra = {"azar": 1.03, "juntas": 1, "a_mano": 1.02, "a_mano_en_nodos": 1.01}
         with tempfile.TemporaryDirectory() as carpeta:
@@ -424,16 +443,23 @@ class AnalisisTests(SimpleTestCase):
             escribir_csv(Path(carpeta) / "e3_recetas.csv", [
                 {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": 1e6 * rng.gauss(1, 1e-3)}
                 for m in ("pg", "recetas_al_azar") for r in range(9) for t in e3_recetas.TORNEOS])
-            nodos, recetas = (f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7))
+            for nombre, metodos in (("e3_temperatura", e3_temperatura.METODOS), ("e10_terminales", e10_terminales.METODOS)):
+                escribir_csv(Path(carpeta) / f"{nombre}.csv", [
+                    {"variante": f"{m}_{r}", "inicio": i, "torneo": t, "reglas": 0, "distancia": 1e6 * rng.gauss(1, 1e-3)
+                     * ((1.04 if m == "pg" else 1) if t in analisis.NUEVOS else 2)}
+                    for m in metodos for r in range(101, 106) for i in range(2) for t in TORNEOS])
+            nodos, recetas, terminales = (f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7, analisis_adf.e10))
         renglones = {tuple(c.strip(" `") for c in r.split("|")[2:4]): [c.strip() for c in r.split("|")[4:7]]
-                     for r in (nodos + "\n" + recetas).splitlines() if r.startswith("| ")}
+                     for r in "\n".join((nodos, recetas, terminales)).splitlines() if r.startswith("| ")}
         for pareja, efecto, conclusion in ((("azar", "una_por_nodo"), 3, "ayuda"),
                                            (("juntas", "una_por_nodo"), 0, "no ayuda"),
                                            (("a_mano", "a_mano_en_nodos"), 1, None),
                                            (("pg_sin_adf", "pg"), 5, "ayuda"),
                                            (("recetas_al_azar_por_turno", "pg_por_turno"), 0, "no ayuda"),
                                            (("series movimientos_sueltos", "series pg"), -50, "no ayuda"),
-                                           (("bloques programas_al_azar", "bloques pg"), 0, "no ayuda")):
+                                           (("bloques programas_al_azar", "bloques pg"), 0, "no ayuda"),
+                                           (("arboles_al_azar_mas_datos", "pg_mas_datos"), 0, "no ayuda"),
+                                           (("pg", "pg_mas_datos"), 4, "ayuda")):
             repeticiones, texto, dice = renglones[pareja]
             self.assertEqual(repeticiones, "5")
             self.assertAlmostEqual(float(texto.split(" ")[0]), efecto, delta=0.2)

@@ -87,8 +87,8 @@ def corridas_de_prueba(reglas: list, inicios) -> list:
             for i in inicios for v, regla, p in todas for t in TORNEOS]
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(entrenar=entrenar, nombre="e3_temperatura", descripcion=__doc__) -> None:
+    p = argparse.ArgumentParser(description=descripcion, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("etapa", choices=("entrenar", "probar"))
     p.add_argument("--entrenamientos", type=int, nargs=2, default=(101, 140), metavar=("PRIMERO", "ÚLTIMO"))
     p.add_argument("--pasos", type=int, default=1_000_000)
@@ -96,7 +96,7 @@ def main() -> None:
     p.add_argument("--poblacion", type=int, default=24)
     p.add_argument("--inicios", type=int, nargs=2, default=(4001, 4010), metavar=("PRIMERO", "ÚLTIMO"))
     p.add_argument("--hilos", type=int, default=4)
-    p.add_argument("--nombre", default="e3_temperatura", help="nombre de los archivos de resultados")
+    p.add_argument("--nombre", default=nombre, help="nombre de los archivos de resultados")
     p.add_argument("--carpeta", type=Path, default=RESULTADOS)
     a = p.parse_args()
     archivo = a.carpeta / f"{a.nombre}_reglas.csv"

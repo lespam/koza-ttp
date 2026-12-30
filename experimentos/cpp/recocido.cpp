@@ -200,8 +200,17 @@ private:
 };
 
 // ---------------------------------------------------------------------------
-// Regla de aceptación: temperatura(avance, aceptados)
+// Regla de aceptación: temperatura(datos de la corrida)
 // ---------------------------------------------------------------------------
+// Lo que puede ver un árbol:
+// - avance: de 0 (inicio) a 1 (fin de la corrida);
+// - aceptados: fracción reciente de cambios aceptados;
+// - sin_mejorar: parte de la corrida que ha pasado desde el último mejor calendario;
+// - lejos_del_mejor: cuánto cuesta de más el calendario actual que el mejor;
+// - exito_*: fracción reciente de aceptados de cada movimiento.
+const std::vector<std::string> TERMINALES_REGLA = {"avance", "aceptados", "sin_mejorar", "lejos_del_mejor",
+                                                   "exito_kempe", "exito_turnos", "exito_sede", "exito_equipos"};
+
 class Regla {
 public:
     explicit Regla(const std::string& texto) {
@@ -214,17 +223,17 @@ public:
         } else if (tipo == "fija") {
             s >> t0;
         } else if (tipo == "arbol") {
-            programa = Programa(s, {"avance", "aceptados"});
+            programa = Programa(s, TERMINALES_REGLA);
             es_arbol = true;
         }
         if (!es_arbol && (!s || (tipo != "geometrica" && tipo != "fija")))
             throw std::runtime_error("regla desconocida: " + texto);
     }
 
-    double operator()(double avance, double aceptados) const {
-        if (!es_arbol) return log_razon == 0 ? t0 : t0 * std::exp(log_razon * avance);
-        const double terminales[] = {avance, aceptados};
-        return programa(terminales);
+    // Los datos van en el orden de ``TERMINALES_REGLA``. El primero es el avance.
+    double operator()(const double* datos) const {
+        if (!es_arbol) return log_razon == 0 ? t0 : t0 * std::exp(log_razon * datos[0]);
+        return programa(datos);
     }
 
 private:
@@ -285,7 +294,7 @@ public:
         for (std::size_t k = 0; k < eleccion.nodos.size(); k++) usa_lejos[k] = eleccion.nodos[k].usa(LEJOS);
         double actual = costo_total(), mejor = actual, aceptados = 0.5;
         r.mejor = cal;
-        long long siguiente_punto = 0;
+        long long siguiente_punto = 0, ultima_mejora = 0;
         int puntos = 0;
         for (long long paso = 0; paso < pasos; paso++) {
             while (paso == siguiente_punto && puntos < PUNTOS_CURVA) {
@@ -293,7 +302,9 @@ public:
                 siguiente_punto = pasos * ++puntos / PUNTOS_CURVA;
             }
             const double avance = static_cast<double>(paso) / static_cast<double>(pasos);
-            const double temperatura = regla(avance, aceptados);
+            const double datos[] = {avance, aceptados, static_cast<double>(paso - ultima_mejora) / static_cast<double>(pasos),
+                                    std::max(0.0, actual - mejor), exito[KEMPE], exito[TURNOS], exito[SEDE], exito[EQUIPOS]};
+            const double temperatura = regla(datos);
             Tipo tipo;
             if (eleccion.nodos.empty()) {
                 tipo = elegir_tipo(eleccion.reparto);
@@ -318,6 +329,7 @@ public:
             if (actual < mejor - 1e-6) {
                 r.conteo[tipo].mejoras++;
                 mejor = actual;
+                ultima_mejora = paso;
                 r.mejor = cal;
             }
         }

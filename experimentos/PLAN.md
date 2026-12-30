@@ -207,8 +207,10 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H12 | Esa PG no le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos | E7 |
 | H13 | Heredar el calendario ayuda | Sin heredarlo, la PG cuesta más de 1 % más | E7 |
 | H14 | La ADF de los turnos ayuda | Sin ella, la PG cuesta más de 1 % más | E7 |
+| H15 | Con más datos, la PG de temperatura tampoco le gana al azar | El azar cuesta menos de 1 % más | E10 |
+| H16 | Ver más datos no ayuda a la PG de temperatura | Sin ellos, cuesta menos de 1 % más | E10 |
 
-Las demás comparaciones no tienen predicción. Se reportan igual.
+Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10.
 
 ### E6. Cada nodo del recocido es su propia ADF
 
@@ -262,6 +264,27 @@ Después se pregunta si esos tres datos distinguen los cambios que mejoran. El m
 
 Es una medición, sin hipótesis. Se agregó el 30 de diciembre, cuando E7 ya corría. Repite corridas de E3 (semillas 1001 a 1005 en los 5 calendarios) y anota en cada generación cuántas recetas son distintas entre sí (genotipo), cuántos costos distintos dan (fenotipo), cuántas mejoran el calendario y cuántos movimientos gasta cada una. Sirve para explicar por qué las recetas al azar ganaron en E3.
 
+### E10. Terminales nuevos para la regla de temperatura
+
+Les pidió explorar la configuración de la PG. Esta es la primera prueba. En E3, la regla de temperatura solo ve dos datos: `avance` y `aceptados`. ¿Empata con el azar porque ve muy poco?
+
+| Terminal nueva | Qué dice |
+| --- | --- |
+| `sin_mejorar` | Qué parte de la corrida ha pasado desde el último mejor calendario |
+| `lejos_del_mejor` | Cuántas millas cuesta de más el calendario actual que el mejor |
+| `exito_kempe`, `exito_turnos`, `exito_sede`, `exito_equipos` | Qué fracción reciente de cada movimiento se aceptó |
+
+| Método | Qué hace |
+| --- | --- |
+| `pg_mas_datos` | La evolución de E3, con los ocho datos |
+| `arboles_al_azar_mas_datos` | El mejor de N árboles al azar, con los ocho datos |
+| `ajuste_mas_datos` | El mejor de N juegos de cuatro números en una fórmula escrita a mano: T = T0 · (T1 / T0)^avance · e^(sube · sin_mejorar − baja · lejos_del_mejor) |
+
+- **Esfuerzo:** el de E3. El entrenamiento 101 mide tantas reglas como el 101 de E3, con los mismos calendarios de práctica y un millón de pasos. Lo mismo con los demás (de 205 a 242 reglas).
+- **Repeticiones:** 40 entrenamientos (101 a 140).
+- **Prueba:** la de E3. Son los 7 torneos con los calendarios 4001 a 4010. Deciden DIV5, MLB2016, MLB2019 y MLB2023, porque nadie practicó en ellos.
+- **La fórmula** la propuso Claude. Los rangos de `sube` (0.1 a 1,000) y `baja` (0.000001 a 0.003) van de un efecto casi nulo a uno muy fuerte, con los valores medidos en el calendario 8001.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -289,6 +312,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 
 **E9.** Una semilla (9001) en DIV2, con 200,000 movimientos. Después de la primera generación, las 16 recetas casi siempre eran distintas, pero daban entre 1 y 7 resultados distintos.
 
-**La fórmula escrita a mano.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
+**E10.** No hay prueba corta de los costos. Solo se comprobó que el programa corre, con dos entrenamientos de 100,000 pasos que no se usan. La predicción sale de E2 y E3: con la escala correcta, la forma de la regla de temperatura cambia poco el costo.
+
+**La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 
 **Versión del programa.** Para E6 y E8, `recocido.cpp` se hizo cerca de dos veces más rápido. Da los mismos resultados que antes, número por número. Los tiempos de E2 y de la comprobación A son de la versión anterior (commit `8f43fe5`).
