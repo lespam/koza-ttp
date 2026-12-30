@@ -62,7 +62,8 @@ RECETAS_E7 = (
     ("Evolucionar, sin heredar el calendario", "recetas_al_azar_desde_el_inicio", "pg_desde_el_inicio"),
 )
 OTRAS_E7 = (("Evolucionar, con una ADF compartida (E3)", "recetas_al_azar", "pg"),
-            ("Heredar el calendario, sin evolucionar", "recetas_al_azar_desde_el_inicio", "recetas_al_azar"))
+            ("Heredar el calendario, sin evolucionar", "recetas_al_azar_desde_el_inicio", "recetas_al_azar"),
+            ("Heredar la receta y el calendario", "recetas_al_azar_desde_el_inicio", "pg"))
 PIEZAS_E10 = (
     ("Evolucionar, con más datos", "arboles_al_azar_mas_datos", "pg_mas_datos"),
     ("Los datos nuevos, en la PG", "pg", "pg_mas_datos"),
