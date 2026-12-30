@@ -369,7 +369,8 @@ class AnalisisTests(SimpleTestCase):
         self.assertAlmostEqual(analisis_adf.calificacion(programa.split(","), datos), 0.5 * math.exp(-0.4))
         self.assertEqual([analisis_adf.respuesta(programa, d) for d in ("series", "exito", "lejos")],
                          ["baja", "baja", "igual"])
-        self.assertEqual(analisis_adf.respuesta("lejos,series,resta", "lejos"), "sube")
+        self.assertEqual(analisis_adf.respuesta("lejos,series,entre", "lejos"), "sube")
+        self.assertEqual(analisis_adf.respuesta("lejos,series,resta", "lejos"), "igual")  # negativa: cuenta como cero
 
     def test_encuentra_el_efecto(self):
         for efecto, esperado in ((1.05, "ayuda"), (1.002, "no ayuda"), (0.95, "no ayuda"), (1.0101, "sin conclusión")):
