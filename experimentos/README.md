@@ -20,7 +20,12 @@ Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RE
 1. **Dos piezas dan casi toda la mejora.** Sin los movimientos que cambian quién juega contra quién en un turno, el costo sube 24.9 %. Sin aceptar cambios que empeoran, sube 22.4 %.
 2. **Uno solo de esos movimientos da casi toda la mejora.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
 3. **La PG no superó al azar** en ninguno de los tres niveles: el calendario, la receta de movimientos y la regla de temperatura.
-4. **Las cadenas de Kempe valen menos con el mismo tiempo.** Si todas las variantes reciben el mismo tiempo en lugar de los mismos pasos, quitarlas cuesta 0.7 %. Esta comprobación no estaba en el plan ([resultados/EXTRA.md](resultados/EXTRA.md)).
+4. **Las cadenas de Kempe valen menos con el mismo tiempo.** Si todas las variantes reciben el mismo tiempo en lugar de los mismos pasos, quitarlas cuesta 0.7 %.
+5. **Con 10 veces más pasos, las dos piezas más importantes son las mismas.** Cuestan 26.9 y 27.1 %. Las cadenas de Kempe cuestan 1.0 %, y con 5 repeticiones no alcanza para concluir.
+
+Las comprobaciones 4 y 5 no estaban en el plan. Se reportan aparte, en [resultados/EXTRA.md](resultados/EXTRA.md).
+
+La mejor solución de cada torneo está en [mejores/](mejores/). En los cuatro torneos de Moody viajan entre 6 y 15 % menos que las publicadas y quedan entre 7 y 16 % arriba de la cota inferior.
 
 ## Qué necesitas
 
@@ -56,7 +61,7 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E3, probar la temperatura | `python -m experimentos.e3_temperatura probar` | 20 min |
 | E3, entrenar con 10 veces más evaluaciones | `python -m experimentos.e3_temperatura entrenar --nombre e3_temperatura_larga --entrenamientos 201 215 --poblacion 100 --generaciones 24 --pasos 100000` | 40 min |
 | E3, probar esas reglas | `python -m experimentos.e3_temperatura probar --nombre e3_temperatura_larga` | 1 min |
-| Comprobaciones extra, corridas | `python -m experimentos.extras correr` | 3 h |
+| Comprobaciones extra, corridas | `python -m experimentos.extras correr` | 3.5 h |
 | Comprobaciones extra, tablas | `python -m experimentos.extras tablas` | 2 s |
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
