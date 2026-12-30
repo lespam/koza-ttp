@@ -167,3 +167,13 @@ Les aprobó el plan el 30 de diciembre de 2026 a la 01:48 UTC. Estos dos cambios
 
 1. **Un revisor aparte mide cada solución.** Ya era una regla de la evaluación aprobada, pero solo se aplicaba en las pruebas. Si la medida no coincide con la del algoritmo, la corrida se detiene.
 2. **Un error en las recetas.** Los torneos fijan cuántas series juega cada pareja en cada sede. El revisor mostró que el recocido de `motor_turnos.py` no respetaba ese número: falló en 6 de 6 soluciones de prueba. También fallaron 2 de 6 de los movimientos al azar, y ninguna de las 12 de la PG y de las recetas al azar. Ahora los cuatro métodos lo respetan en DIV2, DIV4, DIV5 y MLB 2023. El modelo de MLB 2023 del sitio no tiene esa regla y sigue igual.
+
+## 11. Comprobación agregada después de ver resultados
+
+Se agregó el 30 de diciembre de 2026, con E1 y E2 terminados y antes de correrla. No cambia ninguna conclusión del plan y se reporta aparte.
+
+**Mismo tiempo en lugar de los mismos pasos** (`extra_mismo_tiempo.py`).
+
+- **Razón:** en E2, un paso sin cadenas de Kempe tardó 26 % menos que uno del algoritmo completo. Con los mismos pasos, esa variante usa menos tiempo.
+- **Qué se hace:** cada una de las cuatro variantes sin un movimiento recibe los pasos que caben en el tiempo del algoritmo completo. Usa los mismos 30 calendarios iniciales y el mismo tipo de intervalo que E2.
+- **Qué esperamos:** una cuenta con los datos de 1 y 20 millones de pasos indica que el efecto de Kempe bajaría de 1.6 % a cerca de 0.5 %. Los otros tres cambiarían menos de 0.4 puntos.

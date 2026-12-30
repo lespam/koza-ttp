@@ -87,8 +87,8 @@ def dibujar(datos: dict, idioma: str, rutas: list) -> None:
     textos = TEXTOS[idioma]
     numero = (lambda x: f"{x:+.1f}".replace("-", "−"))
     plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "pdf.fonttype": 42, "axes.linewidth": 0.6})
-    figura = plt.figure(figsize=(ANCHO, 4.1))
-    eje = figura.add_axes((0.365, 0.1, 0.355, 0.83))  # izquierda: nombres; derecha: números
+    figura = plt.figure(figsize=(ANCHO, 3.5))
+    eje = figura.add_axes((0.365, 0.115, 0.355, 0.81))  # izquierda: nombres; derecha: números
     al_margen = {"textcoords": "offset points", "va": "center_baseline"}
     y, marcas = 0.0, []
     for grupo in ("Movimientos", "Aceptación", "Evolución"):

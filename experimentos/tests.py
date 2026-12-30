@@ -21,7 +21,8 @@ try:
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, figuras, rapido
+from experimentos import (analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, extra_mismo_tiempo, figuras,
+                          rapido)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, como_solucion,
                                   comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -200,6 +201,13 @@ class AnalisisTests(SimpleTestCase):
                  for t in e2_piezas.TORNEOS_AJUSTE for regla in e2_piezas.OPCIONES[e2_piezas.AJUSTADA]]
         with mock.patch.object(e2_piezas, "leer_filas", return_value=filas):
             self.assertEqual(e2_piezas.reglas_elegidas("x"), {"completo": "geometrica 600 100"})
+
+    def test_pasos_en_el_mismo_tiempo(self):
+        """Una variante que tarda la mitad por paso recibe el doble de pasos."""
+        filas = [dict(variante=v, torneo="DIV1", segundos=s) for v, tiempos in
+                 {"completo": (2, 4), "sin_kempe": (1, 2), "sin_sede": (5, 5)}.items() for s in tiempos]
+        self.assertEqual(extra_mismo_tiempo.pasos_en_el_mismo_tiempo(filas),
+                         {("sin_kempe", "DIV1"): 40_000_000, ("sin_sede", "DIV1"): 12_000_000})
 
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
