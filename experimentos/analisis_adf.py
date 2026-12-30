@@ -10,7 +10,8 @@ los mismos calendarios, contra un margen de 1 %.
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+import itertools
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
@@ -20,6 +21,7 @@ from experimentos.e6_nodos import PRACTICA
 from experimentos.e8_cambios import TRAMOS
 from experimentos.rapido import CASTIGO, MOVIMIENTOS, leer_filas
 from experimentos.torneos import KM_POR_MILLA, TORNEOS
+from programa_genetico.motor_turnos_nodos import MOVIMIENTO
 
 # Torneos grandes en los que los programas de E6 no practicaron.
 DECIDEN_E6 = tuple(t for t in ("DIV5", "MLB2016", "MLB2019", "MLB2023") if t not in PRACTICA)
@@ -83,6 +85,48 @@ def por_entrenamiento(filas) -> list:
     return datos
 
 
+# Valores bajo, medio y alto de cada dato que ve un nodo.
+VALORES = {"avance": (0.1, 0.5, 0.9), "exito": (0.01, 0.05, 0.2), "separacion": (0.05, 0.3, 0.7),
+           "lejos": (0.3, 1, 2), "series": (2, 6, 20)}
+
+
+def calificacion(piezas: list, datos: dict) -> float:
+    """Lo que un programa califica. El recocido toma como cero las negativas."""
+    pila = []
+    for x in piezas:
+        if x in MOVIMIENTO.mapping and x not in datos:
+            n = MOVIMIENTO.mapping[x].arity
+            pila[-n:] = [MOVIMIENTO.context[x](*pila[-n:])]
+        else:
+            pila.append(datos[x] if x in datos else float(x))
+    return max(0.0, pila[0])
+
+
+def respuesta(programa: str, dato: str) -> str:
+    """Qué hace la calificación cuando ``dato`` pasa de su valor bajo al alto."""
+    piezas, otros = programa.split(","), [d for d in VALORES if d != dato]
+    cambios = []
+    for combinacion in itertools.product(*(VALORES[d] for d in otros)):
+        bajo, alto = (calificacion(piezas, {**dict(zip(otros, combinacion)), dato: VALORES[dato][k]}) for k in (0, 2))
+        cambios.append((alto > bajo + 1e-9) - (alto < bajo - 1e-9))
+    if not any(cambios):
+        return "igual"
+    return "sube" if cambios.count(-1) <= len(cambios) / 10 else "baja" if cambios.count(1) <= len(cambios) / 10 else "depende"
+
+
+def que_aprendieron(reglas: list, metodo: str) -> str:
+    """Cuántos programas ganadores suben o bajan la calificación con cada dato."""
+    programas = [f["movimientos"].split(";") for f in reglas if f["metodo"] == metodo]
+    filas = []
+    for dato in VALORES:
+        fila = [f"`{dato}`"]
+        for k in range(len(MOVIMIENTOS)):
+            c = Counter(respuesta(p[k], dato) for p in programas)
+            fila.append(f"baja en {c['baja']}, sube en {c['sube']}")
+        filas.append(fila)
+    return tabla(["Si aumenta", *(m.upper() for m in MOVIMIENTOS)], filas)
+
+
 def e6(carpeta: Path) -> str:
     todas, partes = leer_filas(carpeta / "e6_nodos.csv"), []
     for pasos in sorted({int(f["pasos"]) for f in todas}):
@@ -99,6 +143,11 @@ def e6(carpeta: Path) -> str:
                    "Comparaciones secundarias:\n\n" + comparar(costos, OTRAS_E6, DECIDEN_E6, torneos, 1),
                    "Tiempo contra el algoritmo de E2, con los mismos pasos:\n\n" + tabla(
                        ["Método", "Tiempo"], [[f"`{m}`", f"{sum(s) / len(s) / base:.2f}"] for m, s in segundos.items()])]
+    reglas = leer_filas(carpeta / "e6_nodos_reglas.csv")
+    for metodo in ("una_por_nodo", "azar") if todas and reglas else ():
+        n = sum(f["metodo"] == metodo for f in reglas)
+        partes.append(f"Qué hace la calificación en los {n} programas de `{metodo}` (en los demás no cambia, o depende "
+                      f"de los otros datos):\n\n" + que_aprendieron(reglas, metodo))
     return "\n\n".join(partes)
 
 

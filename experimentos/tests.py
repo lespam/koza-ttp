@@ -6,6 +6,7 @@ rápido necesitan además un compilador de C++. Sin ellos, se saltan.
 
 import csv
 import itertools
+import math
 import random
 import tempfile
 import unittest
@@ -360,6 +361,15 @@ class AnalisisTests(SimpleTestCase):
                 inicio = rng.gauss(1, 0.05)  # lo comparten los dos métodos
                 datos += [("con", r, t, base * inicio), ("sin", r, t, base * inicio * efecto * rng.gauss(1, ruido))]
         return analisis.agrupar(datos)
+
+    def test_que_aprendio_un_nodo(self):
+        """La calificación se calcula como en el algoritmo y se sabe con qué datos sube o baja."""
+        programa = rapido.nodos_de_arboles(["por(0.5, decae(por(series, exito)))"])
+        datos = dict(avance=0.5, exito=0.1, separacion=0.2, lejos=1, series=4)
+        self.assertAlmostEqual(analisis_adf.calificacion(programa.split(","), datos), 0.5 * math.exp(-0.4))
+        self.assertEqual([analisis_adf.respuesta(programa, d) for d in ("series", "exito", "lejos")],
+                         ["baja", "baja", "igual"])
+        self.assertEqual(analisis_adf.respuesta("lejos,series,resta", "lejos"), "sube")
 
     def test_encuentra_el_efecto(self):
         for efecto, esperado in ((1.05, "ayuda"), (1.002, "no ayuda"), (0.95, "no ayuda"), (1.0101, "sin conclusión")):
