@@ -168,12 +168,18 @@ Les aprobó el plan el 30 de diciembre de 2026 a la 01:48 UTC. Estos dos cambios
 1. **Un revisor aparte mide cada solución.** Ya era una regla de la evaluación aprobada, pero solo se aplicaba en las pruebas. Si la medida no coincide con la del algoritmo, la corrida se detiene.
 2. **Un error en las recetas.** Los torneos fijan cuántas series juega cada pareja en cada sede. El revisor mostró que el recocido de `motor_turnos.py` no respetaba ese número: falló en 6 de 6 soluciones de prueba. También fallaron 2 de 6 de los movimientos al azar, y ninguna de las 12 de la PG y de las recetas al azar. Ahora los cuatro métodos lo respetan en DIV2, DIV4, DIV5 y MLB 2023. El modelo de MLB 2023 del sitio no tiene esa regla y sigue igual.
 
-## 11. Comprobación agregada después de ver resultados
+## 11. Comprobaciones agregadas después de ver resultados
 
-Se agregó el 30 de diciembre de 2026, con E1 y E2 terminados y antes de correrla. No cambia ninguna conclusión del plan y se reporta aparte.
+Se agregaron el 30 de diciembre de 2026, con E1 y E2 terminados y antes de correrlas. No cambian ninguna conclusión del plan y se reportan aparte.
 
-**Mismo tiempo en lugar de los mismos pasos** (`extra_mismo_tiempo.py`).
+**A. Mismo tiempo en lugar de los mismos pasos** (`extra_mismo_tiempo.py`).
 
 - **Razón:** en E2, un paso sin cadenas de Kempe tardó 26 % menos que uno del algoritmo completo. Con los mismos pasos, esa variante usa menos tiempo.
 - **Qué se hace:** cada una de las cuatro variantes sin un movimiento recibe los pasos que caben en el tiempo del algoritmo completo. Usa los mismos 30 calendarios iniciales y el mismo tipo de intervalo que E2.
 - **Qué esperamos:** una cuenta con los datos de 1 y 20 millones de pasos indica que el efecto de Kempe bajaría de 1.6 % a cerca de 0.5 %. Los otros tres cambiarían menos de 0.4 puntos.
+
+**B. Diez veces más pasos** (`e2_piezas.py correr --pasos 200000000 --inicios 1001 1005`).
+
+- **Razón:** se calculó una cota inferior del viaje (`cota.py`). Con 20 millones de pasos, el promedio del algoritmo completo queda entre 11 y 28 % arriba de ella. Una corrida de prueba por torneo, con 200 millones de pasos y el calendario inicial 9001, bajó ese promedio entre 1 y 5 %. Los torneos de 30 equipos todavía mejoran con más pasos.
+- **Qué se hace:** las 10 variantes de E2 con 200 millones de pasos, en los 7 torneos y con 5 calendarios iniciales (1001 a 1005).
+- **Qué esperamos:** las dos piezas más importantes siguen siendo las mismas. Con 5 repeticiones, los intervalos no alcanzan para decidir sobre las piezas de menos de 2 %.

@@ -48,6 +48,7 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E3, entrenar con 10 veces más evaluaciones | `python -m experimentos.e3_temperatura entrenar --nombre e3_temperatura_larga --entrenamientos 201 215 --poblacion 100 --generaciones 24 --pasos 100000` | 40 min |
 | E3, probar esas reglas | `python -m experimentos.e3_temperatura probar --nombre e3_temperatura_larga` | 1 min |
 | Comprobación extra con el mismo tiempo | `python -m experimentos.extra_mismo_tiempo medir`, luego `correr` y `tabla` | 45 min |
+| Comprobación extra con 200 millones de pasos | `python -m experimentos.e2_piezas correr --pasos 200000000 --inicios 1001 1005` | 140 min |
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
