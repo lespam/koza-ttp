@@ -9,9 +9,11 @@ import itertools
 import random
 import tempfile
 import unittest
+from functools import lru_cache
 from pathlib import Path
 from statistics import mean
 from unittest import mock
+from xml.etree import ElementTree
 
 from django.test import SimpleTestCase
 
@@ -58,6 +60,19 @@ class SolucionesTests(SimpleTestCase):
             self.assertEqual(problemas, [], nombre)
             self.assertTrue(cotas[nombre] < millas < referencia, f"{nombre}: {millas}")
 
+    def test_formato_de_robinx(self):
+        """El XML, leído de vuelta, es la misma solución y dice el mismo viaje."""
+        for nombre in PUBLICADO:
+            raiz = ElementTree.fromstring(soluciones.solucion_en_robinx(nombre).encode())
+            torneo = leer_torneo(nombre)
+            leida = como_solucion(torneo, [(int(s.get("home")), int(s.get("away")), int(s.get("slot")))
+                                           for s in raiz.iter("ScheduledMatch")])
+            self.assertEqual(leida, leer_solucion(soluciones.MEJORES / f"{nombre}.csv"))
+            millas = float(raiz.find("MetaData/ObjectiveValue").get("objective"))
+            self.assertEqual(millas, soluciones.medir(nombre)[0])
+            minimo = ElementTree.fromstring(soluciones.cota_en_robinx(nombre).encode())
+            self.assertLess(float(minimo.findtext("LowerBound/Objective")), millas)
+
 
 class CotaTests(SimpleTestCase):
     def test_contra_todas_las_giras_posibles(self):
@@ -81,8 +96,32 @@ class CotaTests(SimpleTestCase):
             millas += distancia[a][0] + distancia[0][b] if por_casa else distancia[a][b]
         return millas
 
-    def test_menor_que_la_solucion_publicada(self):
-        self.assertLess(cota.cota(leer_torneo("DIV1")), PUBLICADO["DIV1"])
+    def test_contra_programacion_dinamica(self):
+        """Otro método exacto obtiene la misma cota: elige la mejor gira que incluye la primera sede pendiente."""
+        for nombre in ("DIV1", "DIV2"):
+            torneo = leer_torneo(nombre)
+            minimo = sum(self.por_dinamica(torneo, equipo) for equipo in range(torneo.equipos))
+            self.assertAlmostEqual(cota.cota(torneo), minimo, places=2)
+
+    def por_dinamica(self, torneo, casa):
+        sedes = [j for j in range(torneo.equipos) if torneo.en_casa[j][casa]]
+
+        @lru_cache(None)
+        def gira(paradas):  # millas de la mejor gira con esas paradas, sin repetir rival en series seguidas
+            rutas = [(casa, *orden, casa) for orden in itertools.permutations(paradas)
+                     if all(a != b for a, b in itertools.pairwise(orden))]
+            return min((sum(torneo.distancia[a][b] for a, b in itertools.pairwise(ruta)) for ruta in rutas),
+                       default=float("inf"))
+
+        @lru_cache(None)
+        def minimo(faltan):
+            pendientes = [j for j, veces in zip(sedes, faltan) for _ in range(veces)]
+            if not pendientes:
+                return 0.0
+            grupos = {(pendientes[0], *otras) for k in range(3) for otras in itertools.combinations(pendientes[1:], k)}
+            return min(gira(g) + minimo(tuple(veces - g.count(j) for j, veces in zip(sedes, faltan))) for g in grupos)
+
+        return minimo(tuple(torneo.en_casa[j][casa] for j in sedes))
 
 
 @unittest.skipUnless(rapido.compilador(), "Falta un compilador de C++")

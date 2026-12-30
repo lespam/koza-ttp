@@ -61,6 +61,7 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
+| Mejores soluciones, con el formato de RobinX | `python -m experimentos.soluciones robinx <carpeta>` | 1 s |
 
 Si un paso se corta, repite el mismo comando: continúa donde se quedó. Cada corrida es un renglón de un CSV en `resultados/`.
 
@@ -81,5 +82,5 @@ Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las 
 - `analisis.py` lee los CSV y escribe las tablas. `figuras.py` dibuja los mismos números.
 - `cota.py` calcula lo mínimo que viajaría cada equipo si estuviera solo. Ningún calendario puede bajar de esa suma.
 - `extras.py` tiene tres comprobaciones agregadas después de los resultados de E2 (sección 11 del plan).
-- `soluciones.py` mide otra vez las mejores soluciones, guardadas en `mejores/`.
+- `soluciones.py` mide otra vez las mejores soluciones, guardadas en `mejores/`. También las escribe, con sus cotas inferiores, en el formato del repositorio [RobinX](https://robinxval.ugent.be/RobinX/).
 - `tests.py` compara el programa rápido con el revisor, las fórmulas de E1 con el cruce real de la tesis y el análisis con datos inventados.

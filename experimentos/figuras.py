@@ -23,7 +23,7 @@ from experimentos.analisis import GRANDES, MARGEN, NUEVOS, agrupar, conclusion, 
 from experimentos.rapido import CASTIGO, leer_filas
 from experimentos.torneos import KM_POR_MILLA
 
-ANCHO = 4.8  # pulgadas: el ancho del texto en la plantilla de MISTA (LNCS)
+ANCHO, ALTO = 4.8, 3.05  # pulgadas. El ancho es el del texto en la plantilla de MISTA (LNCS)
 TINTA, SUAVE, GRIS, AZUL = "#191919", "#666666", "#b5b5b5", "#2370cd"
 TEXTOS = {
     "es": {
@@ -46,7 +46,7 @@ TEXTOS = {
             "sin_kempe_ni_equipos": "Both of the above", "sin_turnos": "Round swap", "sin_sede": "Home-away swap"}),
         "Aceptación": ("Acceptance rule", {
             "solo_si_no_empeora": "Accepting worse schedules", "temperatura_fija": "Cooling",
-            "enfriamiento_original": "Tuning (vs. original cooling)",
+            "enfriamiento_original": "Tuning (vs. earlier cooling)",
             "regla_pg_del_repositorio": "Tuning (vs. earlier GP rule)"}),
         "Evolución": ("Evolution", {
             "calendarios": "Evolving schedules", "recetas": "Evolving move recipes",
@@ -87,10 +87,11 @@ def dibujar(datos: dict, idioma: str, rutas: list) -> None:
     textos = TEXTOS[idioma]
     numero = (lambda x: f"{x:+.1f}".replace("-", "−"))
     plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "pdf.fonttype": 42, "axes.linewidth": 0.6})
-    figura = plt.figure(figsize=(ANCHO, 3.35))
-    eje = figura.add_axes((0.365, 0.115, 0.355, 0.81))  # izquierda: nombres; derecha: números
+    figura = plt.figure(figsize=(ANCHO, ALTO))
+    abajo, arriba = 0.385 / ALTO, 0.25 / ALTO  # espacio para el eje y para la leyenda
+    eje = figura.add_axes((0.365, abajo, 0.355, 1 - abajo - arriba))  # izquierda: nombres; derecha: números
     al_margen = {"textcoords": "offset points", "va": "center_baseline"}
-    y, marcas = 0.0, []
+    y, marcas, vistos = 0.0, [], set()
     for grupo in ("Movimientos", "Aceptación", "Evolución"):
         titulo, nombres = textos[grupo]
         eje.annotate(titulo, (0, y), xycoords=("figure fraction", "data"), xytext=(2, 0), **al_margen,
@@ -99,6 +100,7 @@ def dibujar(datos: dict, idioma: str, rutas: list) -> None:
             y -= 1
             media, bajo, alto, torneos = datos["e2" if grupo != "Evolución" else grupo][clave]
             resultado = conclusion(bajo, alto)
+            vistos.add(resultado)
             color = AZUL if resultado == "ayuda" else SUAVE
             eje.scatter(torneos, [y - 0.33] * len(torneos), s=6, color=GRIS, linewidths=0, zorder=2)
             eje.plot([bajo, alto], [y, y], color=color, linewidth=1.5, solid_capstyle="round", zorder=3)
@@ -121,11 +123,10 @@ def dibujar(datos: dict, idioma: str, rutas: list) -> None:
     for lado in ("top", "right", "left"):
         eje.spines[lado].set_visible(False)
     eje.spines["bottom"].set_color(SUAVE)
-    leyenda = [eje.scatter([], [], s=26, color=AZUL, label=textos["ayuda"]),
-               eje.scatter([], [], s=26, color=SUAVE, label=textos["no ayuda"]),
-               eje.scatter([], [], s=26, facecolors="white", edgecolors=SUAVE, linewidths=1.2,
-                           label=textos["sin conclusión"]),
-               eje.scatter([], [], s=6, color=GRIS, label=textos["torneo"])]
+    estilos = {"ayuda": {"color": AZUL}, "no ayuda": {"color": SUAVE},
+               "sin conclusión": {"facecolors": "white", "edgecolors": SUAVE, "linewidths": 1.2}}
+    leyenda = [eje.scatter([], [], s=26, label=textos[r], **estilo) for r, estilo in estilos.items() if r in vistos]
+    leyenda.append(eje.scatter([], [], s=6, color=GRIS, label=textos["torneo"]))
     figura.legend(handles=leyenda, loc="upper center", ncols=4, frameon=False, handletextpad=0.2, columnspacing=1.2,
                   borderaxespad=0, bbox_to_anchor=(0.5, 1))
     for ruta in rutas:
