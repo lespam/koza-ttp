@@ -52,7 +52,7 @@ TEXTOS = {
             "calendarios": "Evolving schedules", "recetas": "Evolving move recipes",
             "temperatura": "Evolving the temperature rule"}),
         "eje": "Increase in cost without the component (%)", "margen": "1% margin",
-        "ayuda": "helps", "no ayuda": "does not help", "sin conclusión": "inconclusive", "torneo": "one tournament"},
+        "ayuda": "helps", "no ayuda": "does not help", "sin conclusión": "inconclusive", "torneo": "one instance"},
 }
 
 
@@ -87,7 +87,7 @@ def dibujar(datos: dict, idioma: str, rutas: list) -> None:
     textos = TEXTOS[idioma]
     numero = (lambda x: f"{x:+.1f}".replace("-", "−"))
     plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "pdf.fonttype": 42, "axes.linewidth": 0.6})
-    figura = plt.figure(figsize=(ANCHO, 3.5))
+    figura = plt.figure(figsize=(ANCHO, 3.35))
     eje = figura.add_axes((0.365, 0.115, 0.355, 0.81))  # izquierda: nombres; derecha: números
     al_margen = {"textcoords": "offset points", "va": "center_baseline"}
     y, marcas = 0.0, []
