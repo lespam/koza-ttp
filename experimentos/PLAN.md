@@ -180,6 +180,6 @@ Se agregaron el 30 de diciembre de 2026, con E1 y E2 terminados y antes de corre
 
 **B. Diez veces más pasos** (`e2_piezas.py correr --pasos 200000000 --inicios 1001 1005`).
 
-- **Razón:** se calculó una cota inferior del viaje (`cota.py`). Con 20 millones de pasos, el promedio del algoritmo completo queda entre 11 y 28 % arriba de ella. Una corrida de prueba por torneo, con 200 millones de pasos y el calendario inicial 9001, bajó ese promedio entre 1 y 5 %. Los torneos de 30 equipos todavía mejoran con más pasos.
+- **Razón:** se calculó una cota inferior del viaje (`cota.py`). Con 20 millones de pasos, el promedio del algoritmo completo queda entre 11 y 28 % arriba de ella. Una corrida de prueba en cinco torneos, con 200 millones de pasos y el calendario inicial 9001, quedó entre 1 y 5 % abajo de ese promedio. Los torneos de 30 equipos todavía mejoran con más pasos.
 - **Qué se hace:** las 10 variantes de E2 con 200 millones de pasos, en los 7 torneos y con 5 calendarios iniciales (1001 a 1005).
 - **Qué esperamos:** las dos piezas más importantes siguen siendo las mismas. Con 5 repeticiones, los intervalos no alcanzan para decidir sobre las piezas de menos de 2 %.
