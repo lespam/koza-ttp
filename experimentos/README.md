@@ -13,6 +13,14 @@ Los experimentos usan los algoritmos del repositorio. No cambian el sitio.
 
 En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la regla para decidir están en [PLAN.md](PLAN.md), escrito antes de los resultados finales.
 
+## Resultados
+
+Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RESUMEN.md](resultados/RESUMEN.md).
+
+1. **Dos piezas dan casi toda la mejora.** Sin los movimientos que cambian quién juega contra quién en un turno, el costo sube 24.9 %. Sin aceptar cambios que empeoran, sube 22.4 %.
+2. **Basta uno de esos movimientos.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
+3. **La PG no superó al azar** en ninguno de los tres niveles: el calendario, la receta de movimientos y la regla de temperatura.
+
 ## Qué necesitas
 
 1. Python 3.10 o más nuevo, con los paquetes del repositorio y los de esta carpeta:
