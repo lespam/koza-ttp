@@ -1,0 +1,199 @@
+"""Pruebas de los experimentos.
+
+Necesitan los paquetes de ``experimentos/requisitos.txt``. Las del programa
+rápido necesitan además un compilador de C++. Sin ellos, se saltan.
+"""
+
+import itertools
+import random
+import tempfile
+import unittest
+from pathlib import Path
+from statistics import mean
+from unittest import mock
+
+from django.test import SimpleTestCase
+
+try:
+    import networkx  # noqa: F401
+    import scipy  # noqa: F401
+except ImportError as error:
+    raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
+
+from experimentos import analisis, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, rapido
+from experimentos.torneos import (DATOS, KM_POR_MILLA, PUBLICADO, TORNEOS, calendario_inicial, escribir_entrada,
+                                  leer_solucion, leer_torneo, revisar)
+
+
+def como_solucion(torneo, calendario) -> list:
+    solucion = [[0] * torneo.turnos for _ in range(torneo.equipos)]
+    for local, visita, turno in calendario:
+        solucion[visita][turno] = local + 1
+        solucion[local][turno] = -(visita + 1)
+    return solucion
+
+
+class TorneosTests(SimpleTestCase):
+    def test_soluciones_publicadas(self):
+        """El revisor obtiene el valor publicado por Moody y ninguna regla rota."""
+        for nombre, valor in PUBLICADO.items():
+            solucion = leer_solucion(DATOS / "moody" / f"{nombre}-Solution.txt")
+            self.assertEqual(revisar(leer_torneo(nombre), solucion), (valor, []))
+
+    def test_calendario_inicial(self):
+        """Respeta las series de cada pareja, no tiene choques y depende solo de la semilla."""
+        for nombre in TORNEOS:
+            torneo = leer_torneo(nombre)
+            calendario = calendario_inicial(torneo, 7)
+            self.assertEqual(calendario, calendario_inicial(torneo, 7))
+            _, problemas = revisar(torneo, como_solucion(torneo, calendario))
+            permitidos = ("seguidas", "repite rival")  # el recocido corrige estas dos reglas
+            self.assertTrue(all(any(p in problema for p in permitidos) for problema in problemas), problemas[:3])
+
+
+@unittest.skipUnless(rapido.compilador(), "Falta un compilador de C++")
+class RapidoTests(SimpleTestCase):
+    def setUp(self):
+        temporal = tempfile.TemporaryDirectory()
+        self.addCleanup(temporal.cleanup)
+        self.carpeta = Path(temporal.name)
+        parche = mock.patch.object(rapido, "ENTRADAS", self.carpeta)
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def corrida(self, torneo, regla, **opciones):
+        return dict(torneo=rapido.archivo_inicial(torneo, 1), semilla=1, pasos=50_000, castigo=rapido.CASTIGO,
+                    movimientos=e2_piezas.sin(), regla=regla) | opciones
+
+    def test_soluciones_contra_el_revisor(self):
+        reglas = ("geometrica 600 100", "fija 0", "arbol avance aceptados suma 400 por")
+        corridas = [self.corrida(t, regla, salida=self.carpeta / f"{t}_{k}.csv")
+                    for t in ("DIV1", "DIV4", "MLB2023") for k, regla in enumerate(reglas)]
+        for k, r in rapido.correr(corridas):
+            torneo = leer_torneo(("DIV1", "DIV4", "MLB2023")[k // len(reglas)])
+            distancia, problemas = revisar(torneo, leer_solucion(corridas[k]["salida"]))
+            self.assertAlmostEqual(r["distancia"], distancia, places=3)
+            self.assertEqual(r["reglas"], len(problemas))
+
+    def test_misma_semilla_mismo_resultado(self):
+        """También con otro número de hilos. Un árbol constante equivale a la temperatura fija."""
+        self.assertEqual(rapido.regla_de_arbol("por(avance, suma(aceptados, 0.5))"), "arbol avance aceptados 0.5 suma por")
+        corridas = [self.corrida("DIV2", regla) for regla in ("fija 300", "arbol 300", "fija 300")]
+        a, b = ([r["curva"] for _, r in sorted(rapido.correr(corridas, hilos), key=lambda x: x[0])] for hilos in (1, 3))
+        self.assertEqual(a, b)
+        self.assertTrue(a[0] == a[1] == a[2])
+
+    def test_completar_continua_donde_se_quedo(self):
+        ruta = self.carpeta / "r.csv"
+        corridas = [dict(torneo="DIV1", variante=v, inicio=i, pasos=2000, movimientos=e2_piezas.sin(), regla="fija 50")
+                    for v in ("a", "b") for i in (1, 2)]
+        rapido.completar(ruta, corridas[:3])
+        antes = rapido.leer_filas(ruta)
+        rapido.completar(ruta, corridas)
+        self.assertEqual(rapido.leer_filas(ruta)[:3], antes)
+        self.assertEqual(len(rapido.leer_filas(ruta)), 4)
+
+    def test_entrenar_reglas_con_el_mismo_esfuerzo(self):
+        filas = e3_temperatura.entrenar(1, pasos=2000, hilos=4, generaciones=2, poblacion=6)
+        self.assertEqual([f["metodo"] for f in filas], list(e3_temperatura.METODOS))
+        self.assertEqual(len({f["evaluaciones"] for f in filas}), 1)
+        self.assertEqual(filas, e3_temperatura.entrenar(1, pasos=2000, hilos=2, generaciones=2, poblacion=6))
+        pruebas = e3_temperatura.corridas_de_prueba(filas, range(1, 3))
+        self.assertEqual(len(pruebas), (3 + 2) * 2 * len(TORNEOS))
+
+
+class OperadoresTests(SimpleTestCase):
+    """E1: las fórmulas y el conteo rápido contra el cruce real de la tesis."""
+
+    def test_conteo_contra_el_cruce_de_la_tesis(self):
+        from deap import gp
+
+        _, tesis = e1_operadores._preparar()
+        rng = random.Random(5)
+        for n, dias in ((4, 3), (6, 2)):
+            pset = gp.PrimitiveSet("PRUEBA", 0)
+            pset.addPrimitive(lambda *x: x, 4, name="crear_juego")
+            pset.addPrimitive(lambda *x: x, 2, name="obtener_calendario")
+            for equipo in range(n):
+                pset.addTerminal(f"E{equipo}")
+
+            def arbol(parejas):
+                partidos = [("'2024-03-20'", f"E{a}", f"E{b}") for a, b in parejas]
+                return tesis.juegos_str_a_arbol(lambda: partidos, pset)
+
+            independientes = [e1_operadores.calendario_independiente(n, dias, rng) for _ in range(6)]
+            for p1, p2 in [*itertools.pairwise(independientes), (independientes[0],) * 2]:
+                nodos = n * dias - 1  # nodos internos sin la raíz: 2m - 1, con m = n·días/2 juegos
+                validos = 0
+                for cortes in itertools.product(range(nodos), repeat=2):
+                    elecciones = iter((0, *cortes))
+                    with mock.patch.object(tesis.random, "choice", lambda x: x[next(elecciones)]):
+                        hijo, _ = tesis.cruce_un_punto_sesgado(arbol(p1), arbol(p2), termpb=0)
+                    juegan = [e for _, *equipos in e1_operadores.juegos(hijo) for e in equipos]
+                    validos += all(juegan.count(f"E{e}") == dias for e in range(n))
+                self.assertAlmostEqual(e1_operadores.proporcion_exacta(p1, p2, dias), validos / nodos ** 2)
+            self.assertAlmostEqual(validos / nodos ** 2, e1_operadores.prob_padres_iguales(n, dias))
+
+    def test_formula_de_padres_independientes(self):
+        """El promedio de todos los pares posibles es la fórmula."""
+        dias = 3
+        todos = [[(a, b), (c, d)] * dias for a, b, c, d in itertools.permutations(range(4))]
+        proporcion = mean(e1_operadores.proporcion_exacta(p1, p2, dias) for p1 in todos for p2 in todos)
+        self.assertAlmostEqual(proporcion, e1_operadores.prob_padres_independientes(4, dias))
+
+    def test_observar_no_cambia_la_corrida(self):
+        """Lee los mismos juegos que la tesis y el control gasta lo mismo."""
+        fila = e1_operadores.observar(4, 2, 1)
+        self.assertEqual(set(fila), set(e1_operadores.CAMPOS))
+        self.assertGreater(fila["evaluaciones"], 1000)
+        self.assertLessEqual(fila["km_final"], fila["km_generacion_0"])
+        self.assertEqual(fila["mutaciones_validas_con_otra_distancia"], 0)
+
+
+class RecetasTests(SimpleTestCase):
+    def test_mismo_calendario_y_mismo_esfuerzo(self):
+        torneo = leer_torneo("DIV2")
+        distancia, problemas = revisar(torneo, como_solucion(torneo, calendario_inicial(torneo, 3)))
+        reglas, km = e3_recetas.calendario("DIV2", 3).evaluar()
+        self.assertEqual(reglas, len(problemas))
+        self.assertAlmostEqual(km, distancia * KM_POR_MILLA, places=3)
+        for metodo in e3_recetas.METODOS:
+            fila = e3_recetas.una_corrida(("DIV2", metodo, 3, 800))
+            self.assertGreaterEqual(fila["movimientos"], 800)
+            self.assertLess(fila["movimientos"], 800 * 5)
+            self.assertLessEqual(fila["reglas"], reglas)
+
+
+class AnalisisTests(SimpleTestCase):
+    def costos(self, efecto, ruido=0.002, repeticiones=30):
+        """Costos inventados: «sin» cuesta ``efecto`` veces más que «con»."""
+        rng = random.Random(1)
+        datos = []
+        for r in range(repeticiones):
+            for t, base in (("chico", 1e4), ("grande", 1e6)):
+                inicio = rng.gauss(1, 0.05)  # lo comparten los dos métodos
+                datos += [("con", r, t, base * inicio), ("sin", r, t, base * inicio * efecto * rng.gauss(1, ruido))]
+        return analisis.agrupar(datos)
+
+    def test_encuentra_el_efecto(self):
+        for efecto, esperado in ((1.05, "ayuda"), (1.002, "no ayuda"), (0.95, "no ayuda"), (1.0101, "sin conclusión")):
+            d = analisis.diferencias(self.costos(efecto), "sin", "con", ("chico", "grande"))
+            media, bajo, alto = analisis.intervalo(d.values(), 9)
+            self.assertAlmostEqual(media, 100 * (efecto - 1), delta=0.2)
+            self.assertTrue(bajo < media < alto)
+            self.assertEqual(analisis.conclusion(bajo, alto), esperado)
+
+    def test_ignora_repeticiones_incompletas(self):
+        costos = self.costos(1.05)
+        del costos["sin"][4]["grande"]
+        self.assertEqual(len(analisis.diferencias(costos, "sin", "con", ("chico", "grande"))), 29)
+
+    def test_reparto_y_ajuste(self):
+        for movimientos, _ in e2_piezas.VARIANTES.values():
+            self.assertAlmostEqual(sum(movimientos), 1)
+        self.assertEqual({len(x) for x in e2_piezas.OPCIONES.values()}, {27})
+        filas = [dict(torneo=t, variante=f"completo|{regla}", inicio=101, reglas=0,
+                      distancia=1e5 if regla == "geometrica 600 100" else 2e5)
+                 for t in e2_piezas.TORNEOS_AJUSTE for regla in e2_piezas.OPCIONES[e2_piezas.AJUSTADA]]
+        with mock.patch.object(e2_piezas, "leer_filas", return_value=filas):
+            self.assertEqual(e2_piezas.reglas_elegidas("x"), {"completo": "geometrica 600 100"})

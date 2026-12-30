@@ -233,6 +233,47 @@ class MotorTurnosTests(SimpleTestCase):
         self.assertEqual(despues, cal.evaluar())
         self.assertLessEqual(despues[0], antes[0])
 
+    def test_intercambio_de_equipos(self):
+        """Los dos equipos cambian sus series en esos turnos y todo lo demás queda igual."""
+        cal, rng = self._calendario()
+        n, T = len(cal.equipos), cal.T
+        hechos = 0
+        for _ in range(3000):
+            i, j = rng.sample(range(n), 2)
+            destinos = cal.intercambio_equipos(i, j, rng.randrange(T), rng)
+            if not destinos:
+                continue
+            hechos += 1
+            antes = [[cal._clave(e, t) for t in range(T)] for e in range(n)]
+            estado = cal.copia_estado()
+            regreso = [(k, cal.turno[k]) for k, _ in destinos]
+            cal.mover(destinos)
+            self._sin_choques(cal)
+            self.assertTrue(all(cal.permitido(k, t) for k, t in enumerate(cal.turno)))
+            cambio = [t for t in range(T) if cal._clave(i, t) != antes[i][t]]
+            self.assertGreaterEqual(len(cambio), 2)
+            for t in cambio:
+                self.assertEqual((cal._clave(i, t), cal._clave(j, t)), (antes[j][t], antes[i][t]))
+            for e in set(range(n)) - {i, j}:
+                for t in range(T):
+                    if cal._clave(e, t) != antes[e][t]:  # solo cambia el rival: i por j, o j por i
+                        self.assertIn(t, cambio)
+                        self.assertEqual({cal._clave(e, t)[0], antes[e][t][0]}, {i, j})
+                        self.assertEqual(cal._clave(e, t)[1:], antes[e][t][1:])
+            cal.mover(regreso)
+            self.assertEqual(cal.copia_estado(), estado)
+        self.assertGreater(hechos, 20)
+
+    def test_recocido_con_intercambio_de_equipos(self):
+        from programa_genetico.motor_turnos import recocido
+
+        cal, rng = self._calendario(4)
+        antes = cal.evaluar()
+        despues = recocido(cal, rng, pasos=3000, prob_equipos=0.3)
+        self._sin_choques(cal)
+        self.assertEqual(despues, cal.evaluar())
+        self.assertLessEqual(despues[0], antes[0])
+
     def test_pg_no_rompe_el_calendario(self):
         from programa_genetico.motor_turnos_pg import busqueda_aleatoria, evolucionar
 
@@ -332,6 +373,26 @@ class CruceTests(SimpleTestCase):
         a, b = cruce_un_punto_sesgado(a, b, termpb=0)
         self.assertEqual(len(a) + len(b), nodos)
         self.assertEqual(str(a).count("1") + str(b).count("1"), 3)
+
+    def test_cruce_con_tipos_respeta_la_semilla(self):
+        """gp.cxOnePoint elegía el tipo desde un set, y su orden cambia con la memoria."""
+        import random
+        from deap import gp
+        from programa_genetico.cruce import cruce_un_punto
+
+        resultados = set()
+        for _ in range(40):  # clases nuevas en cada vuelta: otra posición en la memoria
+            tipos = [type(nombre, (), {}) for nombre in "ABCD"]
+            pset = gp.PrimitiveSetTyped("MAIN", [], tipos[0])
+            pset.addPrimitive(max, tipos, tipos[0], name="f")
+            for tipo in tipos:
+                for x in range(3):
+                    pset.addTerminal(x, tipo, name=f"{tipo.__name__}{x}")
+            a = gp.PrimitiveTree.from_string("f(f(A0, B0, C0, D0), B1, C1, D1)", pset)
+            b = gp.PrimitiveTree.from_string("f(A2, B2, C2, D2)", pset)
+            random.seed(5)
+            resultados.add(tuple(str(x) for x in cruce_un_punto(a, b)))
+        self.assertEqual(len(resultados), 1)
 
 
 class GraficaArbolTests(SimpleTestCase):

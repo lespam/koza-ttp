@@ -132,57 +132,66 @@ class Resultado:
     mejor: gp.PrimitiveTree
     fitness: float
     historial: list = field(default_factory=list)
+    evaluaciones: int = 0
+
+
+def arbol_al_azar() -> gp.PrimitiveTree:
+    """Un árbol como los de la generación 0."""
+    return creator.IndividuoTemperatura(gp.genHalfAndHalf(pset=PSET, min_=1, max_=3))
 
 
 def evolucionar(coords: dict, semillas_practica=(100, 101), pasos_entrenamiento: int = 30_000,
-                generaciones: int = 12, tam_poblacion: int = 24, prob_cruce: float = 0.8,
-                prob_mutacion: float = 0.3, tam_torneo: int = 3, elite: int = 2, altura_max: int = 7,
-                procesos: int = 4, sin_duplicados: bool = True, semilla: Optional[int] = None,
-                on_generation: Optional[Callable[[int, float, str], None]] = None) -> Resultado:
-    random.seed(semilla)
-    tb = base.Toolbox()
-    tb.register("expr", gp.genHalfAndHalf, pset=PSET, min_=1, max_=3)
-    tb.register("individual", tools.initIterate, creator.IndividuoTemperatura, tb.expr)
-    tb.register("expr_mut", gp.genFull, min_=0, max_=2)
-    pop = [tb.individual() for _ in range(tam_poblacion)]
-    memo: dict = {}
-    historial = []
+                procesos: int = 4, **opciones) -> Resultado:
+    """Entrena la regla con recocidos cortos de MLB 2023. Las opciones son las de ``evolucionar_regla``."""
     ctx = multiprocessing.get_context("fork")
     with ctx.Pool(procesos, initializer=_iniciar,
                   initargs=(coords, tuple(semillas_practica), pasos_entrenamiento)) as pool:
-        for gen in range(generaciones):
-            pendientes = sorted({str(i) for i in pop if str(i) not in memo})
-            for texto, valor in zip(pendientes, pool.map(_evaluar_texto, pendientes)):
-                memo[texto] = valor
-            for ind in pop:
-                ind.fitness.values = (memo[str(ind)],)
-            mejor = min(pop, key=lambda i: i.fitness.values[0])
-            historial.append((gen, mejor.fitness.values[0], str(mejor)))
-            if on_generation is not None:
-                on_generation(gen, mejor.fitness.values[0], str(mejor))
-            if gen == generaciones - 1:
-                break
-            elites = [tb.clone(i) for i in sorted(pop, key=lambda i: i.fitness.values[0])[:elite]]
-            hijos = [tb.clone(i) for i in tools.selTournament(pop, tam_poblacion - elite, tournsize=tam_torneo)]
-            for i in range(1, len(hijos), 2):
-                if random.random() < prob_cruce:
-                    a, b = gp.cxOnePoint(tb.clone(hijos[i - 1]), tb.clone(hijos[i]))
-                    if a.height <= altura_max:
-                        hijos[i - 1] = a
-                    if b.height <= altura_max:
-                        hijos[i] = b
-            for i, ind in enumerate(hijos):
-                if random.random() < prob_mutacion:
-                    nuevo, = gp.mutUniform(tb.clone(ind), expr=tb.expr_mut, pset=PSET)
-                    if nuevo.height <= altura_max:
-                        hijos[i] = nuevo
-            pop = elites + hijos
-            if sin_duplicados:
-                # Variedad: una receta repetida se cambia por una nueva al azar.
-                vistos = set()
-                for i, ind in enumerate(pop):
-                    while str(pop[i]) in vistos:
-                        pop[i] = tb.individual()
-                    vistos.add(str(pop[i]))
-    mejor = min(pop, key=lambda i: i.fitness.values[0])
-    return Resultado(mejor=mejor, fitness=mejor.fitness.values[0], historial=historial)
+        return evolucionar_regla(lambda textos: pool.map(_evaluar_texto, textos), **opciones)
+
+
+def evolucionar_regla(evaluar_lote: Callable[[list], list], generaciones: int = 12, tam_poblacion: int = 24,
+                      prob_cruce: float = 0.8, prob_mutacion: float = 0.3, tam_torneo: int = 3, elite: int = 2,
+                      altura_max: int = 7, sin_duplicados: bool = True, semilla: Optional[int] = None,
+                      on_generation: Optional[Callable[[int, float, str], None]] = None) -> Resultado:
+    """Ciclo evolutivo. ``evaluar_lote(textos)`` devuelve el costo de cada árbol escrito como texto."""
+    random.seed(semilla)
+    tb = base.Toolbox()
+    tb.register("expr_mut", gp.genFull, min_=0, max_=2)
+    pop = [arbol_al_azar() for _ in range(tam_poblacion)]
+    memo: dict = {}
+    historial = []
+    for gen in range(generaciones):
+        pendientes = sorted({str(i) for i in pop if str(i) not in memo})
+        for texto, valor in zip(pendientes, evaluar_lote(pendientes)):
+            memo[texto] = valor
+        for ind in pop:
+            ind.fitness.values = (memo[str(ind)],)
+        mejor = min(pop, key=lambda i: i.fitness.values[0])
+        historial.append((gen, mejor.fitness.values[0], str(mejor)))
+        if on_generation is not None:
+            on_generation(gen, mejor.fitness.values[0], str(mejor))
+        if gen == generaciones - 1:
+            break
+        elites = [tb.clone(i) for i in sorted(pop, key=lambda i: i.fitness.values[0])[:elite]]
+        hijos = [tb.clone(i) for i in tools.selTournament(pop, tam_poblacion - elite, tournsize=tam_torneo)]
+        for i in range(1, len(hijos), 2):
+            if random.random() < prob_cruce:
+                a, b = gp.cxOnePoint(tb.clone(hijos[i - 1]), tb.clone(hijos[i]))
+                if a.height <= altura_max:
+                    hijos[i - 1] = a
+                if b.height <= altura_max:
+                    hijos[i] = b
+        for i, ind in enumerate(hijos):
+            if random.random() < prob_mutacion:
+                nuevo, = gp.mutUniform(tb.clone(ind), expr=tb.expr_mut, pset=PSET)
+                if nuevo.height <= altura_max:
+                    hijos[i] = nuevo
+        pop = elites + hijos
+        if sin_duplicados:
+            # Variedad: una receta repetida se cambia por una nueva al azar.
+            vistos = set()
+            for i in range(len(pop)):
+                while str(pop[i]) in vistos:
+                    pop[i] = arbol_al_azar()
+                vistos.add(str(pop[i]))
+    return Resultado(mejor=mejor, fitness=mejor.fitness.values[0], historial=historial, evaluaciones=len(memo))

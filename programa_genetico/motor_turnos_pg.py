@@ -31,8 +31,11 @@ de cada generación, la mejor receta se aplica ``repeticiones`` veces más y ese
 calendario es el punto de partida de la siguiente. Así la PG busca **recetas
 de mejora** y el resultado se acumula. Se guarda el mejor calendario visto.
 
-Línea base justa: ``busqueda_aleatoria`` aplica movimientos al azar (los
-mismos tres tipos, solo si mejoran) con el mismo número de movimientos.
+Líneas base justas, con el mismo número de movimientos (``max_movimientos``):
+- ``evolucionar(..., heredar=False)``: el mismo ciclo, pero cada generación usa
+  recetas nuevas al azar. Mide cuánto aporta la evolución.
+- ``busqueda_aleatoria``: movimientos al azar (los mismos tres tipos, solo si
+  mejoran), sin recetas.
 
 No depende de Django.
 """
@@ -46,6 +49,7 @@ from typing import Callable, Optional
 
 from deap import base, creator, gp, tools
 
+from programa_genetico.cruce import cruce_un_punto
 from programa_genetico.motor_turnos import CalendarioTurnos
 
 
@@ -287,7 +291,13 @@ class Resultado:
 def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: int = 40,
                 prob_cruce: float = 0.8, prob_mutacion: float = 0.3, tam_torneo: int = 3,
                 elite: int = 2, altura_max: int = 6, repeticiones: int = 20, semilla: Optional[int] = None,
-                on_generation: Optional[Callable[[int, int, float], None]] = None) -> Resultado:
+                on_generation: Optional[Callable[[int, int, float], None]] = None,
+                max_movimientos: Optional[int] = None, heredar: bool = True) -> Resultado:
+    """Evoluciona recetas. Para al llegar a ``generaciones`` o a ``max_movimientos``.
+
+    Con ``heredar=False`` no hay selección, cruce ni mutación: cada generación
+    prueba recetas nuevas al azar.
+    """
     random.seed(semilla)
     psets = crear_psets(cal0.T, len(cal0.equipos))
     exprs = [functools.partial(gp.genHalfAndHalf, pset=ps, min_=1, max_=3) for ps in psets]
@@ -317,15 +327,24 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
     def ajustar(ind, nuevo):
         return nuevo if all(t.height <= altura_max for t in nuevo) else ind
 
+    def agotado():
+        return max_movimientos is not None and movimientos >= max_movimientos
+
     pop = [tb.individual() for _ in range(tam_poblacion)]
     historial = []
     for gen in range(generaciones):
+        evaluados = []
         for ind in pop:
             ind.fitness.values = evaluar(ind, actual)
-        mejor = min(pop, key=lambda i: i.fitness.values[0])
+            evaluados.append(ind)
+            if agotado():
+                break
+        mejor = min(evaluados, key=lambda i: i.fitness.values[0])
         # Explotación: la mejor receta se aplica varias veces seguidas.
         candidato = mejor.resultado
         for _ in range(repeticiones):
+            if agotado():
+                break
             siguiente_cal = ejecutar(mejor, candidato)
             movimientos += siguiente_cal.movimientos
             candidato = siguiente_cal
@@ -338,15 +357,18 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
         historial.append((gen, pen, km))
         if on_generation is not None:
             on_generation(gen, pen, km)
-        if gen == generaciones - 1:
+        if gen == generaciones - 1 or agotado():
             break
+        if not heredar:
+            pop = [tb.individual() for _ in range(tam_poblacion)]
+            continue
         elites = [tb.clone(i) for i in sorted(pop, key=lambda i: i.fitness.values[0])[:elite]]
         hijos = [tb.clone(i) for i in tools.selTournament(pop, tam_poblacion - elite, tournsize=tam_torneo)]
         for i in range(1, len(hijos), 2):
             if random.random() < prob_cruce:
                 a, b = tb.clone(hijos[i - 1]), tb.clone(hijos[i])
                 for t in range(len(a)):
-                    a[t], b[t] = gp.cxOnePoint(a[t], b[t])
+                    a[t], b[t] = cruce_un_punto(a[t], b[t])
                 hijos[i - 1], hijos[i] = ajustar(hijos[i - 1], a), ajustar(hijos[i], b)
         for i, ind in enumerate(hijos):
             if random.random() < prob_mutacion:
