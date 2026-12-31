@@ -10,12 +10,23 @@ Los experimentos usan los algoritmos del repositorio. No cambian el sitio.
 | E2 | El recocido completo contra 9 variantes sin una pieza | `e2_piezas.py` |
 | E3, recetas | Recetas evolucionadas (`ADF_turno` y `AJUSTE`) contra recetas al azar | `e3_recetas.py` |
 | E3, temperatura | Reglas de temperatura evolucionadas contra reglas al azar | `e3_temperatura.py` |
+| E6 | El recocido con cinco nodos, cada uno con su propia ADF, contra programas al azar y barridos de parámetros | `e6_nodos.py` |
+| E7, programas | Las ADF por serie y por nivel de la liga, contra programas al azar y movimientos sueltos | `e7_programas.py` |
+| E7, recetas | Recetas con otra ADF, y qué conviene heredar: la receta, el calendario o los dos | `e3_recetas.py` |
+| E8 | Qué tienen los cambios que mejoran el calendario | `e8_cambios.py` |
+| E9 | Cuántas recetas distintas quedan en cada generación y cuántos resultados distintos dan | `e9_diversidad.py` |
+| E10 | La regla de temperatura con seis datos más, contra árboles al azar y un barrido | `e10_terminales.py` |
+| E11 | La PG de recetas con sus números ajustados por un barrido, contra recetas al azar con el mismo trato | `e11_configuracion.py` |
+| E12 | Si lo bueno de un programa pasa a sus hijos, en corridas de la PG de E3 y E7 | `e12_herencia.py` |
+| E13 | Si evolucionar gana también en otras cinco ligas, con una ADF por serie | `e13_ligas.py` |
+| E14 | Si las recetas ganan cuando parten siempre del mismo calendario y se prueban 10 veces más | `e3_recetas.py` |
+| E15 | Si la PG de recetas aprende a escoger mejor o solo a hacer más movimientos | `e3_recetas.py` y `e15_gasto.py` |
 
-En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la regla para decidir están en [PLAN.md](PLAN.md), escrito antes de los resultados finales.
+En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la regla para decidir están en [PLAN.md](PLAN.md), escrito antes de los resultados finales. E6 a E15 son una ampliación (sección 12 del plan).
 
 ## Resultados
 
-Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RESUMEN.md](resultados/RESUMEN.md).
+Las siete hipótesis de E1, E2 y E3 se cumplieron. Las tablas están en [resultados/RESUMEN.md](resultados/RESUMEN.md).
 
 1. **Dos piezas dan casi toda la mejora.** Sin los movimientos que cambian quién juega contra quién en un turno, el costo sube 24.9 %. Sin aceptar cambios que empeoran, sube 22.4 %.
 2. **Uno solo de esos movimientos da casi toda la mejora.** Sin las cadenas de Kempe, el costo sube 1.6 %. Sin el intercambio de equipos, 2.0 %.
@@ -24,6 +35,25 @@ Las siete hipótesis del plan se cumplieron. Las tablas están en [resultados/RE
 5. **Con 10 veces más pasos, las dos piezas más importantes son las mismas.** Cuestan 26.9 y 27.1 %. Las cadenas de Kempe cuestan 1.0 %, y con 5 repeticiones no alcanza para concluir.
 
 Las comprobaciones 4 y 5 no estaban en el plan. Se reportan aparte, en [resultados/EXTRA.md](resultados/EXTRA.md).
+
+### Ampliación (E6 a E15)
+
+Las tablas están en [resultados/ADF.md](resultados/ADF.md). Las hipótesis H8 a H25 están en la sección 12 del plan.
+
+1. **Evolucionar le gana al azar en las ADF por serie y por nivel de la liga**, si se prueban 1,000 programas o más. Los programas al azar cuestan entre 11 y 20 % más.
+2. **Los mismos movimientos, sueltos y sin programa, ganan por más.** Cuestan entre 18 y 59 % menos que esa PG.
+3. **En otras cinco ligas también gana la evolución.** Con una ADF por serie, los programas al azar cuestan 26.5 % más que la PG (de 23.9 a 29.0), en el promedio de México, Venezuela, Japón, Corea y 10 equipos de MLB. Los movimientos sueltos vuelven a ganar: cuestan 40.6 % menos.
+4. **En las recetas por turno gana el azar**, con una ADF, con una por turno o sin ella. Casi todas las recetas de una generación son distintas, pero dan el mismo resultado.
+5. **Conviene heredar el calendario, no la receta.** Sin heredar el calendario, el costo de la PG sube 3.8 %.
+6. **Dar más datos a la regla de temperatura no ayuda.**
+7. **En el recocido con cinco nodos, evolucionar le gana al azar por 2.3 %** (de 0.7 a 3.9). Con 12 entrenamientos no alcanza para asegurar que pasa de 1 %. Con otros 24 entrenamientos sí alcanza: 2.3 % (de 1.5 a 3.2).
+8. **Una fórmula escrita a mano, con sus números ajustados por un barrido, cuesta 1.1 % menos que esa PG.** En corridas de 10 millones de pasos, lo que aprendió la PG deja de servir y la fórmula sigue ganando.
+9. **Ajustar los números de la PG no cambia quién gana.** Con los dos métodos ajustados por un barrido, las recetas al azar cuestan 2.3 % menos que la PG (de 1.8 a 2.8). Los números del repositorio le cuestan a la PG 1.4 % (de 0.8 a 1.9), sin conclusión.
+10. **La ventaja de evolucionar se acumula solo si todas las generaciones parten del mismo calendario.** En la segunda mitad de esas corridas, un hijo le gana a un programa nuevo al azar en 95 a 98 de cada 100 comparaciones. En las recetas que parten del último calendario gana 55 de cada 100, al principio y al final.
+11. **Con 10 veces más movimientos, la PG de recetas tampoco le gana al azar.** Si todas las generaciones parten del mismo calendario, las recetas al azar cuestan casi lo mismo que la PG (−0.7 %, de −2.1 a +0.6). Si cada generación parte del último, cuestan 3.5 % menos (de 2.2 a 4.9). Partir siempre del mismo calendario sí mejora a la PG frente al azar, en 2.9 % (de 1.2 a 4.6).
+12. **Si todas las recetas hacen la misma cantidad de movimientos, la PG gana por poco.** Las recetas al azar cuestan 1.5 % más (de 0.6 a 2.3), sin conclusión. Si cada receta gasta lo que quiera, su costo depende casi solo de cuántos movimientos hace (correlación de rangos de −0.92), y la PG aprende sobre todo a hacer más.
+
+### Soluciones
 
 La mejor solución de cada torneo está en [mejores/](mejores/). En los cuatro torneos de Moody viajan entre 6 y 15 % menos que las publicadas y quedan entre 7 y 16 % arriba de la cota inferior.
 
@@ -36,7 +66,7 @@ La mejor solución de cada torneo está en [mejores/](mejores/). En los cuatro t
    ```
 
 2. Un compilador de C++ (`g++` o `clang++`) para E2 y para la regla de temperatura. En Windows, usa WSL.
-3. Opcional: PyPy 3.11 para las recetas. Tarda entre 3 y 7 veces menos. Necesita `deap`, `numpy`, `haversine` y `networkx`.
+3. Opcional: PyPy 3.11 para las recetas y los programas. Tarda entre 3 y 7 veces menos. Necesita `deap`, `numpy`, `haversine` y `networkx`.
 
 Para comprobar la instalación:
 
@@ -63,12 +93,37 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E3, probar esas reglas | `python -m experimentos.e3_temperatura probar --nombre e3_temperatura_larga` | 1 min |
 | Comprobaciones extra, corridas | `python -m experimentos.extras correr` | 3.5 h |
 | Comprobaciones extra, tablas | `python -m experimentos.extras tablas` | 2 s |
+| E8 | `python -m experimentos.e8_cambios` | 2 min |
+| E7, programas | `pypy3 -m experimentos.e7_programas` | 40 min |
+| E7, programas, con menos generaciones (también con 5 y 12) | `pypy3 -m experimentos.e7_programas --generaciones 2 --metodos pg programas_al_azar --salida experimentos/resultados/e7_programas_2.csv` | 8 min en total |
+| E7, recetas | `pypy3 -m experimentos.e3_recetas --semillas 1001 1010 --salida experimentos/resultados/e7_recetas.csv --metodos pg_sin_adf recetas_al_azar_sin_adf pg_por_turno recetas_al_azar_por_turno pg_desde_el_inicio recetas_al_azar_desde_el_inicio` | 110 min |
+| E9 | `pypy3 -m experimentos.e9_diversidad` | 15 min |
+| E10, entrenar | `python -m experimentos.e10_terminales entrenar` | 110 min |
+| E10, probar | `python -m experimentos.e10_terminales probar` | 15 min |
+| E6, entrenar | `python -m experimentos.e6_nodos entrenar --entrenamientos 301 312` | 160 min |
+| E6, probar | `python -m experimentos.e6_nodos probar` | 6 min |
+| E6, probar con 10 millones de pasos | `python -m experimentos.e6_nodos probar --torneos DIV5 MLB2019 MLB2023 --inicios 5001 5002 --pasos 10000000` | 15 min |
+| E6, el algoritmo de E2 con el mismo tiempo | `python -m experimentos.e6_nodos mismo_tiempo` | 30 s |
+| E6, repetición de H8, entrenar | `python -m experimentos.e6_nodos entrenar --nombre e6_repeticion --metodos una_por_nodo azar --entrenamientos 313 336` | 120 min |
+| E6, repetición de H8, probar | `python -m experimentos.e6_nodos probar --nombre e6_repeticion --inicios 5011 5020` | 5 min |
+| E11, barrido | `pypy3 -m experimentos.e11_configuracion barrer` | 100 min |
+| E11, probar | `pypy3 -m experimentos.e11_configuracion probar` | 71 min |
+| E12 | `pypy3 -m experimentos.e12_herencia` | 70 min |
+| E12, cuántas parejas empatan | `pypy3 -m experimentos.e12_herencia --empates` | 34 min |
+| E13 | `pypy3 -m experimentos.e13_ligas` | 21 min |
+| E14, desde el inicio | `pypy3 -m experimentos.e3_recetas --salida experimentos/resultados/e14_recetas_largas.csv --semillas 2001 2010 --torneos MODELO2023 DIV2 --metodos pg_desde_el_inicio recetas_al_azar_desde_el_inicio --movimientos 10000000` | 108 min |
+| E14, desde el último calendario | `pypy3 -m experimentos.e3_recetas --salida experimentos/resultados/e14_recetas_largas.csv --semillas 2001 2010 --torneos DIV2 --metodos pg recetas_al_azar --movimientos 10000000` | 25 min |
+| E15, con la misma cantidad de movimientos en cada receta | `pypy3 -m experimentos.e3_recetas --salida experimentos/resultados/e15_mismo_gasto.csv --semillas 2001 2010 --torneos MODELO2023 DIV2 --metodos pg_mismo_gasto recetas_al_azar_mismo_gasto recocido --movimientos 4000000` | 50 min (estimado) |
+| E15, programas al azar | `pypy3 -m experimentos.e15_gasto` | 5 min |
+| Tablas de E6 a E15 | `python -m experimentos.analisis_adf` | 2 s |
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
 | Mejores soluciones, con el formato de RobinX | `python -m experimentos.soluciones robinx <carpeta>` | 1 s |
 
 Si un paso se corta, repite el mismo comando: continúa donde se quedó. Cada corrida es un renglón de un CSV en `resultados/`.
+
+Los tiempos de E2 y de la comprobación con el mismo tiempo son de la versión anterior de `recocido.cpp` (commit `8f43fe5`). La versión actual da los mismos resultados y es cerca de dos veces más rápida.
 
 Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las soluciones de E2 y de la regla de temperatura quedan en una carpeta con el nombre del CSV.
 
@@ -86,6 +141,7 @@ Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las 
 - `rapido.py` compila y ejecuta `cpp/recocido.cpp`: el mismo recocido de `motor_turnos.py`, para torneos donde cada serie ocupa un turno.
 - `analisis.py` lee los CSV y escribe las tablas. `figuras.py` dibuja los mismos números.
 - `cota.py` calcula lo mínimo que viajaría cada equipo si estuviera solo. Ningún calendario puede bajar de esa suma.
+- `analisis_adf.py` escribe las tablas de E6 a E15.
 - `extras.py` tiene tres comprobaciones agregadas después de los resultados de E2 (sección 11 del plan).
 - `soluciones.py` mide otra vez las mejores soluciones, guardadas en `mejores/`. También las escribe, con sus cotas inferiores, en el formato del repositorio [RobinX](https://robinxval.ugent.be/RobinX/).
 - `tests.py` compara el programa rápido con el revisor, las fórmulas de E1 con el cruce real de la tesis y el análisis con datos inventados.
