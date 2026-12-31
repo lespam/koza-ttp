@@ -11,10 +11,12 @@ los nuevos gastan los mismos movimientos que todos los hijos:
 - ``mejor``: 1 si el mejor hijo le gana al mejor nuevo, 0.5 si empatan, 0 si pierde;
 - ``movimientos_hijos`` y ``movimientos_nuevos``: cuántos hace cada uno, en promedio.
 
-La mejor receta de una generación cambia el calendario del que parte la siguiente.
-Por eso las hijas de ``recetas`` se miden en dos: ``padres``, el calendario donde se
-eligió a sus padres, y ``siguiente``, el que dejó la mejor receta. En los demás
-grupos, todas las generaciones parten del mismo calendario.
+Cada hijo se mide en el calendario donde se eligió a sus padres (``padres``). La
+mejor receta de una generación cambia el calendario del que parte la siguiente. Por
+eso las hijas de ``recetas`` se miden también en ese (``siguiente``). En los demás
+grupos, todas las generaciones parten del mismo calendario. Las recetas se miden
+además en un calendario de inicio que la corrida nunca usa (``otro``): dice si lo que
+se hereda sirve en general o solo donde se eligió.
 
     python -m experimentos.e12_herencia
 
@@ -37,10 +39,11 @@ from deap import gp
 from experimentos import e7_programas
 from experimentos.e3_recetas import MOVIMIENTOS, POBLACION, REPETICIONES, RESULTADOS, TORNEOS, calendario
 from experimentos.rapido import leer_filas
-from programa_genetico.motor_turnos_pg import aplicar_receta, arboles_de_la_receta, evolucionar
+from programa_genetico.motor_turnos_pg import Cal, aplicar_receta, arboles_de_la_receta, evolucionar
 
 RECETAS, PROGRAMAS = ("recetas", "recetas_desde_el_inicio"), tuple(e7_programas.METODOS)
 GENERACIONES = 12  # de los programas, como en e7_programas_12.csv
+OTRO = 10_000  # la corrida de la semilla 1001 mide a las hijas en el calendario de inicio 11001
 # (grupo, calendario en el que se miden los hijos)
 DECIDEN = (*((g, "padres") for g in (*PROGRAMAS, RECETAS[1])), (RECETAS[0], "siguiente"))
 CAMPOS = ("grupo", "torneo", "semilla", "generacion", "calendario", "hijos", "nuevos", "gana", "mejor",
@@ -78,7 +81,7 @@ def con_recetas(grupo: str, torneo: str, semilla: int, presupuesto: int) -> tupl
     """(filas, km del final) de una corrida de la PG de recetas."""
     inicio, acumular = calendario(torneo, semilla), grupo == "recetas"
     psets = arboles_de_la_receta("compartida", inicio.T, len(inicio.equipos))
-    filas, conocidas, anterior = [], set(), None
+    filas, conocidas, anterior, otro = [], set(), None, Cal(calendario(torneo, semilla + OTRO))
 
     def medir(receta, desde):
         cal = aplicar_receta(receta, psets, desde)
@@ -89,7 +92,7 @@ def con_recetas(grupo: str, torneo: str, semilla: int, presupuesto: int) -> tupl
         textos = [tuple(map(str, r)) for r in recetas]
         hijas = [r for r, texto in zip(recetas, textos) if texto not in conocidas]
         if gen and hijas:
-            for donde, desde in (("padres", anterior), ("siguiente", punto))[:1 + acumular]:
+            for donde, desde in (("padres", anterior), ("otro", otro), ("siguiente", punto))[:2 + acumular]:
                 medidas = [medir(h, desde) for h in hijas]
                 nuevas = con_el_mismo_gasto(medidas, lambda: medir(
                     [gp.PrimitiveTree(gp.genHalfAndHalf(ps, 1, 3)) for ps in psets], desde), f"{semilla} {gen}")

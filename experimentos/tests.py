@@ -425,8 +425,8 @@ class HerenciaTests(SimpleTestCase):
             for f in filas:
                 hijos, nuevos = (f[x] * f[f"movimientos_{x}"] for x in ("hijos", "nuevos"))
                 self.assertGreater(nuevos + 0.05 * (f["hijos"] + f["nuevos"]) + 1e-6, hijos)
-        self.assertEqual({f["calendario"] for f in casos[0][0][0]}, {"padres", "siguiente"})
-        self.assertEqual({f["calendario"] for (filas, _), _ in casos[1:] for f in filas}, {"padres"})
+        self.assertEqual([{f["calendario"] for f in filas} for (filas, _), _ in casos],
+                         [{"padres", "otro", "siguiente"}, {"padres", "otro"}, *[{"padres"}] * 3])
 
 
 class AnalisisTests(SimpleTestCase):
