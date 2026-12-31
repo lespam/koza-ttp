@@ -575,6 +575,22 @@ class AnalisisTests(SimpleTestCase):
         for grupo, donde in e12_herencia.DECIDEN:
             self.assertIn(f"| `{grupo}` | {donde} | 3 | 60 (60 a 60) | 90 (90 a 90) | 50 (50 a 50) | 10 | 2,000 |", texto)
 
+    def test_recetas_largas(self):
+        """Junta las corridas nuevas con las de E3 y compara las dos ventajas."""
+        rng, azar = random.Random(1), {"recetas_al_azar_desde_el_inicio": 1.06, "recetas_al_azar": 0.98}
+        with tempfile.TemporaryDirectory() as carpeta:
+            for nombre, casos in (("e14_recetas_largas", [("DIV2", m) for m in (*azar, "pg", "pg_desde_el_inicio")]
+                                   + [("MODELO2023", m) for m in ("recetas_al_azar_desde_el_inicio", "pg_desde_el_inicio")]),
+                                  ("e3_recetas_larga", [("MODELO2023", m) for m in ("recetas_al_azar", "pg")])):
+                escribir_csv(Path(carpeta) / f"{nombre}.csv", [
+                    {"torneo": t, "metodo": m, "semilla": s, "reglas": 0, "generaciones": 100,
+                     "km": 1e6 * rng.gauss(1, 1e-3) * azar.get(m, 1)} for t, m in casos for s in range(5)])
+            texto = analisis_adf.e14(Path(carpeta))
+        self.assertRegex(texto, r"\| `recetas_al_azar_desde_el_inicio` \| `pg_desde_el_inicio` \| 5 \| \+[56]\.\d\d % .* \| ayuda ")
+        self.assertRegex(texto, r"\| `recetas_al_azar` \| `pg` \| 5 \| -[12]\.\d\d % .* \| no ayuda ")
+        self.assertRegex(texto, r"parte del inicio: \+8\.\d\d % ")
+        self.assertIn("| MODELO2023 | `pg` | 1,600 |", texto)
+
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
 

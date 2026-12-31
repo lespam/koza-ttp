@@ -1,4 +1,4 @@
-"""Análisis de E6 a E13: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
+"""Análisis de E6 a E14: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -83,6 +83,10 @@ PIEZAS_E11 = (
 PIEZAS_E13 = (
     ("Evolucionar, con una ADF por serie", "programas_al_azar", "pg"),
     ("La PG contra sus movimientos sueltos", "movimientos_sueltos", "pg"),
+)
+PIEZAS_E14 = (
+    ("Evolucionar, siempre desde el inicio", "recetas_al_azar_desde_el_inicio", "pg_desde_el_inicio"),
+    ("Evolucionar, desde el último calendario", "recetas_al_azar", "pg"),
 )
 
 
@@ -369,6 +373,30 @@ def e13(carpeta: Path) -> str:
             ["Método", *ligas], [[f"`{m}`", *(f"{mean(rotas[m, x]):.1f}" for x in ligas)] for m in costos])))
 
 
+def e14(carpeta: Path) -> str:
+    nuevas, largas, cortas, desde_el_inicio = (leer_filas(carpeta / f"{x}.csv") for x in (
+        "e14_recetas_largas", "e3_recetas_larga", "e3_recetas", "e7_recetas"))
+    if not nuevas:
+        return ""
+    torneos, partes, grupos = ("MODELO2023", "DIV2"), [], defaultdict(list)
+    for titulo, filas in (("Con 10 millones de movimientos. Decide el promedio de los dos torneos.", nuevas + largas),
+                          ("Con un millón de movimientos, en los mismos torneos (E3 y E7).", cortas + desde_el_inicio)):
+        costos = agrupar((f["metodo"], f["semilla"], f["torneo"], costo_en_km(f)) for f in filas)
+        ventaja = {con: {r: {"": v} for r, v in diferencias(costos, sin, con, torneos).items()}
+                   for _, sin, con in PIEZAS_E14 if sin in costos and con in costos}
+        partes.append(f"{titulo}\n\n" + comparar(costos, PIEZAS_E14, torneos, torneos, len(PIEZAS_E14)))
+        if len(ventaja) == 2:
+            partes.append("Cuánto crece la ventaja de evolucionar si cada generación parte del inicio: "
+                          f"{efecto(ventaja, *ventaja, [''])[1]}.")
+    for f in nuevas + largas:
+        grupos[f["torneo"], f["metodo"]].append(f)
+    partes.append("Con 10 millones de movimientos, en promedio:\n\n" + tabla(
+        ["Torneo", "Método", "Recetas que prueba", "Km"],
+        [[t, f"`{m}`", f"{mean(int(f['generaciones']) for f in g) * e3_recetas.POBLACION:,.0f}",
+          f"{mean(float(f['km']) for f in g):,.0f}"] for (t, m), g in sorted(grupos.items())]))
+    return "\n\n".join(partes)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
@@ -379,7 +407,8 @@ def main() -> None:
                              ("E10. Terminales nuevos para la regla de temperatura", e10),
                              ("E11. Los números de la PG de recetas", e11),
                              ("E12. ¿Lo bueno de un programa pasa a sus hijos?", e12),
-                             ("E13. ¿Evolucionar gana también en otras ligas?", e13)):
+                             ("E13. ¿Evolucionar gana también en otras ligas?", e13),
+                             ("E14. ¿Las recetas ganan si parten del inicio y se prueban más?", e14)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")
