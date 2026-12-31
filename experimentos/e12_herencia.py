@@ -10,8 +10,10 @@ los nuevos gastan los mismos movimientos que todos los hijos:
   hijo. Un empate cuenta la mitad. Si nada se hereda, es 0.5;
 - ``mejor``: 1 si el mejor hijo le gana al mejor nuevo, 0.5 si empatan, 0 si pierde;
 - ``movimientos_hijos`` y ``movimientos_nuevos``: cuántos hace cada uno, en promedio;
-- ``empatan``: en qué fracción de las parejas cuestan lo mismo. Solo se guarda con
-  ``--empates``, en otro archivo. Se agregó después de ver los demás resultados.
+- ``empatan`` y ``sin_cambio``: en qué fracción de las parejas cuestan lo mismo, y en
+  cuál ninguna de las dos cambió el costo del calendario del que partieron. Solo se
+  guardan con ``--empates``, para las recetas y en otro archivo. Se agregaron después de
+  ver los demás resultados.
 
 Cada hijo se mide en el calendario donde se eligió a sus padres (``padres``). La
 mejor receta de una generación cambia el calendario del que parte la siguiente. Por
@@ -21,7 +23,7 @@ además en un calendario de inicio que la corrida nunca usa (``otro``): dice si 
 se hereda sirve en general o solo donde se eligió.
 
     python -m experimentos.e12_herencia
-    python -m experimentos.e12_herencia --empates --grupos recetas
+    python -m experimentos.e12_herencia --empates
 
 Falla si alguna corrida no termina en el mismo costo que en E3 o E7. Solo usa
 Python. Con PyPy tarda menos.
@@ -67,8 +69,8 @@ def con_el_mismo_gasto(hijos: list, nuevo: Callable[[], tuple], semilla: str) ->
     return nuevos
 
 
-def comparar(hijos: list, nuevos: list) -> dict:
-    """Las dos listas son de (costo, movimientos)."""
+def comparar(hijos: list, nuevos: list, antes: float | None = None) -> dict:
+    """Las dos listas son de (costo, movimientos). ``antes`` es el costo del calendario del que parten."""
     def puntos(a, b):
         return (a < b) + (a == b) / 2
 
@@ -76,6 +78,7 @@ def comparar(hijos: list, nuevos: list) -> dict:
     return dict(hijos=len(hijos), nuevos=len(nuevos),
                 gana=round(mean(puntos(h, n) for h in de_hijos for n in de_nuevos), 5),
                 empatan=round(mean(h == n for h in de_hijos for n in de_nuevos), 5),
+                sin_cambio=round(mean(h == n == antes for h in de_hijos for n in de_nuevos), 5),
                 mejor=puntos(min(de_hijos), min(de_nuevos)),
                 movimientos_hijos=round(mean(m for _, m in hijos), 1),
                 movimientos_nuevos=round(mean(m for _, m in nuevos), 1))
@@ -100,7 +103,7 @@ def con_recetas(grupo: str, torneo: str, semilla: int, presupuesto: int) -> tupl
                 medidas = [medir(h, desde) for h in hijas]
                 nuevas = con_el_mismo_gasto(medidas, lambda: medir(
                     [gp.PrimitiveTree(gp.genHalfAndHalf(ps, 1, 3)) for ps in psets], desde), f"{semilla} {gen}")
-                filas.append(dict(generacion=gen, calendario=donde, **comparar(medidas, nuevas)))
+                filas.append(dict(generacion=gen, calendario=donde, **comparar(medidas, nuevas, round(desde.total, 3))))
         conocidas, anterior = set(textos), punto
 
     r = evolucionar(inicio, generaciones=10 ** 9, tam_poblacion=POBLACION, repeticiones=REPETICIONES, semilla=semilla,
@@ -166,10 +169,11 @@ def main() -> None:
     p.add_argument("--grupos", nargs="+", default=(*PROGRAMAS, *RECETAS), choices=(*PROGRAMAS, *RECETAS))
     p.add_argument("--torneos", nargs="+", default=TORNEOS, choices=TORNEOS, help="de las recetas")
     p.add_argument("--procesos", type=int, default=4)
-    p.add_argument("--empates", action="store_true", help="guarda también cuántas parejas empatan")
+    p.add_argument("--empates", action="store_true", help="solo las recetas: guarda también cuántas parejas empatan")
     p.add_argument("--salida", type=Path, help="e12_herencia.csv, o e12_empates.csv con --empates")
     a = p.parse_args()
     a.salida = a.salida or RESULTADOS / ("e12_empates.csv" if a.empates else "e12_herencia.csv")
+    a.grupos = RECETAS[:1] if a.empates else a.grupos
     previas = leer_filas(a.salida)
     hechas, km = {(f["grupo"], f["torneo"], f["semilla"]) for f in previas}, como_antes()
     casos = [(g, t, s) for g in a.grupos for s in range(a.semillas[0], a.semillas[1] + 1)
@@ -179,7 +183,8 @@ def main() -> None:
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     with open(a.salida, "a", newline="", encoding="utf-8") as f, \
             multiprocessing.get_context("fork").Pool(a.procesos) as grupo:
-        w = csv.DictWriter(f, CAMPOS + ("empatan",) * a.empates, lineterminator="\n", extrasaction="ignore")
+        campos = CAMPOS + ("empatan", "sin_cambio") * a.empates
+        w = csv.DictWriter(f, campos, lineterminator="\n", extrasaction="ignore")
         if not previas:
             w.writeheader()
         for filas in grupo.imap_unordered(una_corrida, trabajos):

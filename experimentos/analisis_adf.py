@@ -366,11 +366,12 @@ def e12(carpeta: Path) -> str:
                   "Segunda mitad: el mejor hijo contra el mejor nuevo, con el mismo gasto", "Movimientos por hijo",
                   "Por programa nuevo"], renglones))
     if empates:
-        partes = {clave: [(e, g - e / 2, 1 - g - e / 2) for e, g in por_semilla(c, ((1, "empatan"), (1, "gana")))]
-                  for clave, c in empates.items()}
+        partes = {clave: [(e, s, g - e / 2, 1 - g - e / 2) for e, s, g in por_semilla(
+            c, ((1, "empatan"), (1, "sin_cambio"), (1, "gana")))] for clave, c in empates.items()}
         texto += ("\n\nEn la tabla de arriba, un empate cuenta la mitad. Aquí está aparte, en la segunda mitad de la corrida. "
                   "Se agregó después de ver esa tabla.\n\n" + tabla(
-                      ["Grupo", "Calendario", "Semillas", "Empatan", "Gana el hijo", "Gana el nuevo"],
+                      ["Grupo", "Calendario", "Semillas", "Empatan", "Empatan porque ninguno cambia el calendario",
+                       "Gana el hijo", "Gana el nuevo"],
                       [[f"`{g}`", donde, len(p), *map(de_cada_100, zip(*p))] for (g, donde), p in partes.items()]))
     return texto
 
