@@ -338,7 +338,8 @@ def e12(carpeta: Path) -> str:
         return ""
 
     def de_cada_100(valores):
-        return "{:.0f} ({:.0f} a {:.0f})".format(*(100 * v for v in media_con_intervalo(valores, len(deciden))))
+        return "{:.0f} ({:.0f} a {:.0f})".format(
+            *(min(max(100 * v, 0), 100) for v in media_con_intervalo(valores, len(deciden))))
 
     renglones, deciden = [], e12_herencia.DECIDEN
     for clave in (*(c for c in deciden if c in grupos), *(c for c in grupos if c not in deciden)):
@@ -347,7 +348,8 @@ def e12(carpeta: Path) -> str:
         renglones.append([f"`{clave[0]}`", clave[1], len(por_semilla), *map(de_cada_100, (primera, segunda, mejor)),
                           *(f"{mean(m):,.0f}" for m in movimientos)])
     return ("De cada 100 parejas de un hijo y un programa nuevo al azar, cuántas gana el hijo. Sin herencia serían 50. El "
-            "que gana un torneo de tres le gana a 75 de cada 100 programas de su generación.\n\n" + tabla(
+            "que gana un torneo de tres le gana a 75 de cada 100 programas de su generación. Los intervalos se cortan "
+            "en 0 y en 100.\n\n" + tabla(
                 ["Grupo", "Calendario", "Semillas", "Primera mitad de la corrida", "Segunda mitad",
                  "Segunda mitad: el mejor hijo contra el mejor nuevo, con el mismo gasto", "Movimientos por hijo",
                  "Por programa nuevo"], renglones))
