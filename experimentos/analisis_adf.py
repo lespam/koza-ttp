@@ -373,6 +373,14 @@ def e12(carpeta: Path) -> str:
                       ["Grupo", "Calendario", "Semillas", "Empatan", "Empatan porque ninguno cambia el calendario",
                        "Gana el hijo", "Gana el nuevo"],
                       [[f"`{g}`", donde, len(p), *map(de_cada_100, zip(*p))] for (g, donde), p in partes.items()]))
+        por_torneo = defaultdict(list)
+        for primera, segunda in (c for una in empates["recetas", "siguiente"].values() for c in una):
+            e, s, g = (mean(float(f[x]) for f in segunda) for x in ("empatan", "sin_cambio", "gana"))
+            por_torneo[segunda[0]["torneo"]].append((mean(float(f["gana"]) for f in primera), g, e, s, g - e / 2, 1 - g - e / 2))
+        texto += "\n\nLas recetas en el calendario que sigue, por torneo (promedios):\n\n" + tabla(
+            ["Torneo", "Semillas", "Primera mitad", "Segunda mitad", "Empatan", "Empatan porque ninguno cambia el calendario",
+             "Gana el hijo", "Gana el nuevo"],
+            [[t, len(p), *(f"{100 * mean(x):.0f}" for x in zip(*p))] for t, p in sorted(por_torneo.items())])
     return texto
 
 

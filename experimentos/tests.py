@@ -578,6 +578,7 @@ class AnalisisTests(SimpleTestCase):
                  "gana": 0.55, "empatan": 0 if k < 2 else 0.8, "sin_cambio": 0.7} for s in range(3) for k in range(1, 5)])
             texto = analisis_adf.e12(Path(carpeta))
         self.assertIn("| `recetas` | siguiente | 3 | 80 (80 a 80) | 70 (70 a 70) | 15 (15 a 15) | 5 (5 a 5) |", texto)
+        self.assertIn("| DIV2 | 3 | 55 | 55 | 80 | 70 | 15 | 5 |", texto)
         for grupo, donde in e12_herencia.DECIDEN:
             self.assertIn(f"| `{grupo}` | {donde} | 3 | 60 (60 a 60) | 90 (90 a 90) | 50 (50 a 50) | 10 | 2,000 |", texto)
 
