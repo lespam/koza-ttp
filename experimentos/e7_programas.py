@@ -129,12 +129,16 @@ def costo(calificacion) -> tuple:
     return -calificacion[0], calificacion[1]
 
 
+def programa_al_azar(psets, altura_max: int) -> list:
+    alturas = [random.randint(1, altura_max) for _ in psets]
+    return [gp.PrimitiveTree(gp.genHalfAndHalf(ps, h, h)) for ps, h in zip(psets, alturas)]
+
+
 def programas_al_azar(p: Problema, presupuesto: int, cuenta: list) -> tuple:
     """El mejor de los programas al azar que caben en el presupuesto."""
     psets, mejor, n = p.psets(), None, 0
     while cuenta[0] < presupuesto:
-        alturas = [random.randint(1, p.altura_max) for _ in psets]
-        cal = p.ejecutar([gp.PrimitiveTree(gp.genHalfAndHalf(ps, h, h)) for ps, h in zip(psets, alturas)], psets)
+        cal = p.ejecutar(programa_al_azar(psets, p.altura_max), psets)
         n += 1
         c = costo(p.instancia.evaluar(cal))
         if mejor is None or c < mejor[0]:

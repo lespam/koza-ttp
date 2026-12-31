@@ -289,6 +289,15 @@ def arboles_de_la_receta(adf: str, turnos: int, equipos: int) -> tuple:
     return (adf_turno,) * {"compartida": 1, "por_turno": turnos, "sin_adf": 0}[adf] + (ajuste,)
 
 
+def aplicar_receta(receta, psets, punto: Cal) -> Cal:
+    """El calendario que deja la receta. ``punto`` no cambia."""
+    *f_turnos, f_ajuste = (gp.compile(t, ps) for t, ps in zip(receta, psets))
+    cal = punto.copia()
+    for t in range(cal.cal.T if f_turnos else 0):
+        cal = f_turnos[t % len(f_turnos)](cal, Turno(t))
+    return f_ajuste(cal)
+
+
 if not hasattr(creator, "FitnessTurnos"):
     creator.create("FitnessTurnos", base.Fitness, weights=(-1.0, -1.0))
 if not hasattr(creator, "IndividuoTurnos"):
@@ -310,13 +319,13 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
                 elite: int = 2, altura_max: int = 6, repeticiones: int = 20, semilla: Optional[int] = None,
                 on_generation: Optional[Callable[[int, int, float], None]] = None,
                 max_movimientos: Optional[int] = None, heredar: bool = True, adf: str = "compartida",
-                acumular: bool = True, al_evaluar: Optional[Callable[[int, list, float], None]] = None) -> Resultado:
+                acumular: bool = True, al_evaluar: Optional[Callable[[int, list, Cal], None]] = None) -> Resultado:
     """Evoluciona recetas. Para al llegar a ``generaciones`` o a ``max_movimientos``.
 
     Con ``heredar=False`` no hay selección, cruce ni mutación: cada generación
     prueba recetas nuevas al azar. Con ``acumular=False``, siempre desde ``cal0``.
-    ``al_evaluar(gen, recetas, costo)`` recibe las recetas de la generación, ya
-    medidas, y el costo del calendario del que partieron.
+    ``al_evaluar(gen, recetas, punto)`` recibe las recetas de la generación, ya
+    medidas, y el calendario del que partieron.
     """
     random.seed(semilla)
     psets = arboles_de_la_receta(adf, cal0.T, len(cal0.equipos))
@@ -330,16 +339,9 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
     inicial = actual.evaluar()
     movimientos = 0
 
-    def ejecutar(ind, punto: Cal) -> Cal:
-        *f_turnos, f_ajuste = (gp.compile(t, ps) for t, ps in zip(ind, psets))
-        cal = punto.copia()
-        for t in range(cal.cal.T if f_turnos else 0):
-            cal = f_turnos[t % len(f_turnos)](cal, Turno(t))
-        return f_ajuste(cal)
-
     def evaluar(ind, punto: Cal):
         nonlocal movimientos
-        res = ejecutar(ind, punto)
+        res = aplicar_receta(ind, psets, punto)
         movimientos += res.movimientos
         ind.resultado = res
         return res.total, 0.0
@@ -360,14 +362,14 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
             if agotado():
                 break
         if al_evaluar is not None:
-            al_evaluar(gen, evaluados, actual.total)
+            al_evaluar(gen, evaluados, actual)
         mejor = min(evaluados, key=lambda i: i.fitness.values[0])
         # Explotación: la mejor receta se aplica varias veces seguidas.
         candidato = mejor.resultado
         for _ in range(repeticiones):
             if agotado():
                 break
-            siguiente_cal = ejecutar(mejor, candidato)
+            siguiente_cal = aplicar_receta(mejor, psets, candidato)
             movimientos += siguiente_cal.movimientos
             candidato = siguiente_cal
             if candidato.total < mejor_visto.total:

@@ -211,8 +211,10 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H16 | Ver más datos no ayuda a la PG de temperatura | Sin ellos, cuesta menos de 1 % más | E10 |
 | H17 | Con sus números ajustados, la PG de recetas tampoco le gana al azar | El azar ajustado cuesta menos de 1 % más | E11 |
 | H18 | Ajustar los números de la PG de recetas ayuda | Con los del repositorio, cuesta más de 1 % más | E11 |
+| H19 | Si todas las generaciones parten del mismo calendario, lo bueno se acumula de padres a hijos | Un hijo le gana a un programa nuevo en más de 75 de cada 100 parejas, en los cuatro grupos | E12 |
+| H20 | Si cada generación parte del calendario que dejó la anterior, lo bueno no se acumula | Una hija le gana a una receta nueva en menos de 60 de cada 100 parejas | E12 |
 
-Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11.
+Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12.
 
 ### E6. Cada nodo del recocido es su propia ADF
 
@@ -316,6 +318,22 @@ Les pidió incluir el barrido de parámetros. En E3 y E7, la PG de recetas usa l
 - **Esfuerzo:** un millón de movimientos por corrida, como en E3.
 - **Secundario:** cada método ajustado contra el mismo método con los números del repositorio, que ya se corrió en E3.
 
+### E12. ¿Lo bueno de un programa pasa a sus hijos?
+
+Evolucionar solo ayuda si los hijos salen mejores que un programa nuevo al azar. E12 lo mide para explicar por qué la PG le gana al azar con los programas de E7 y pierde con las recetas.
+
+| Grupo | De qué calendario parte cada generación |
+| --- | --- |
+| `series`, `series_dos_adf` y `bloques` (E7) | Siempre del mismo |
+| `recetas_desde_el_inicio` (E7) | Siempre del mismo |
+| `recetas` (E3) | Del que dejó la mejor receta de la generación anterior |
+
+- **Corridas:** las de la PG de E3 y E7, con las mismas 10 semillas (1001 a 1010). Los programas corren 12 generaciones, como en `e7_programas_12.csv`. Medir no cambia las corridas: el programa falla si alguna no termina en el mismo costo.
+- **Medida:** en cada generación, los programas que cambiaron por cruce o mutación se comparan con programas nuevos, hechos como los del método al azar de ese experimento. Se cuenta en qué parte de las parejas (un hijo y un nuevo) cuesta menos el hijo. Un empate cuenta la mitad.
+- **Los límites:** sin herencia, el hijo gana 50 de cada 100. El que gana un torneo de tres le gana a 75 de cada 100 programas de su generación. Por eso H19 pide más de 75: más de lo que da una sola selección. H20 deja un margen de 10 sobre 50.
+- **Decide** el promedio de la segunda mitad de cada corrida. En las recetas se promedian los cinco calendarios. Son cinco intervalos, con 95 % de confianza para todos a la vez.
+- **Secundario:** las hijas de `recetas` en el calendario donde se eligió a sus padres, y si el mejor hijo le gana al mejor de los nuevos cuando entre todos hacen los mismos movimientos.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -346,6 +364,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **E10.** No hay prueba corta de los costos. Solo se comprobó que el programa corre, con dos entrenamientos de 100,000 pasos que no se usan. La predicción sale de E2 y E3: con la escala correcta, la forma de la regla de temperatura cambia poco el costo.
 
 **E11.** No hay prueba corta de los costos. Solo se comprobó que el programa corre. La predicción sale de E9: las recetas crecen y casi todas dan el mismo resultado. Otros números pueden corregir una parte.
+
+**E12.** Una semilla (9001), con las recetas en DIV2 y DIV4. En la segunda mitad de la corrida, los hijos ganan de 98 a 99 de cada 100 parejas en los tres grupos de programas, 93 y 98 en las recetas que siempre parten del inicio, y 52 y 55 en las recetas que parten del último calendario.
 
 **La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 

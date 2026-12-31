@@ -54,12 +54,17 @@ def diferencias(costos: dict, sin: str, con: str, torneos) -> dict:
             if torneos and all(t in costos[m].get(r, {}) for m in (sin, con) for t in torneos)}
 
 
-def intervalo(valores, comparaciones: int = 1) -> tuple:
-    """(media, límite bajo, límite alto) en %, a partir de diferencias de logaritmos."""
+def media_con_intervalo(valores, comparaciones: int = 1) -> tuple:
+    """(media, límite bajo, límite alto)"""
     x = list(valores)
     m = mean(x)
     ancho = stats.t.ppf(1 - 0.05 / comparaciones / 2, len(x) - 1) * stdev(x) / math.sqrt(len(x))
-    return tuple(100 * math.expm1(v) for v in (m, m - ancho, m + ancho))
+    return m, m - ancho, m + ancho
+
+
+def intervalo(valores, comparaciones: int = 1) -> tuple:
+    """(media, límite bajo, límite alto) en %, a partir de diferencias de logaritmos."""
+    return tuple(100 * math.expm1(v) for v in media_con_intervalo(valores, comparaciones))
 
 
 def conclusion(bajo: float, alto: float) -> str:

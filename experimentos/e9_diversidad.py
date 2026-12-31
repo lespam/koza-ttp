@@ -36,8 +36,8 @@ def una_corrida(trabajo: tuple) -> list:
     torneo, metodo, semilla, presupuesto, km = trabajo
     filas = []
 
-    def anotar(gen, recetas, costo):
-        costos = [i.fitness.values[0] for i in recetas]
+    def anotar(gen, recetas, punto):
+        costo, costos = punto.total, [i.fitness.values[0] for i in recetas]
         filas.append(dict(torneo=torneo, metodo=metodo, semilla=semilla, generacion=gen, recetas=len(recetas),
                           distintas=len({tuple(map(str, i)) for i in recetas}),
                           resultados=len({round(c, 3) for c in costos}), mejoran=sum(c < costo - 1e-6 for c in costos),

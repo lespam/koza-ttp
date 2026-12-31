@@ -26,8 +26,8 @@ except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
-                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, extras, figuras,
-                          rapido, soluciones)
+                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, e12_herencia,
+                          extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -407,6 +407,28 @@ class ConfiguracionTests(SimpleTestCase):
             self.assertGreaterEqual(e11_configuracion.una_corrida((fila, numeros, 800))["movimientos"], 800)
 
 
+class HerenciaTests(SimpleTestCase):
+    def test_comparar(self):
+        self.assertEqual(e12_herencia.comparar([(1, 10), (2, 30)], [(1, 5), (3, 35)]),
+                         dict(hijos=2, nuevos=2, gana=0.625, mejor=0.5, movimientos_hijos=20, movimientos_nuevos=20))
+
+    def test_medir_no_cambia_la_corrida(self):
+        """La PG termina en el mismo costo que en E3 y E7, y los programas nuevos gastan lo que los hijos."""
+        casos = [(e12_herencia.con_recetas(grupo, "DIV1", 3, 20_000), e3_recetas.una_corrida(("DIV1", metodo, 3, 20_000)))
+                 for grupo, metodo in zip(e12_herencia.RECETAS, ("pg", "pg_desde_el_inicio"))]
+        numeros = dict(generaciones=3, tam_poblacion=8)
+        casos += [(e12_herencia.con_programas(v, 7, **numeros), e7_programas.una_corrida((v, 7, {}, ("pg",), numeros))[0])
+                  for v in e12_herencia.PROGRAMAS]
+        for (filas, km), como_antes in casos:
+            self.assertAlmostEqual(km, como_antes["km"], delta=0.1)
+            self.assertTrue(filas)
+            for f in filas:
+                hijos, nuevos = (f[x] * f[f"movimientos_{x}"] for x in ("hijos", "nuevos"))
+                self.assertGreater(nuevos + 0.05 * (f["hijos"] + f["nuevos"]) + 1e-6, hijos)
+        self.assertEqual({f["calendario"] for f in casos[0][0][0]}, {"padres", "siguiente"})
+        self.assertEqual({f["calendario"] for (filas, _), _ in casos[1:] for f in filas}, {"padres"})
+
+
 class AnalisisTests(SimpleTestCase):
     def costos(self, efecto, ruido=0.002, repeticiones=30):
         """Costos inventados: «sin» cuesta ``efecto`` veces más que «con»."""
@@ -529,6 +551,18 @@ class AnalisisTests(SimpleTestCase):
         self.assertRegex(repeticion, r"\| `azar` \| `una_por_nodo` \| 6 \| \+[23]\.\d\d % .* \| ayuda ")
         self.assertIn("| `pg_ajustada` | 3 | +0.0 % | +10.0 % | +20.0 % |", numeros)
         self.assertRegex(recetas, r"\n\| 200 \| -[56]\.\d\d % .*\n\| 4,000 \| [-+]0\.\d\d % ")
+
+    def test_herencia(self):
+        """Cada corrida se parte a la mitad de sus generaciones."""
+        with tempfile.TemporaryDirectory() as carpeta:
+            escribir_csv(Path(carpeta) / "e12_herencia.csv", [
+                {"grupo": g, "calendario": c, "torneo": t, "semilla": s, "generacion": k, "gana": 0.6 if k <= n / 2 else 0.9,
+                 "mejor": 0.5, "movimientos_hijos": 10, "movimientos_nuevos": 2000}
+                for g, c in e12_herencia.DECIDEN for t, n in (("DIV2", 4), ("DIV4", 9)) for s in range(3)
+                for k in range(1, n + 1)])
+            texto = analisis_adf.e12(Path(carpeta))
+        for grupo, donde in e12_herencia.DECIDEN:
+            self.assertIn(f"| `{grupo}` | {donde} | 3 | 60 (60 a 60) | 90 (90 a 90) | 50 (50 a 50) | 10 | 2,000 |", texto)
 
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)

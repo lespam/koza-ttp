@@ -1,4 +1,4 @@
-"""Análisis de E6 a E11: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
+"""Análisis de E6 a E12: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -15,8 +15,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion
-from experimentos.analisis import NUEVOS, agrupar, diferencias, efecto, en_un_torneo, porcentaje, tabla
+from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion, e12_herencia
+from experimentos.analisis import (NUEVOS, agrupar, diferencias, efecto, en_un_torneo, media_con_intervalo, porcentaje,
+                                   tabla)
 from experimentos.e6_nodos import PRACTICA, con_el_tiempo_de, metodo_de
 from experimentos.e8_cambios import TRAMOS
 from experimentos.rapido import CASTIGO, MOVIMIENTOS, leer_filas
@@ -317,6 +318,36 @@ def e11(carpeta: Path) -> str:
         "repositorio:\n\n" + tabla(["Método", "Configuraciones", "La mejor", "La de en medio", "La peor"], renglones)))
 
 
+def e12(carpeta: Path) -> str:
+    corridas = defaultdict(list)
+    for f in leer_filas(carpeta / "e12_herencia.csv"):
+        corridas[f["grupo"], f["calendario"], f["semilla"], f["torneo"]].append(f)
+    grupos = defaultdict(lambda: defaultdict(list))  # {(grupo, calendario): {semilla: [una lista por corrida]}}
+    for (grupo, donde, semilla, _), filas in corridas.items():
+        a_la_mitad = max(int(f["generacion"]) for f in filas) / 2
+        primera, segunda = ([f for f in filas if (int(f["generacion"]) > a_la_mitad) == x] for x in (False, True))
+        grupos[grupo, donde][semilla].append([mean(float(f[dato]) for f in parte) for dato, parte in (
+            ("gana", primera), ("gana", segunda), ("mejor", segunda), ("movimientos_hijos", segunda),
+            ("movimientos_nuevos", segunda))])
+    if not grupos:
+        return ""
+
+    def de_cada_100(valores):
+        return "{:.0f} ({:.0f} a {:.0f})".format(*(100 * v for v in media_con_intervalo(valores, len(e12_herencia.DECIDEN))))
+
+    renglones = []
+    for clave in (*e12_herencia.DECIDEN, *(c for c in grupos if c not in e12_herencia.DECIDEN)):
+        por_semilla = [[mean(x) for x in zip(*una)] for una in grupos[clave].values()]
+        primera, segunda, mejor, *movimientos = zip(*por_semilla)
+        renglones.append([f"`{clave[0]}`", clave[1], len(por_semilla), *map(de_cada_100, (primera, segunda, mejor)),
+                          *(f"{mean(m):,.0f}" for m in movimientos)])
+    return ("De cada 100 parejas de un hijo y un programa nuevo al azar, cuántas gana el hijo. Sin herencia serían 50. El "
+            "que gana un torneo de tres le gana a 75 de cada 100 programas de su generación.\n\n" + tabla(
+                ["Grupo", "Calendario", "Semillas", "Primera mitad de la corrida", "Segunda mitad",
+                 "Segunda mitad: el mejor hijo contra el mejor nuevo, con el mismo gasto", "Movimientos por hijo",
+                 "Por programa nuevo"], renglones))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
@@ -325,7 +356,8 @@ def main() -> None:
                              ("E8. Qué tienen los cambios que mejoran", e8),
                              ("E9. Cuánta diversidad conserva la PG de recetas", e9),
                              ("E10. Terminales nuevos para la regla de temperatura", e10),
-                             ("E11. Los números de la PG de recetas", e11)):
+                             ("E11. Los números de la PG de recetas", e11),
+                             ("E12. ¿Lo bueno de un programa pasa a sus hijos?", e12)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")
