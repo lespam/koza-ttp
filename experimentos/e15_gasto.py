@@ -11,8 +11,8 @@ movimientos hizo y cuánto cuesta el calendario que dejó. El resumen de cada mu
 
     python -m experimentos.e15_gasto
 
-La otra parte de E15 está en ``e3_recetas.py``: los métodos ``_mismo_gasto``, donde todas
-las recetas hacen los mismos movimientos. Solo usa Python. Con PyPy tarda menos.
+La otra parte de E15 está en ``e3_recetas.py``: los métodos ``_mismo_gasto``, donde cada
+receta hace la misma cantidad de movimientos. Solo usa Python. Con PyPy tarda menos.
 """
 
 from __future__ import annotations

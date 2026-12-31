@@ -110,6 +110,11 @@ class Cal:
     def estado(self):
         return self.cal.copia_estado()
 
+    def foto(self) -> tuple:
+        """Todo lo que cambia en el calendario, para saber si dos son iguales."""
+        turno, en, local, visita = self.cal.copia_estado()
+        return tuple(turno), tuple(map(tuple, en)), tuple(local), tuple(visita)
+
     def copia(self) -> "Cal":
         otro = Cal.__new__(Cal)
         otro.__dict__.update(self.__dict__)
@@ -300,17 +305,25 @@ def aplicar_receta(receta, psets, punto: Cal, gasto_fijo: Optional[int] = None) 
     """El calendario que deja la receta. ``punto`` no cambia.
 
     Con ``gasto_fijo`` se repite hasta hacer ese número de movimientos. Si no hace ninguno, para.
+    Una receta no usa el azar: si vuelve a un calendario por el que ya pasó, lo que sigue se repite
+    igual. Esas vueltas se cuentan sin hacerlas, y el resultado es el mismo.
     """
     *f_turnos, f_ajuste = (gp.compile(t, ps) for t, ps in zip(receta, psets))
     cal, antes = punto.copia(), -1
     cal.limite = math.inf if gasto_fijo is None else gasto_fijo
+    vistos = {} if gasto_fijo is None else {cal.foto(): 0}
     while antes < cal.movimientos < cal.limite:
         antes = cal.movimientos
         for t in range(cal.cal.T if f_turnos else 0):
             cal = f_turnos[t % len(f_turnos)](cal, Turno(t))
         cal = f_ajuste(cal)
-        if gasto_fijo is None:
+        if gasto_fijo is None or cal.movimientos == antes:
             break
+        foto = cal.foto()
+        if foto in vistos:
+            ciclo = cal.movimientos - vistos[foto]
+            cal.movimientos += (cal.limite - cal.movimientos) // ciclo * ciclo
+        vistos[foto] = cal.movimientos
     return cal
 
 
@@ -341,7 +354,7 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
 
     Con ``heredar=False`` no hay selección, cruce ni mutación: cada generación
     prueba recetas nuevas al azar. Con ``acumular=False``, siempre desde ``cal0``.
-    Con ``gasto_fijo``, todas las recetas hacen los mismos movimientos.
+    Con ``gasto_fijo``, cada receta hace esa cantidad de movimientos.
     ``al_evaluar(gen, recetas, punto)`` recibe las recetas de la generación, ya
     medidas, y el calendario del que partieron.
     """

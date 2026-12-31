@@ -16,6 +16,7 @@ from statistics import mean
 from unittest import mock
 from xml.etree import ElementTree
 
+from deap import gp
 from django.test import SimpleTestCase
 
 try:
@@ -30,7 +31,7 @@ from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas
                           e13_ligas, e15_gasto, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
-from programa_genetico.motor_turnos_pg import Cal, evolucionar
+from programa_genetico.motor_turnos_pg import Cal, aplicar_receta, arboles_de_la_receta, evolucionar
 
 
 def escribir_csv(ruta, filas) -> None:
@@ -329,6 +330,23 @@ class RecetasTests(SimpleTestCase):
             self.assertLessEqual({m for m, _ in medidas}, {0, 200})
             self.assertEqual(r.movimientos, sum(m for m, _ in medidas))
             self.assertAlmostEqual(min(c for _, c in medidas), Cal(r.mejor_calendario).total, places=3)
+
+    def test_contar_las_vueltas_repetidas_da_lo_mismo(self):
+        """E15: saltarse las vueltas que ya no cambian nada deja el mismo calendario que hacerlas todas."""
+        random.seed(11)
+        punto = Cal(e3_recetas.calendario("DIV2", 3))
+        psets = arboles_de_la_receta("compartida", punto.cal.T, len(punto.cal.equipos))
+        recetas = [[gp.PrimitiveTree(gp.genHalfAndHalf(ps, 1, 3)) for ps in psets] for _ in range(40)]
+
+        def medir():
+            return [(c.foto(), c.total, c.movimientos) for c in (aplicar_receta(r, psets, punto, 300) for r in recetas)]
+
+        rapidas = medir()
+        foto = Cal.foto
+        with mock.patch.object(Cal, "foto", lambda self: object()):  # ningún calendario parece repetido
+            lentas = [(foto(c), c.total, c.movimientos) for c in (aplicar_receta(r, psets, punto, 300) for r in recetas)]
+        self.assertEqual(rapidas, lentas)
+        self.assertGreater(len({f for f, _, _ in rapidas}), 5)
 
 
 class GastoTests(SimpleTestCase):

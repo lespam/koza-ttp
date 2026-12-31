@@ -386,6 +386,7 @@ E15 se agregó el 31 de diciembre, después de ver E12 y las primeras corridas d
 - **Decide** el promedio de los dos torneos, con 95 % de confianza.
 - **Aparte, sin predicción:** el recocido de E3 con los mismos calendarios y 4 millones de movimientos. Dice si un método más sencillo sigue costando menos.
 - **Una medida sin predicción:** se prueban 300 programas nuevos al azar por muestra, sin evolucionar, y se ve cuánto depende el costo de hacer más movimientos (correlación de rangos). Se mide en las recetas de E3 y en los tres grupos de programas de E7, con las semillas 1001 a 1010.
+- **Un cambio a la mitad de las corridas:** después de 40 de las 60, el programa dejó de hacer las vueltas de una receta que se repiten igual. Solo las cuenta, y tarda de 3 a 44 veces menos en las recetas al azar. Los resultados son los mismos: lo comprueban una prueba en `tests.py` y 11 corridas hechas con las dos versiones. En el CSV, los segundos de las primeras 40 corridas son de la versión anterior.
 
 ### Lo que ya sabemos
 

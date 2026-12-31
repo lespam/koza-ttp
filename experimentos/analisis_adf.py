@@ -89,7 +89,7 @@ PIEZAS_E14 = (
     ("Evolucionar, desde el último calendario", "recetas_al_azar", "pg"),
 )
 PIEZAS_E15 = (
-    ("Evolucionar, con los mismos movimientos en cada receta", "recetas_al_azar_mismo_gasto", "pg_mismo_gasto"),
+    ("Evolucionar, con la misma cantidad de movimientos en cada receta", "recetas_al_azar_mismo_gasto", "pg_mismo_gasto"),
 )
 OTRAS_E15 = (("La PG, contra el recocido de E3", "recocido", "pg_mismo_gasto"),)
 
@@ -438,8 +438,8 @@ def e15(carpeta: Path) -> str:
     torneos, partes, grupos = ("MODELO2023", "DIV2"), [], defaultdict(list)
     if corridas:
         costos = agrupar((f["metodo"], f["semilla"], f["torneo"], costo_en_km(f)) for f in corridas)
-        partes += ["Siempre desde el inicio, con los mismos movimientos en cada receta. Decide el promedio de los dos "
-                   "torneos.\n\n" + comparar(costos, PIEZAS_E15, torneos, torneos, len(PIEZAS_E15)),
+        partes += ["Siempre desde el inicio. Cada receta hace la misma cantidad de movimientos. Decide el promedio "
+                   "de los dos torneos.\n\n" + comparar(costos, PIEZAS_E15, torneos, torneos, len(PIEZAS_E15)),
                    "Aparte, sin predicción, con los mismos 4 millones de movimientos:\n\n"
                    + comparar(costos, OTRAS_E15, torneos, torneos, 1),
                    "En promedio:\n\n" + promedios(corridas)]
