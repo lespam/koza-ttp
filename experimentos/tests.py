@@ -638,15 +638,17 @@ class AnalisisTests(SimpleTestCase):
         rng = random.Random(1)
         with tempfile.TemporaryDirectory() as carpeta:
             escribir_csv(Path(carpeta) / "e15_mismo_gasto.csv", [
-                {"torneo": t, "metodo": m, "semilla": s, "reglas": 2, "generaciones": 50,
-                 "km": 1e6 * rng.gauss(1.04 if m.startswith("rec") else 1, 1e-3)}
-                for t in ("DIV2", "MODELO2023") for m in ("recetas_al_azar_mismo_gasto", "pg_mismo_gasto") for s in range(5)])
+                {"torneo": t, "metodo": m, "semilla": s, "reglas": 2, "generaciones": "" if m == "recocido" else 50,
+                 "km": 1e6 * rng.gauss(costo, 1e-3)} for t in ("DIV2", "MODELO2023") for s in range(5)
+                for m, costo in (("recetas_al_azar_mismo_gasto", 1.04), ("pg_mismo_gasto", 1), ("recocido", 0.9))])
             escribir_csv(Path(carpeta) / "e15_gasto.csv", [
                 {"grupo": "recetas", "torneo": "DIV2", "semilla": s, "programas": 300, "movimientos": 1000,
                  "correlacion": -0.9, "veces": 3.5} for s in range(3)])
             texto = analisis_adf.e15(Path(carpeta))
         self.assertRegex(texto, r"\| `pg_mismo_gasto` \| 5 \| \+[34]\.\d\d % .* \| ayuda ")
         self.assertIn("| DIV2 | `pg_mismo_gasto` | 800 | 2.0 |", texto)
+        self.assertIn("| DIV2 | `recocido` |  | 2.0 |", texto)
+        self.assertRegex(texto, r"\| `recocido` \| `pg_mismo_gasto` \| 5 \| -[89]\.\d\d % .* \| no ayuda ")
         self.assertIn("| `recetas` | DIV2 | 3 | 1,000 | -0.90 (-0.90 a -0.90) | 3.5 |", texto)
 
     def test_figura_con_los_numeros_de_las_tablas(self):

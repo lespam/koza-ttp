@@ -91,6 +91,7 @@ PIEZAS_E14 = (
 PIEZAS_E15 = (
     ("Evolucionar, con los mismos movimientos en cada receta", "recetas_al_azar_mismo_gasto", "pg_mismo_gasto"),
 )
+OTRAS_E15 = (("La PG, contra el recocido de E3", "recocido", "pg_mismo_gasto"),)
 
 
 def comparar(costos: dict, piezas, deciden, torneos, comparaciones: int) -> str:
@@ -408,7 +409,8 @@ def promedios(filas: list) -> str:
         grupos[f["torneo"], f["metodo"]].append(f)
     return tabla(
         ["Torneo", "Método", "Recetas que prueba", "Juegos que rompen una regla", "Km"],
-        [[t, f"`{m}`", f"{mean(int(f['generaciones']) for f in g) * e3_recetas.POBLACION:,.0f}",
+        [[t, f"`{m}`",
+          f"{mean(int(f['generaciones']) for f in g) * e3_recetas.POBLACION:,.0f}" if g[0]["generaciones"] else "",
           f"{mean(int(f['reglas']) for f in g):.1f}", f"{mean(float(f['km']) for f in g):,.0f}"]
          for (t, m), g in sorted(grupos.items())])
 
@@ -438,6 +440,8 @@ def e15(carpeta: Path) -> str:
         costos = agrupar((f["metodo"], f["semilla"], f["torneo"], costo_en_km(f)) for f in corridas)
         partes += ["Siempre desde el inicio, con los mismos movimientos en cada receta. Decide el promedio de los dos "
                    "torneos.\n\n" + comparar(costos, PIEZAS_E15, torneos, torneos, len(PIEZAS_E15)),
+                   "Aparte, sin predicción, con los mismos 4 millones de movimientos:\n\n"
+                   + comparar(costos, OTRAS_E15, torneos, torneos, 1),
                    "En promedio:\n\n" + promedios(corridas)]
     for f in muestras:
         grupos[f["grupo"], f["torneo"]].append(f)

@@ -384,6 +384,7 @@ E15 se agregó el 31 de diciembre, después de ver E12 y las primeras corridas d
 - **Lo que no cambia:** los dos métodos son los de E14 que siempre parten del inicio, con los mismos torneos y semillas (MODELO2023 y DIV2, 2001 a 2010).
 - **Gasto:** 4 millones de movimientos por corrida. Alcanza para unas 1,000 recetas en MODELO2023 y 6,000 en DIV2.
 - **Decide** el promedio de los dos torneos, con 95 % de confianza.
+- **Aparte, sin predicción:** el recocido de E3 con los mismos calendarios y 4 millones de movimientos. Dice si un método más sencillo sigue costando menos.
 - **Una medida sin predicción:** se prueban 300 programas nuevos al azar por muestra, sin evolucionar, y se ve cuánto depende el costo de hacer más movimientos (correlación de rangos). Se mide en las recetas de E3 y en los tres grupos de programas de E7, con las semillas 1001 a 1010.
 
 ### Lo que ya sabemos
