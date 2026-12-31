@@ -38,6 +38,9 @@ para todos los turnos; con ``por_turno``, cada turno tiene su propia ADF; con
 Qué se hereda de una generación a la siguiente: las recetas (``heredar``) y el
 calendario (``acumular``). Sin ``acumular``, cada generación empieza de ``cal0``.
 
+Con ``gasto_fijo``, cada receta se repite hasta hacer ese número de movimientos.
+Así ninguna le gana a otra por hacer más.
+
 Líneas base justas, con el mismo número de movimientos (``max_movimientos``):
 - ``evolucionar(..., heredar=False)``: el mismo ciclo, pero cada generación usa
   recetas nuevas al azar. Mide cuánto aporta la evolución.
@@ -50,6 +53,7 @@ No depende de Django.
 from __future__ import annotations
 
 import functools
+import math
 import random
 from dataclasses import dataclass, field
 from typing import Callable, Optional
@@ -68,6 +72,7 @@ class Cal:
         self.peso_regla = peso_regla
         self.peso_dia = peso_dia
         self.movimientos = 0
+        self.limite = math.inf  # cuántos movimientos puede hacer la receta
         self.recalcular()
 
     def recalcular(self):
@@ -81,6 +86,8 @@ class Cal:
 
     def probar(self, aplicar: Callable, deshacer: Callable, afectados: set, cambia_dur: bool) -> float:
         """Aplica un movimiento, devuelve la mejora (>0 si baja el costo) y lo deshace."""
+        if self.movimientos >= self.limite:
+            return -math.inf
         self.movimientos += 1
         aplicar()
         dur = self.cal.duraciones() if cambia_dur else self.dur
@@ -289,13 +296,22 @@ def arboles_de_la_receta(adf: str, turnos: int, equipos: int) -> tuple:
     return (adf_turno,) * {"compartida": 1, "por_turno": turnos, "sin_adf": 0}[adf] + (ajuste,)
 
 
-def aplicar_receta(receta, psets, punto: Cal) -> Cal:
-    """El calendario que deja la receta. ``punto`` no cambia."""
+def aplicar_receta(receta, psets, punto: Cal, gasto_fijo: Optional[int] = None) -> Cal:
+    """El calendario que deja la receta. ``punto`` no cambia.
+
+    Con ``gasto_fijo`` se repite hasta hacer ese número de movimientos. Si no hace ninguno, para.
+    """
     *f_turnos, f_ajuste = (gp.compile(t, ps) for t, ps in zip(receta, psets))
-    cal = punto.copia()
-    for t in range(cal.cal.T if f_turnos else 0):
-        cal = f_turnos[t % len(f_turnos)](cal, Turno(t))
-    return f_ajuste(cal)
+    cal, antes = punto.copia(), -1
+    cal.limite = math.inf if gasto_fijo is None else gasto_fijo
+    while antes < cal.movimientos < cal.limite:
+        antes = cal.movimientos
+        for t in range(cal.cal.T if f_turnos else 0):
+            cal = f_turnos[t % len(f_turnos)](cal, Turno(t))
+        cal = f_ajuste(cal)
+        if gasto_fijo is None:
+            break
+    return cal
 
 
 if not hasattr(creator, "FitnessTurnos"):
@@ -319,11 +335,13 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
                 elite: int = 2, altura_max: int = 6, repeticiones: int = 20, semilla: Optional[int] = None,
                 on_generation: Optional[Callable[[int, int, float], None]] = None,
                 max_movimientos: Optional[int] = None, heredar: bool = True, adf: str = "compartida",
-                acumular: bool = True, al_evaluar: Optional[Callable[[int, list, Cal], None]] = None) -> Resultado:
+                acumular: bool = True, gasto_fijo: Optional[int] = None,
+                al_evaluar: Optional[Callable[[int, list, Cal], None]] = None) -> Resultado:
     """Evoluciona recetas. Para al llegar a ``generaciones`` o a ``max_movimientos``.
 
     Con ``heredar=False`` no hay selección, cruce ni mutación: cada generación
     prueba recetas nuevas al azar. Con ``acumular=False``, siempre desde ``cal0``.
+    Con ``gasto_fijo``, todas las recetas hacen los mismos movimientos.
     ``al_evaluar(gen, recetas, punto)`` recibe las recetas de la generación, ya
     medidas, y el calendario del que partieron.
     """
@@ -341,7 +359,7 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
 
     def evaluar(ind, punto: Cal):
         nonlocal movimientos
-        res = aplicar_receta(ind, psets, punto)
+        res = aplicar_receta(ind, psets, punto, gasto_fijo)
         movimientos += res.movimientos
         ind.resultado = res
         return res.total, 0.0
@@ -369,7 +387,7 @@ def evolucionar(cal0: CalendarioTurnos, generaciones: int = 60, tam_poblacion: i
         for _ in range(repeticiones):
             if agotado():
                 break
-            siguiente_cal = aplicar_receta(mejor, psets, candidato)
+            siguiente_cal = aplicar_receta(mejor, psets, candidato, gasto_fijo)
             movimientos += siguiente_cal.movimientos
             candidato = siguiente_cal
             if candidato.total < mejor_visto.total:

@@ -13,7 +13,9 @@ turnos y cada generación empieza del calendario de la anterior:
 
 - ``_por_turno``: una ADF distinta para cada turno;
 - ``_sin_adf``: solo ``AJUSTE``;
-- ``_desde_el_inicio``: cada generación empieza otra vez del calendario de inicio.
+- ``_desde_el_inicio``: cada generación empieza otra vez del calendario de inicio;
+- ``_mismo_gasto`` (E15): además, cada receta se repite hasta hacer 5 movimientos por
+  serie del torneo, y queda la mejor. Ninguna le gana a otra por hacer más.
 
 Los torneos son el modelo de MLB 2023 del sitio (series de 2, 3 y 4 juegos, con
 descansos) y torneos compactos de 10, 20 y 30 equipos, con distancias en km. En
@@ -42,9 +44,10 @@ RESULTADOS = Path(__file__).resolve().parent / "resultados"
 MODELO_SITIO = "MODELO2023"
 TORNEOS = (MODELO_SITIO, "DIV2", "DIV4", "DIV5", "MLB2023")
 METODOS = ("pg", "recetas_al_azar", "movimientos_al_azar", "recocido")
-VARIANTES = tuple(m + v for v in ("_sin_adf", "_por_turno", "_desde_el_inicio") for m in METODOS[:2])
+VARIANTES = tuple(m + v for v in ("_sin_adf", "_por_turno", "_desde_el_inicio", "_mismo_gasto") for m in METODOS[:2])
 MOVIMIENTOS = 1_000_000  # lo que gasta comparar_turnos_pg.py con sus valores por defecto
 POBLACION = REPETICIONES = 16  # los valores de comparar_turnos_pg.py
+MOVIMIENTOS_POR_SERIE = 5  # lo que hace cada receta en _mismo_gasto
 CAMPOS = ("torneo", "metodo", "semilla", "movimientos", "reglas", "km", "generaciones", "segundos")
 
 
@@ -88,10 +91,12 @@ def una_corrida(trabajo: tuple) -> dict:
     cal = calendario(torneo, semilla)
     inicio, usados, generaciones = time.process_time(), presupuesto, ""
     if metodo.startswith(("pg", "recetas_al_azar")):
-        evoluciona = metodo.startswith("pg")
-        r = evolucionar(cal, generaciones=10 ** 9, tam_poblacion=POBLACION, repeticiones=REPETICIONES,
+        evoluciona, mismo_gasto = metodo.startswith("pg"), metodo.endswith("_mismo_gasto")
+        r = evolucionar(cal, generaciones=10 ** 9, tam_poblacion=POBLACION,
+                        repeticiones=0 if mismo_gasto else REPETICIONES,
                         semilla=semilla + (0 if evoluciona else 50_000), max_movimientos=presupuesto,
-                        heredar=evoluciona, acumular=not metodo.endswith("_desde_el_inicio"),
+                        heredar=evoluciona, acumular=not metodo.endswith(("_desde_el_inicio", "_mismo_gasto")),
+                        gasto_fijo=MOVIMIENTOS_POR_SERIE * len(cal.turno) if mismo_gasto else None,
                         adf=next((a for a in ("sin_adf", "por_turno") if metodo.endswith(a)), "compartida"))
         final, (reglas, km), usados, generaciones = r.mejor_calendario, r.fitness, r.movimientos, len(r.historial)
     elif metodo == "movimientos_al_azar":

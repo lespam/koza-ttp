@@ -217,8 +217,9 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H22 | Ahí la PG tampoco le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos | E13 |
 | H23 | Si todas las generaciones parten del mismo calendario y se prueban más de 1,000 recetas, la PG de recetas le gana al azar | Con 10 millones de movimientos, el azar cuesta más de 1 % más | E14 |
 | H24 | Si cada generación parte del último calendario, probar más recetas no basta | Con 10 millones de movimientos, el azar cuesta menos de 1 % más | E14 |
+| H25 | Si además todas las recetas hacen los mismos movimientos, la PG de recetas le gana al azar | Con 4 millones de movimientos, el azar cuesta más de 1 % más | E15 |
 
-Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12. H21 y H22 se agregaron el mismo día, con los de E7 y una parte de los de E11 y E12 a la vista, y antes de correr E13. H23 y H24 se agregaron después, con los de E13 y casi todos los de E12 a la vista, y antes de correr E14.
+Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12. H21 y H22 se agregaron el mismo día, con los de E7 y una parte de los de E11 y E12 a la vista, y antes de correr E13. H23 y H24 se agregaron después, con los de E13 y casi todos los de E12 a la vista, y antes de correr E14. H25 se agregó con los de E12 y las primeras corridas de E14 a la vista, y antes de correr E15.
 
 ### E6. Cada nodo del recocido es su propia ADF
 
@@ -373,6 +374,18 @@ E7 y E12 sugieren que evolucionar ayuda cuando se cumplen dos condiciones: todas
 - **Decide** el promedio de los dos torneos. Son dos intervalos, con 95 % de confianza para los dos a la vez.
 - **Secundario:** cuánto crece la ventaja de evolucionar al partir siempre del inicio, y las mismas comparaciones con un millón de movimientos.
 
+### E15. ¿La PG de recetas aprende a escoger o a hacer más?
+
+En E12, una receta hija hace de 3 a 5 veces más movimientos que una receta nueva. Hacer más baja el costo de esa receta, pero no da ventaja con el mismo gasto: alcanza para menos recetas. Puede ser la razón por la que la PG de recetas no le gana al azar, y la condición que falta en E14.
+
+E15 se agregó el 31 de diciembre, después de ver E12 y las primeras corridas de E14.
+
+- **Lo que cambia:** en `pg_mismo_gasto` y `recetas_al_azar_mismo_gasto`, cada receta se repite hasta hacer 5 movimientos por serie del torneo. Son 3,900 en MODELO2023 y 650 en DIV2. La mejor receta no se vuelve a aplicar.
+- **Lo que no cambia:** los dos métodos son los de E14 que siempre parten del inicio, con los mismos torneos y semillas (MODELO2023 y DIV2, 2001 a 2010).
+- **Gasto:** 4 millones de movimientos por corrida. Alcanza para unas 1,000 recetas en MODELO2023 y 6,000 en DIV2.
+- **Decide** el promedio de los dos torneos, con 95 % de confianza.
+- **Una medida sin predicción:** se prueban 300 programas nuevos al azar por muestra, sin evolucionar, y se ve cuánto depende el costo de hacer más movimientos (correlación de rangos). Se mide en las recetas de E3 y en los tres grupos de programas de E7, con las semillas 1001 a 1010.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -409,6 +422,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **E13.** No hay prueba corta de los costos. Solo se comprobó que el programa corre y cuánto tarda, con la semilla 9001.
 
 **E14.** No hay prueba corta. Con un millón de movimientos, en estos dos torneos, el azar cuesta 3.4 % menos que la PG si cada generación parte del último calendario, y 0.7 % menos si parte del inicio. De H24 ya se conoce una mitad: en MODELO2023, con 10 millones, el azar cuesta 1.2 % menos (E3).
+
+**E15.** Una semilla (3001). La correlación de rangos entre movimientos y costo fue de −0.91 a −0.94 en las recetas y de −0.30 a −0.51 en los programas. En las dos primeras parejas de E14 que parten del inicio, el azar costó menos que la PG. Los 5 movimientos por serie se escogieron con 40 recetas al azar en MODELO2023: la mejor rompe 157 reglas con 500 movimientos y 2 con 4,000. En una prueba de tiempo, con 1,000 movimientos por receta y 200,000 en total, la PG rompió 39 reglas y el azar 57 en DIV5, y ninguno rompió reglas en DIV2. No se miraron otros costos.
 
 **La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 

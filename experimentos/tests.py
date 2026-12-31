@@ -27,9 +27,10 @@ except ImportError as error:
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
                           e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, e12_herencia,
-                          e13_ligas, extras, figuras, rapido, soluciones)
+                          e13_ligas, e15_gasto, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
+from programa_genetico.motor_turnos_pg import Cal, evolucionar
 
 
 def escribir_csv(ruta, filas) -> None:
@@ -310,6 +311,41 @@ class RecetasTests(SimpleTestCase):
         """``una_corrida`` falla si el revisor no mide lo mismo que el algoritmo."""
         for metodo in ("recocido", "movimientos_al_azar"):
             e3_recetas.una_corrida(("DIV2", metodo, 7, 20_000))
+
+
+    def test_mismos_movimientos_en_cada_receta(self):
+        """E15: ninguna receta pasa del límite y el costo final es el de la mejor."""
+        cal, medidas = e3_recetas.calendario("DIV2", 3), []
+
+        def anotar(_, recetas, punto):
+            self.assertEqual(punto.evaluar(), cal.evaluar())
+            medidas.extend((i.resultado.movimientos, i.resultado.total) for i in recetas)
+
+        for heredar in (True, False):
+            medidas.clear()
+            r = evolucionar(cal, generaciones=3, tam_poblacion=6, repeticiones=0, semilla=2, heredar=heredar,
+                            acumular=False, gasto_fijo=200, al_evaluar=anotar)
+            self.assertEqual(len(medidas), 18)
+            self.assertLessEqual({m for m, _ in medidas}, {0, 200})
+            self.assertEqual(r.movimientos, sum(m for m, _ in medidas))
+            self.assertAlmostEqual(min(c for _, c in medidas), Cal(r.mejor_calendario).total, places=3)
+
+
+class GastoTests(SimpleTestCase):
+    """E15: cuánto depende el costo de hacer más movimientos."""
+
+    def test_correlacion_y_mejores(self):
+        self.assertEqual(e15_gasto.rangos([5, 1, 5, 9]), [1.5, 0, 1.5, 3])
+        self.assertAlmostEqual(e15_gasto.spearman([1, 2, 3, 4], [8, 7, 7, 1]), -0.9486832980505138)
+        r = e15_gasto.resumir([(10, 5.0)] * 9 + [(110, 1.0)])
+        self.assertEqual((r["programas"], r["movimientos"], r["correlacion"], r["veces"]), (10, 20, -1, 5.5))
+
+    def test_mide_los_mismos_programas_dos_veces(self):
+        for trabajo in ((e15_gasto.RECETAS, "DIV2", 5, 12), *((v, "MLB2023", 5, 12) for v in e15_gasto.PROGRAMAS)):
+            fila = e15_gasto.una_muestra(trabajo)
+            self.assertEqual(set(fila), set(e15_gasto.CAMPOS))
+            self.assertEqual(fila, e15_gasto.una_muestra(trabajo))
+            self.assertTrue(fila["movimientos"] > 0 and -1 <= fila["correlacion"] <= 1)
 
 
 class ProgramasTests(SimpleTestCase):
@@ -597,6 +633,21 @@ class AnalisisTests(SimpleTestCase):
         self.assertRegex(texto, r"\| `recetas_al_azar` \| `pg` \| 5 \| -[12]\.\d\d % .* \| no ayuda ")
         self.assertRegex(texto, r"parte del inicio: \+8\.\d\d % ")
         self.assertIn("| MODELO2023 | `pg` | 1,600 |", texto)
+
+    def test_mismo_gasto(self):
+        rng = random.Random(1)
+        with tempfile.TemporaryDirectory() as carpeta:
+            escribir_csv(Path(carpeta) / "e15_mismo_gasto.csv", [
+                {"torneo": t, "metodo": m, "semilla": s, "reglas": 2, "generaciones": 50,
+                 "km": 1e6 * rng.gauss(1.04 if m.startswith("rec") else 1, 1e-3)}
+                for t in ("DIV2", "MODELO2023") for m in ("recetas_al_azar_mismo_gasto", "pg_mismo_gasto") for s in range(5)])
+            escribir_csv(Path(carpeta) / "e15_gasto.csv", [
+                {"grupo": "recetas", "torneo": "DIV2", "semilla": s, "programas": 300, "movimientos": 1000,
+                 "correlacion": -0.9, "veces": 3.5} for s in range(3)])
+            texto = analisis_adf.e15(Path(carpeta))
+        self.assertRegex(texto, r"\| `pg_mismo_gasto` \| 5 \| \+[34]\.\d\d % .* \| ayuda ")
+        self.assertIn("| DIV2 | `pg_mismo_gasto` | 800 | 2.0 |", texto)
+        self.assertIn("| `recetas` | DIV2 | 3 | 1,000 | -0.90 (-0.90 a -0.90) | 3.5 |", texto)
 
     def test_figura_con_los_numeros_de_las_tablas(self):
         rng = random.Random(1)
