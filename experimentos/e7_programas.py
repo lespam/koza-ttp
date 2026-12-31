@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import multiprocessing
 import random
 import time
@@ -86,13 +87,15 @@ def contar_movimientos(modulo, nombre: str):
 class Problema:
     """Lo que comparten los tres métodos en una variante: las reglas y el punto de partida."""
 
-    def __init__(self, variante: str, semilla: int):
-        coords = cargar_equipos(30)
+    def __init__(self, variante: str, semilla: int, coords: dict | None = None):
+        coords = coords or cargar_equipos(30)  # {equipo: (latitud, longitud)}
+        # Series de una pareja: las que tocan si todas juegan lo mismo, y dos más. Con 30 equipos son 4.
+        self.maximo = math.ceil(SERIES / (len(coords) - 1)) + 2
         self.bloques = variante == "bloques"
         self.combinar = variante == "series_dos_adf"
         reglas = dict(divisiones=MLB_DIVISIONES, reglas_nivel=motor_bloques.REGLAS_BLOQUES) if self.bloques else {}
         self.instancia = Instancia(list(coords), lambda a, b: haversine(coords[a], coords[b]),
-                                   num_series=SERIES, dias_por_serie=DIAS, **reglas)
+                                   num_series=SERIES, dias_por_serie=DIAS, max_series_pareja=self.maximo, **reglas)
         rng = random.Random(semilla)
         if self.bloques:
             self.modulo, self.nombre, self.altura_max = motor_bloques, "crear_psets_bloques", 8
@@ -204,7 +207,7 @@ def medir_aparte(p: Problema, cal) -> tuple:
     reglas = sum(max(0, abs(casa[e] - CASA) - TOLERANCIA) for e in donde)
     for i, a in enumerate(sorted(donde)):
         for b in sorted(donde)[i + 1:]:
-            minimo, maximo = 0, 4
+            minimo, maximo = 0, p.maximo
             if p.bloques:
                 misma_liga = division[a][:2] == division[b][:2]
                 minimo, maximo = (4, 4) if division[a] == division[b] else (2, 2) if misma_liga else (0, 5)
@@ -215,8 +218,8 @@ def medir_aparte(p: Problema, cal) -> tuple:
 
 def una_corrida(trabajo: tuple) -> list:
     """Los métodos que faltan de una variante, desde el mismo inicio. Los hechos dan el presupuesto."""
-    variante, semilla, hechos, faltan, opciones = trabajo
-    p, filas, presupuesto = Problema(variante, semilla), [], hechos.get("pg")
+    variante, semilla, hechos, faltan, opciones, *coords = trabajo
+    p, filas, presupuesto = Problema(variante, semilla, *coords), [], hechos.get("pg")
     for k, metodo in enumerate(METODOS[variante]):
         if metodo not in faltan:
             continue

@@ -27,7 +27,7 @@ except ImportError as error:
 
 from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
                           e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, e12_herencia,
-                          extras, figuras, rapido, soluciones)
+                          e13_ligas, extras, figuras, rapido, soluciones)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 
@@ -427,6 +427,17 @@ class HerenciaTests(SimpleTestCase):
                 self.assertGreater(nuevos + 0.05 * (f["hijos"] + f["nuevos"]) + 1e-6, hijos)
         self.assertEqual([{f["calendario"] for f in filas} for (filas, _), _ in casos],
                          [{"padres", "otro", "siguiente"}, {"padres", "otro"}, *[{"padres"}] * 3])
+
+
+class LigasTests(SimpleTestCase):
+    def test_otra_liga(self):
+        """Los tres métodos cumplen las mismas reglas en una liga chica y hacen los mismos movimientos."""
+        filas = e13_ligas.una_corrida(("NPB_PACIFICO", 7, dict(generaciones=2, tam_poblacion=8)))
+        self.assertEqual([f["metodo"] for f in filas], list(e7_programas.METODOS["series"]))
+        self.assertEqual({(f["equipos"], f["multa"]) for f in filas}, {(6, 2914.2)})
+        self.assertLess(max(f["movimientos"] for f in filas), 1.1 * min(f["movimientos"] for f in filas))
+        self.assertEqual([e7_programas.Problema("series", 7, coords).maximo
+                          for coords in (None, *map(e13_ligas.cargar_liga, e13_ligas.LIGAS))], [4, 8, 8, 8, 10, 13])
 
 
 class AnalisisTests(SimpleTestCase):

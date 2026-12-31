@@ -213,8 +213,10 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H18 | Ajustar los números de la PG de recetas ayuda | Con los del repositorio, cuesta más de 1 % más | E11 |
 | H19 | Si todas las generaciones parten del mismo calendario, lo bueno se acumula de padres a hijos | Un hijo le gana a un programa nuevo en más de 75 de cada 100 parejas, en los cuatro grupos | E12 |
 | H20 | Si cada generación parte del calendario que dejó la anterior, lo bueno no se acumula | Una hija le gana a una receta nueva en menos de 60 de cada 100 parejas | E12 |
+| H21 | En otras ligas, con una ADF por serie, evolucionar también le gana al azar | El azar cuesta más de 1 % más | E13 |
+| H22 | Ahí la PG tampoco le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos | E13 |
 
-Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12.
+Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12. H21 y H22 se agregaron el mismo día, con los de E7 y una parte de los de E11 y E12 a la vista, y antes de correr E13.
 
 ### E6. Cada nodo del recocido es su propia ADF
 
@@ -335,6 +337,25 @@ Evolucionar solo ayuda si los hijos salen mejores que un programa nuevo al azar.
 - **Secundario:** las hijas de `recetas` en el calendario donde se eligió a sus padres, y si el mejor hijo le gana al mejor de los nuevos cuando entre todos hacen los mismos movimientos.
 - **¿Se gasta o no se hereda?** Las hijas de los dos grupos de recetas se miden también en otro calendario de inicio (11001 a 11010) que la corrida nunca usa. Si ahí ganan y en el siguiente no, la receta sí mejoró, pero su ventaja se gasta al usarla. Es una comparación secundaria. Se agregó con los resultados de los programas a la vista y antes de analizar los de las recetas.
 
+### E13. ¿Evolucionar gana también en otras ligas?
+
+La PG solo le ganó al azar con claridad en los programas de E7, y esa prueba usa una sola liga: los 30 equipos de MLB. E13 repite la variante de una ADF por serie en otras cinco.
+
+| Liga | Equipos | Máximo de series por pareja | Costo de cada juego que rompe una regla |
+| --- | --- | --- | --- |
+| `MLB_10`, de costa a costa | 10 | 8 | 10,352 km |
+| `LMP`, México | 10 | 8 | 2,825 km |
+| `KBO`, Corea | 10 | 8 | 741 km |
+| `LVBP`, Venezuela | 8 | 10 | 1,403 km |
+| `NPB_PACIFICO`, Japón | 6 | 13 | 2,914 km |
+
+- **Ligas:** las de `tesis/torneos.py`. LMP, LVBP y NPB son ligas que analiza la tesis. LMB sur no entra porque tiene 9 equipos y el algoritmo pide un número par.
+- **Lo que no cambia:** la temporada de E7 (54 series de 3 juegos, la mitad en casa), los tres métodos, las 50 generaciones de 100 programas y las 10 semillas (1001 a 1010). Los tres métodos hacen los mismos movimientos.
+- **Lo que cambia:** con menos rivales, cada pareja juega más series. El máximo son las que tocan si todas las parejas juegan lo mismo, y dos más. Con 30 equipos son 4, como en E7.
+- **Costo:** km, más una cantidad por cada juego que rompe una regla. Es la de E7 en proporción a la distancia media entre los equipos.
+- **Decide** el promedio de las cinco ligas. Son dos intervalos, con 95 % de confianza para los dos a la vez.
+- **Las otras dos variantes no se repiten.** La segunda ADF no mostró ventaja, y la ADF por nivel necesita divisiones.
+
 ### Lo que ya sabemos
 
 Las predicciones salen de pruebas cortas con otros calendarios.
@@ -367,6 +388,8 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **E11.** No hay prueba corta de los costos. Solo se comprobó que el programa corre. La predicción sale de E9: las recetas crecen y casi todas dan el mismo resultado. Otros números pueden corregir una parte.
 
 **E12.** Una semilla (9001), con las recetas en DIV2 y DIV4. En la segunda mitad de la corrida, los hijos ganan de 98 a 99 de cada 100 parejas en los tres grupos de programas, 93 y 98 en las recetas que siempre parten del inicio, y 52 y 55 en las recetas que parten del último calendario.
+
+**E13.** No hay prueba corta de los costos. Solo se comprobó que el programa corre y cuánto tarda, con la semilla 9001.
 
 **La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 

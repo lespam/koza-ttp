@@ -1,4 +1,4 @@
-"""Análisis de E6 a E12: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
+"""Análisis de E6 a E13: variantes de ADF, herencia, cambios de turnos, diversidad y configuración de la PG.
 
     python -m experimentos.analisis_adf > experimentos/resultados/ADF.md
 
@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion, e12_herencia
+from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion, e12_herencia, e13_ligas
 from experimentos.analisis import (NUEVOS, agrupar, diferencias, efecto, en_un_torneo, media_con_intervalo, porcentaje,
                                    tabla)
 from experimentos.e6_nodos import PRACTICA, con_el_tiempo_de, metodo_de
@@ -78,6 +78,11 @@ PIEZAS_E11 = (
     ("Ajustar los números de la PG", "pg", "pg_ajustada"),
     ("Ajustar los números de las recetas al azar", "recetas_al_azar", "recetas_al_azar_ajustadas"),
     ("La PG ajustada, contra recetas al azar sin ajustar", "recetas_al_azar", "pg_ajustada"),
+)
+
+PIEZAS_E13 = (
+    ("Evolucionar, con una ADF por serie", "programas_al_azar", "pg"),
+    ("La PG contra sus movimientos sueltos", "movimientos_sueltos", "pg"),
 )
 
 
@@ -333,10 +338,10 @@ def e12(carpeta: Path) -> str:
         return ""
 
     def de_cada_100(valores):
-        return "{:.0f} ({:.0f} a {:.0f})".format(*(100 * v for v in media_con_intervalo(valores, len(e12_herencia.DECIDEN))))
+        return "{:.0f} ({:.0f} a {:.0f})".format(*(100 * v for v in media_con_intervalo(valores, len(deciden))))
 
-    renglones = []
-    for clave in (*e12_herencia.DECIDEN, *(c for c in grupos if c not in e12_herencia.DECIDEN)):
+    renglones, deciden = [], e12_herencia.DECIDEN
+    for clave in (*(c for c in deciden if c in grupos), *(c for c in grupos if c not in deciden)):
         por_semilla = [[mean(x) for x in zip(*una)] for una in grupos[clave].values()]
         primera, segunda, mejor, *movimientos = zip(*por_semilla)
         renglones.append([f"`{clave[0]}`", clave[1], len(por_semilla), *map(de_cada_100, (primera, segunda, mejor)),
@@ -348,6 +353,20 @@ def e12(carpeta: Path) -> str:
                  "Por programa nuevo"], renglones))
 
 
+def e13(carpeta: Path) -> str:
+    filas, ligas, rotas = leer_filas(carpeta / "e13_ligas.csv"), tuple(e13_ligas.LIGAS), defaultdict(list)
+    if not filas:
+        return ""
+    for f in filas:
+        rotas[f["metodo"], f["liga"]].append(int(f["reglas"]))
+    costos = agrupar((f["metodo"], f["semilla"], f["liga"], float(f["km"]) + int(f["reglas"]) * float(f["multa"]))
+                     for f in filas)
+    return "\n\n".join((
+        "Decide el promedio de las cinco ligas.\n\n" + comparar(costos, PIEZAS_E13, ligas, ligas, len(PIEZAS_E13)),
+        "Juegos que rompen una regla, en promedio:\n\n" + tabla(
+            ["Método", *ligas], [[f"`{m}`", *(f"{mean(rotas[m, x]):.1f}" for x in ligas)] for m in costos])))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
@@ -357,7 +376,8 @@ def main() -> None:
                              ("E9. Cuánta diversidad conserva la PG de recetas", e9),
                              ("E10. Terminales nuevos para la regla de temperatura", e10),
                              ("E11. Los números de la PG de recetas", e11),
-                             ("E12. ¿Lo bueno de un programa pasa a sus hijos?", e12)):
+                             ("E12. ¿Lo bueno de un programa pasa a sus hijos?", e12),
+                             ("E13. ¿Evolucionar gana también en otras ligas?", e13)):
         texto = analizar(a.carpeta)
         if texto:
             print(f"## {titulo}\n\n{texto}\n")
