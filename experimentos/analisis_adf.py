@@ -17,7 +17,7 @@ from statistics import mean
 
 from experimentos import e2_piezas, e3_recetas, e10_terminales, e11_configuracion
 from experimentos.analisis import NUEVOS, agrupar, diferencias, efecto, en_un_torneo, porcentaje, tabla
-from experimentos.e6_nodos import PRACTICA
+from experimentos.e6_nodos import PRACTICA, con_el_tiempo_de, metodo_de
 from experimentos.e8_cambios import TRAMOS
 from experimentos.rapido import CASTIGO, MOVIMIENTOS, leer_filas
 from experimentos.torneos import KM_POR_MILLA, TORNEOS
@@ -144,20 +144,28 @@ def que_aprendieron(reglas: list, metodo: str) -> str:
 
 def e6(carpeta: Path) -> str:
     todas, partes = leer_filas(carpeta / "e6_nodos.csv"), []
+    mismo_tiempo = leer_filas(carpeta / "e6_nodos_mismo_tiempo.csv")
     for pasos in sorted({int(f["pasos"]) for f in todas}):
         filas = [f for f in todas if int(f["pasos"]) == pasos]
         torneos = [t for t in TORNEOS if any(f["torneo"] == t for f in filas)]
-        costos = agrupar(por_entrenamiento(filas))
+        costos = agrupar(por_entrenamiento(filas + mismo_tiempo))
         segundos = defaultdict(list)
         for f in filas:
-            segundos[f["variante"].rpartition("_")[0] if f["variante"][-1].isdigit() else f["variante"]].append(
-                float(f["segundos"]))
+            segundos[metodo_de(f["variante"])].append(float(f["segundos"]))
         base = sum(segundos["a_mano"]) / len(segundos["a_mano"])
         partes += [f"### {pasos:,} pasos\n\nDecide el promedio de {', '.join(DECIDEN_E6)}.\n\n"
                    + comparar(costos, PIEZAS_E6, DECIDEN_E6, torneos, len(PIEZAS_E6)),
                    "Comparaciones secundarias:\n\n" + comparar(costos, OTRAS_E6, DECIDEN_E6, torneos, 1),
                    "Tiempo contra el algoritmo de E2, con los mismos pasos:\n\n" + tabla(
                        ["Método", "Tiempo"], [[f"`{m}`", f"{sum(s) / len(s) / base:.2f}"] for m, s in segundos.items()])]
+        if mismo_tiempo:
+            partes.append("Con el mismo tiempo (comprobación agregada después de ver los resultados):\n\n" + comparar(
+                costos, [(pieza, con_el_tiempo_de(m, pasos), m) for pieza, _, m in OTRAS_E6[:2]], DECIDEN_E6, torneos, 1))
+    repeticion = leer_filas(carpeta / "e6_repeticion.csv")
+    if repeticion:
+        partes.append("### Repetición de H8\n\nOtros entrenamientos y otros calendarios de prueba (agregada después de "
+                      "ver los resultados).\n\n"
+                      + comparar(agrupar(por_entrenamiento(repeticion)), PIEZAS_E6[:1], DECIDEN_E6, TORNEOS, 1))
     reglas = leer_filas(carpeta / "e6_nodos_reglas.csv")
     for metodo in ("una_por_nodo", "azar") if todas and reglas else ():
         n = sum(f["metodo"] == metodo for f in reglas)

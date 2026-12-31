@@ -235,6 +235,11 @@ Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se 
 - **Prueba:** los 7 torneos con 10 calendarios nuevos (5001 a 5010) y 300,000 pasos. Deciden DIV5, MLB2019 y MLB2023, porque nadie practicó en ellos.
 - **Secundario:** 10 millones de pasos en esos tres torneos, con los calendarios 5001 y 5002, y el tiempo de cada método.
 
+**Agregado el 31 de diciembre, después de ver los resultados de E6.** No cambia las conclusiones de H8, H9 y H10. Las tablas lo dicen.
+
+- **Repetición de H8.** Con 12 entrenamientos, los programas al azar costaron 2.3 % más que la PG (de 0.7 a 3.9). El intervalo contiene 1 %, así que H8 quedó sin conclusión. La repetición usa 24 entrenamientos nuevos (313 a 336) y 10 calendarios de prueba nuevos (5011 a 5020). Solo compara `azar` con `una_por_nodo`, con el mismo esfuerzo, los mismos torneos que deciden y el mismo margen. La predicción es la de H8. Es una sola comparación, con 95 % de confianza. Con la variación de E6, el intervalo sería de ±0.7 puntos. Se analiza una vez, al terminar los 24, y se reporta aparte de los 12 primeros.
+- **El mismo tiempo.** Un paso con programas tarda de 1.4 a 2 veces lo que un paso del algoritmo de E2. Aquí ese algoritmo corre todos los pasos que caben en el tiempo de `una_por_nodo` y en el de `ajuste_con_informacion`, desde los mismos calendarios. Pregunta si lo que se gana por paso también se gana por minuto. No tiene predicción.
+
 ### E7. Qué ADF y qué se hereda
 
 **Programas** (`e7_programas.py`). Son las variantes de ADF que ya tenía el repositorio: una ADF por serie, dos ADF, y una ADF por nivel de la liga (`motor_bloques.py`). Cada programa empieza de nuevo desde el mismo calendario.

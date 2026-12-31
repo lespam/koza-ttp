@@ -236,6 +236,14 @@ class RapidoTests(SimpleTestCase):
         self.assertEqual(len(pruebas), (len(e6_nodos.METODOS) + 2) * 2)
         rapido.completar(self.carpeta / "e6.csv", pruebas)  # el revisor mide cada solución
 
+    def test_nodos_con_el_mismo_tiempo(self):
+        """El algoritmo de E2 recibe el triple de pasos cuando el otro método tarda el triple por paso."""
+        filas = [dict(variante=v, torneo="DIV1", inicio=i, pasos=1000, segundos=s) for i in (1, 2) for v, s in
+                 {"a_mano": 1, "una_por_nodo_301": 2, "una_por_nodo_302": 4, "ajuste_con_informacion_301": 1.5}.items()]
+        corridas = e6_nodos.corridas_en_el_mismo_tiempo(filas)
+        self.assertEqual(sorted((c["pasos"], c["inicio"]) for c in corridas), [(1500, 1), (1500, 2), (3000, 1), (3000, 2)])
+        rapido.completar(self.carpeta / "e6_mismo_tiempo.csv", corridas)
+
 
 class OperadoresTests(SimpleTestCase):
     """E1: las fórmulas y el conteo rápido contra el cruce real de la tesis."""
@@ -462,6 +470,14 @@ class AnalisisTests(SimpleTestCase):
                  "distancia": 1e6 * rng.gauss(1, 1e-3) * (extra.get(m, 1) if t in analisis_adf.DECIDEN_E6 else 2)}
                 for m in (*e6_nodos.METODOS, "a_mano", "a_mano_en_nodos") for i in range(2) for t in TORNEOS
                 for r in (range(1) if m.startswith("a_mano") else range(301, 306))])
+            escribir_csv(Path(carpeta) / "e6_nodos_mismo_tiempo.csv", [
+                {"variante": e6_nodos.con_el_tiempo_de(m, 1000), "inicio": i, "torneo": t, "pasos": 2000, "reglas": 0,
+                 "distancia": 0.98e6 * rng.gauss(1, 1e-3)}
+                for m in e6_nodos.CON_SU_TIEMPO for i in range(2) for t in TORNEOS])
+            escribir_csv(Path(carpeta) / "e6_repeticion.csv", [
+                {"variante": f"{m}_{r}", "inicio": i, "torneo": t, "reglas": 0,
+                 "distancia": 1e6 * rng.gauss(1, 1e-3) * extra.get(m, 1)}
+                for m in ("una_por_nodo", "azar") for i in range(2) for t in TORNEOS for r in range(313, 319)])
             escribir_csv(Path(carpeta) / "e7_recetas.csv", [
                 {"metodo": m, "semilla": r, "torneo": t, "reglas": 0, "km": (1.05 if m == "pg_sin_adf" else 1) * 1e6
                  * rng.gauss(1, 1e-3)} for m in e3_recetas.VARIANTES for r in range(5) for t in e3_recetas.TORNEOS])
@@ -489,11 +505,14 @@ class AnalisisTests(SimpleTestCase):
                 for m in e11_configuracion.METODOS for c in range(3) for t in e11_configuracion.PRACTICA])
             nodos, recetas, terminales, numeros = (
                 f(Path(carpeta)) for f in (analisis_adf.e6, analisis_adf.e7, analisis_adf.e10, analisis_adf.e11))
+        nodos, _, repeticion = nodos.partition("### Repetición de H8")
         renglones = {tuple(c.strip(" `") for c in r.split("|")[2:4]): [c.strip() for c in r.split("|")[4:7]]
                      for r in "\n".join((nodos, recetas, terminales, numeros)).splitlines() if r.startswith("| ")}
         for pareja, efecto, conclusion in ((("azar", "una_por_nodo"), 3, "ayuda"),
                                            (("juntas", "una_por_nodo"), 0, "no ayuda"),
                                            (("a_mano", "a_mano_en_nodos"), 1, None),
+                                           ((e6_nodos.con_el_tiempo_de("una_por_nodo", 1000), "una_por_nodo"), -2,
+                                            "no ayuda"),
                                            (("pg_sin_adf", "pg"), 5, "ayuda"),
                                            (("recetas_al_azar_por_turno", "pg_por_turno"), 0, "no ayuda"),
                                            (("series movimientos_sueltos", "series pg"), -50, "no ayuda"),
@@ -507,6 +526,7 @@ class AnalisisTests(SimpleTestCase):
             self.assertAlmostEqual(float(texto.split(" ")[0]), efecto, delta=0.2)
             self.assertIn(dice, (conclusion,) if conclusion else ("ayuda", "no ayuda", "sin conclusión"))
         self.assertIn("| `azar` | 2.00 |", nodos)
+        self.assertRegex(repeticion, r"\| `azar` \| `una_por_nodo` \| 6 \| \+[23]\.\d\d % .* \| ayuda ")
         self.assertIn("| `pg_ajustada` | 3 | +0.0 % | +10.0 % | +20.0 % |", numeros)
         self.assertRegex(recetas, r"\n\| 200 \| -[56]\.\d\d % .*\n\| 4,000 \| [-+]0\.\d\d % ")
 
