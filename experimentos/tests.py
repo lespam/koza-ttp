@@ -409,8 +409,8 @@ class ConfiguracionTests(SimpleTestCase):
 
 class HerenciaTests(SimpleTestCase):
     def test_comparar(self):
-        self.assertEqual(e12_herencia.comparar([(1, 10), (2, 30)], [(1, 5), (3, 35)]),
-                         dict(hijos=2, nuevos=2, gana=0.625, mejor=0.5, movimientos_hijos=20, movimientos_nuevos=20))
+        self.assertEqual(e12_herencia.comparar([(1, 10), (2, 30)], [(1, 5), (3, 35)]), dict(
+            hijos=2, nuevos=2, gana=0.625, empatan=0.25, mejor=0.5, movimientos_hijos=20, movimientos_nuevos=20))
 
     def test_medir_no_cambia_la_corrida(self):
         """La PG termina en el mismo costo que en E3 y E7, y los programas nuevos gastan lo que los hijos."""
@@ -571,7 +571,11 @@ class AnalisisTests(SimpleTestCase):
                  "mejor": 0.5, "movimientos_hijos": 10, "movimientos_nuevos": 2000}
                 for g, c in e12_herencia.DECIDEN for t, n in (("DIV2", 4), ("DIV4", 9)) for s in range(3)
                 for k in range(1, n + 1)])
+            escribir_csv(Path(carpeta) / "e12_empates.csv", [
+                {"grupo": "recetas", "calendario": "siguiente", "torneo": "DIV2", "semilla": s, "generacion": k,
+                 "gana": 0.55, "empatan": 0 if k < 2 else 0.8} for s in range(3) for k in range(1, 5)])
             texto = analisis_adf.e12(Path(carpeta))
+        self.assertIn("| `recetas` | siguiente | 3 | 80 (80 a 80) | 15 (15 a 15) | 5 (5 a 5) |", texto)
         for grupo, donde in e12_herencia.DECIDEN:
             self.assertIn(f"| `{grupo}` | {donde} | 3 | 60 (60 a 60) | 90 (90 a 90) | 50 (50 a 50) | 10 | 2,000 |", texto)
 

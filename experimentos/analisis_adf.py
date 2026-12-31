@@ -327,19 +327,27 @@ def e11(carpeta: Path) -> str:
         "repositorio:\n\n" + tabla(["Método", "Configuraciones", "La mejor", "La de en medio", "La peor"], renglones)))
 
 
-def e12(carpeta: Path) -> str:
-    corridas = defaultdict(list)
-    for f in leer_filas(carpeta / "e12_herencia.csv"):
+def mitades(ruta: Path) -> dict:
+    """{(grupo, calendario): {semilla: [(filas de la primera mitad, filas de la segunda) de cada corrida]}}."""
+    corridas, grupos = defaultdict(list), defaultdict(lambda: defaultdict(list))
+    for f in leer_filas(ruta):
         corridas[f["grupo"], f["calendario"], f["semilla"], f["torneo"]].append(f)
-    grupos = defaultdict(lambda: defaultdict(list))  # {(grupo, calendario): {semilla: [una lista por corrida]}}
     for (grupo, donde, semilla, _), filas in corridas.items():
         a_la_mitad = max(int(f["generacion"]) for f in filas) / 2
-        primera, segunda = ([f for f in filas if (int(f["generacion"]) > a_la_mitad) == x] for x in (False, True))
-        grupos[grupo, donde][semilla].append([mean(float(f[dato]) for f in parte) for dato, parte in (
-            ("gana", primera), ("gana", segunda), ("mejor", segunda), ("movimientos_hijos", segunda),
-            ("movimientos_nuevos", segunda))])
+        grupos[grupo, donde][semilla].append(
+            [[f for f in filas if (int(f["generacion"]) > a_la_mitad) == x] for x in (False, True)])
+    return grupos
+
+
+def e12(carpeta: Path) -> str:
+    grupos, empates = mitades(carpeta / "e12_herencia.csv"), mitades(carpeta / "e12_empates.csv")
     if not grupos:
         return ""
+
+    def por_semilla(corridas, datos):
+        """Una fila por semilla: el promedio de sus corridas. ``datos`` son (mitad, dato)."""
+        return [[mean(mean(float(f[dato]) for f in c[mitad]) for c in una) for mitad, dato in datos]
+                for una in corridas.values()]
 
     def de_cada_100(valores):
         return "{:.0f} ({:.0f} a {:.0f})".format(
@@ -347,16 +355,24 @@ def e12(carpeta: Path) -> str:
 
     renglones, deciden = [], e12_herencia.DECIDEN
     for clave in (*(c for c in deciden if c in grupos), *(c for c in grupos if c not in deciden)):
-        por_semilla = [[mean(x) for x in zip(*una)] for una in grupos[clave].values()]
-        primera, segunda, mejor, *movimientos = zip(*por_semilla)
-        renglones.append([f"`{clave[0]}`", clave[1], len(por_semilla), *map(de_cada_100, (primera, segunda, mejor)),
+        primera, segunda, mejor, *movimientos = zip(*por_semilla(grupos[clave], (
+            (0, "gana"), (1, "gana"), (1, "mejor"), (1, "movimientos_hijos"), (1, "movimientos_nuevos"))))
+        renglones.append([f"`{clave[0]}`", clave[1], len(primera), *map(de_cada_100, (primera, segunda, mejor)),
                           *(f"{mean(m):,.0f}" for m in movimientos)])
-    return ("De cada 100 parejas de un hijo y un programa nuevo al azar, cuántas gana el hijo. Sin herencia serían 50. El "
-            "que gana un torneo de tres le gana a 75 de cada 100 programas de su generación. Los intervalos se cortan "
-            "en 0 y en 100.\n\n" + tabla(
-                ["Grupo", "Calendario", "Semillas", "Primera mitad de la corrida", "Segunda mitad",
-                 "Segunda mitad: el mejor hijo contra el mejor nuevo, con el mismo gasto", "Movimientos por hijo",
-                 "Por programa nuevo"], renglones))
+    texto = ("De cada 100 parejas de un hijo y un programa nuevo al azar, cuántas gana el hijo. Sin herencia serían 50. El "
+             "que gana un torneo de tres le gana a 75 de cada 100 programas de su generación. Los intervalos se cortan "
+             "en 0 y en 100.\n\n" + tabla(
+                 ["Grupo", "Calendario", "Semillas", "Primera mitad de la corrida", "Segunda mitad",
+                  "Segunda mitad: el mejor hijo contra el mejor nuevo, con el mismo gasto", "Movimientos por hijo",
+                  "Por programa nuevo"], renglones))
+    if empates:
+        partes = {clave: [(e, g - e / 2, 1 - g - e / 2) for e, g in por_semilla(c, ((1, "empatan"), (1, "gana")))]
+                  for clave, c in empates.items()}
+        texto += ("\n\nEn la tabla de arriba, un empate cuenta la mitad. Aquí está aparte, en la segunda mitad de la corrida. "
+                  "Se agregó después de ver esa tabla.\n\n" + tabla(
+                      ["Grupo", "Calendario", "Semillas", "Empatan", "Gana el hijo", "Gana el nuevo"],
+                      [[f"`{g}`", donde, len(p), *map(de_cada_100, zip(*p))] for (g, donde), p in partes.items()]))
+    return texto
 
 
 def e13(carpeta: Path) -> str:

@@ -338,6 +338,7 @@ Evolucionar solo ayuda si los hijos salen mejores que un programa nuevo al azar.
 - **Decide** el promedio de la segunda mitad de cada corrida. En las recetas se promedian los cinco calendarios. Son cinco intervalos, con 95 % de confianza para todos a la vez.
 - **Secundario:** las hijas de `recetas` en el calendario donde se eligió a sus padres, y si el mejor hijo le gana al mejor de los nuevos cuando entre todos hacen los mismos movimientos.
 - **¿Se gasta o no se hereda?** Las hijas de los dos grupos de recetas se miden también en otro calendario de inicio (11001 a 11010) que la corrida nunca usa. Si ahí ganan y en el siguiente no, la receta sí mejoró, pero su ventaja se gasta al usarla. Es una comparación secundaria. Se agregó con los resultados de los programas a la vista y antes de analizar los de las recetas.
+- **Cuántas parejas empatan.** Se agregó el 31 de diciembre, después de ver los resultados de E12. Un empate cuenta la mitad, así que las 55 de cada 100 que gana la hija de `recetas` pueden venir de muchos empates. Repite esas mismas corridas y guarda los empates aparte, en `e12_empates.csv`. No tiene predicción.
 
 ### E13. ¿Evolucionar gana también en otras ligas?
 
