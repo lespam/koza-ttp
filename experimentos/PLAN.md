@@ -217,7 +217,7 @@ La regla es la misma de la sección 2: se quita una pieza, se mide cuánto más 
 | H22 | Ahí la PG tampoco le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos | E13 |
 | H23 | Si todas las generaciones parten del mismo calendario y se prueban más de 1,000 recetas, la PG de recetas le gana al azar | Con 10 millones de movimientos, el azar cuesta más de 1 % más | E14 |
 | H24 | Si cada generación parte del último calendario, probar más recetas no basta | Con 10 millones de movimientos, el azar cuesta menos de 1 % más | E14 |
-| H25 | Si además todas las recetas hacen los mismos movimientos, la PG de recetas le gana al azar | Con 4 millones de movimientos, el azar cuesta más de 1 % más | E15 |
+| H25 | Si todas las generaciones parten del mismo calendario y todas las recetas hacen los mismos movimientos, la PG de recetas le gana al azar | Con 4 millones de movimientos, el azar cuesta más de 1 % más | E15 |
 
 Las demás comparaciones no tienen predicción. Se reportan igual. H15 y H16 se agregaron el mismo día, cuando E7 ya corría y antes de correr E10. H17 y H18 se agregaron cuando E10 ya corría, con los resultados de E7 y E9 a la vista y antes de correr E11. H19 y H20 se agregaron el 31 de diciembre, durante el barrido de E11, con los resultados de E3, E6, E7 y E9 a la vista y antes de correr E12. H21 y H22 se agregaron el mismo día, con los de E7 y una parte de los de E11 y E12 a la vista, y antes de correr E13. H23 y H24 se agregaron después, con los de E13 y casi todos los de E12 a la vista, y antes de correr E14. H25 se agregó con los de E12 y las primeras corridas de E14 a la vista, y antes de correr E15.
 
