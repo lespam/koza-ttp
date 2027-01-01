@@ -579,6 +579,18 @@ class ViajanteTests(SimpleTestCase):
             self.assertEqual(notas, otras)
             self.assertNotEqual(parejas, otras_parejas)
 
+    def test_el_azar_avanza_a_la_vez_que_la_pg(self):
+        """Termina las mismas generaciones, cada una al gastar lo que llevaba la PG."""
+        pg, _, notas, *_ = self.correr("ultimo", "igual")
+        random.seed(1)
+        primeros = [e16_viajante.al_azar(self.psets) for _ in range(40)]
+        azar = e16_viajante.Busqueda(self.x, self.inicio, "ultimo", "igual")
+        gastos = [m for _, m, *_ in notas]
+        del_azar = e16_viajante.al_ritmo_de_la_pg(azar, primeros, self.psets, gastos, pg.cierres)
+        self.assertEqual(len(azar.cierres), len(pg.cierres))
+        for suyos, de_la_pg in zip([*azar.cierres, *(m for _, m, *_ in del_azar)], [*pg.cierres, *gastos]):
+            self.assertIn(suyos - de_la_pg, range(5 * self.x.n))  # se pasa por menos de un programa
+
     def test_la_poblacion_mejora(self):
         """Una falla en la selección no puede pasar por un empate con el azar."""
         random.seed(2)
@@ -604,17 +616,22 @@ class ViajanteTests(SimpleTestCase):
                 mock.patch.object(analisis_viajante, "DECISIVOS", (30, 60)), \
                 mock.patch.object(analisis_viajante, "COMBINACIONES", [
                     (p, g, h) for h in (60, 30) for p in e16_viajante.PUNTOS for g in e16_viajante.GASTOS]), \
-                mock.patch.object(analisis_viajante, "PATRON", ("fijo", "igual", 60)):
+                mock.patch.object(analisis_viajante, "PATRON", ("fijo", "igual", 60)), \
+                mock.patch.object(analisis_viajante, "A_LA_VEZ", [("ultimo", "igual", 60)]):
             for _ in range(2):
-                for extra in (["--poblacion", "10"], ["--gasto"]):
-                    salida = Path(carpeta) / ("e16_gasto.csv" if "--gasto" in extra else "e16_viajante.csv")
+                for nombre, *extra in (("viajante", "--poblacion", "10"), ("mismo_ritmo", "--poblacion", "10", "--ritmo"),
+                                       ("gasto", "--gasto")):
+                    salida = Path(carpeta) / f"e16_{nombre}.csv"
                     with mock.patch("sys.argv", ["e16", "--semillas", "1", "3", "--instancias", "eil51", "st70",
                                                  "--procesos", "2", "--salida", str(salida), *extra]):
                         e16_viajante.main()
                 self.assertEqual([len(rapido.leer_filas(Path(carpeta) / f"e16_{x}.csv"))
-                                  for x in ("viajante", "viajante_hijos", "gasto")], [3 * 2 * 4 * 12, 3 * 2 * 4 * 2, 6])
+                                  for x in ("viajante", "viajante_hijos", "mismo_ritmo", "gasto")],
+                                 [3 * 2 * 4 * 12, 3 * 2 * 4 * 2, 3 * 2 * 2 * 4, 6])
+                self.assertEqual(len(list(Path(carpeta).iterdir())), 4)
             texto = analisis_viajante.escribir(Path(carpeta))
         self.assertIn("| Siempre de la misma ruta | 5 por ciudad | 60 | 3 |", texto)
+        self.assertIn("| De la última ruta | 5 por ciudad | 60 | 3 |", texto.split("## Si el azar avanza a la vez que la PG")[1])
         self.assertIn("la correlación de rangos", texto)
 
     def test_la_combinacion_que_faltaba(self):

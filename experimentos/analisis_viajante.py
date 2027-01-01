@@ -30,6 +30,7 @@ NOMBRES = {"fijo": "Siempre de la misma ruta", "ultimo": "De la última ruta", "
 COMBINACIONES = [(punto, gasto, hito) for hito in reversed(DECISIVOS) for punto in PUNTOS for gasto in reversed(GASTOS)]
 NOMBRES_E17 = {"fijo": "Siempre del mismo calendario", "ultimo": "Del último calendario"}
 PATRON = ("fijo", "igual", HITOS[-1])  # la única combinación con las tres condiciones
+A_LA_VEZ = [("ultimo", gasto, hito) for gasto in reversed(GASTOS) for hito in HITOS]
 
 # E17: qué combinaciones de inicio y recetas deciden una hipótesis, en cada archivo
 DECIDEN_E17 = {"e17_recetas_seguidas.csv": {("ultimo", 208): "H30"},
@@ -226,11 +227,24 @@ def escribir(carpeta: Path) -> str:
     muestra = leer_filas(carpeta / "e16_gasto.csv")
     if muestra:
         partes += ["Si cada programa hace los movimientos que quiera:", correlacion(muestra)]
+    ritmo = leer_filas(carpeta / "e16_mismo_ritmo.csv")
+    if ritmo:
+        partes += [
+            "## Si el azar avanza a la vez que la PG",
+            "Esta comprobación no estaba en el plan. Desde la última ruta, cada generación que termina acorta la ruta de la "
+            "que parte la siguiente. Los dos métodos no terminan sus generaciones con los mismos movimientos: la PG no "
+            "cuenta los programas repetidos, y con los movimientos que quiera, sus programas hacen más. Aquí el azar las "
+            "termina cuando la PG termina las suyas.",
+            comparar(costos_de(filas + ritmo), "azar_ritmo", A_LA_VEZ, instancias, len(A_LA_VEZ))]
     partes += ["## Con las instancias como repeticiones", por_instancia(costos, instancias)]
     chica = leer_filas(carpeta / "e16_poblacion_16.csv")
     if chica:
         partes += ["## Con la población de las recetas (16)",
                    comparar(costos_de(chica), "azar", COMBINACIONES, instancias_de(chica), len(COMBINACIONES))]
+    ritmo = leer_filas(carpeta / "e16_mismo_ritmo_16.csv")
+    if ritmo:
+        partes += ["Si el azar avanza a la vez que la PG:",
+                   comparar(costos_de(chica + ritmo), "azar_ritmo", A_LA_VEZ, instancias_de(chica), len(A_LA_VEZ))]
     con, sin = ("pg", *PATRON), ("azar", *PATRON)
     partes += ["## En cada instancia, con las tres condiciones", tabla(
         ["Instancia", "Óptimo", "Cuánto más cuesta el azar", "PG, arriba del óptimo"],

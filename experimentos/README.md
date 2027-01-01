@@ -60,8 +60,8 @@ Las tablas están en [resultados/ADF.md](resultados/ADF.md). Las hipótesis H8 a
 En los torneos, evolucionar le ganó al azar solo cuando se juntaban tres condiciones: ninguna generación parte de lo que dejó la anterior, se prueban unos 1,000 programas o más, y la ventaja no viene de hacer más movimientos. Las tablas están en [resultados/VIAJANTE.md](resultados/VIAJANTE.md). Las hipótesis H26 a H33 están en las secciones 13 a 15 del plan.
 
 1. **Con las tres condiciones, evolucionar también gana en el problema del viajante.** Los programas al azar cuestan 27.0 % más (de 24.5 a 29.6), y pasa en las 23 instancias.
-2. **No todas son necesarias.** Evolucionar también gana si cada generación parte de la última ruta, pero solo al principio: 18.6 % con 200 programas y 0.7 % con 2,000. Esa predicción falló.
-3. **Esa ventaja del principio necesita muchos programas por generación.** Con 16 en lugar de 100 desaparece (−0.2 %, de −3.9 a 3.7).
+2. **No todas son necesarias.** Evolucionar también gana si cada generación parte de la última ruta, pero solo al principio: 18.6 % con 200 programas y 0.7 % con 2,000. Esa predicción falló. Una parte de esa ventaja viene de que la PG no cuenta los programas repetidos y termina antes sus generaciones. Si el azar las termina a la vez que la PG, son 10.4 % con 200 programas (de 8.7 a 12.0) y 0.1 % con 2,000. Esta comprobación no estaba en el plan.
+3. **Esa ventaja del principio necesita muchos programas por generación.** Con 16 en lugar de 100 desaparece (−0.2 %, de −3.9 a 3.7). Si el azar termina sus generaciones a la vez que la PG, son −3.6 % (de −7.3 a 0.4).
 4. **Un hijo le gana con claridad a un programa nuevo solo si todas las generaciones parten de la misma ruta:** 89 a 97 de cada 100 parejas, contra 55 a 58.
 5. **Los movimientos sueltos no siempre ganan.** Si cada programa hace los movimientos que quiera, cuestan 4.6 % más que la PG. Esa predicción también falló. Los programas al azar también les ganan.
 
@@ -137,6 +137,8 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | Tablas de E6 a E15 | `python -m experimentos.analisis_adf` | 2 s |
 | E16 | `python -m experimentos.e16_viajante` | 28 min |
 | E16, con la población de las recetas | `python -m experimentos.e16_viajante --poblacion 16 --semillas 1 10 --salida experimentos/resultados/e16_poblacion_16.csv` | 13 min |
+| E16, con el azar que avanza a la vez que la PG | `python -m experimentos.e16_viajante --ritmo` | 10 min |
+| E16, lo mismo con la población de las recetas | `python -m experimentos.e16_viajante --ritmo --poblacion 16 --semillas 1 10 --salida experimentos/resultados/e16_mismo_ritmo_16.csv` | 5 min |
 | E16, programas al azar | `python -m experimentos.e16_viajante --gasto` | 5 s |
 | E17 | `pypy3 -m experimentos.e17_recetas_seguidas` | 29 min |
 | E17, con la población de E16 | `pypy3 -m experimentos.e17_recetas_seguidas --poblacion 100 --puntos ultimo fijo --hitos 200 500 1000 --salida experimentos/resultados/e17_poblacion_100.csv` | 26 min |

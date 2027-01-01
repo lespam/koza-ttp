@@ -500,6 +500,13 @@ Lo vimos al final, con los resultados a la vista y en un solo problema. Por eso 
 
 **Límites.** Es un solo problema más, y los programas se hicieron parecidos a las recetas de béisbol a propósito. Si el patrón se cumple, dos problemas siguen sin ser todos.
 
+**Una comprobación que no estaba en el plan.** La agregamos el 1 de enero de 2027, después de todos los resultados. La PG no cuenta los programas que se repiten en una generación, así que la termina con menos movimientos que el azar. Si cada generación parte de la última ruta, la PG también avanza antes. Repetimos los programas al azar con las mismas 30 semillas. Ahora terminan cada generación cuando la PG terminó la suya (`e16_viajante --ritmo`).
+
+- Con 200 programas que hacen los mismos movimientos, el azar cuesta 10.4 % más (de 8.7 a 12.0), en lugar de 18.6 %. La H27 sigue sin cumplirse.
+- Con 2,000 programas, la diferencia baja de 0.7 a 0.1 % (de −0.3 a 0.5). Si cada programa hace los movimientos que quiera, casi nada cambia.
+- Con 16 programas por generación y 10 semillas, la ventaja del principio tampoco aparece: −3.6 % con 200 programas (de −7.3 a 0.4).
+- Si todas las generaciones parten de la misma ruta, esto no afecta. En E17 casi no afecta, porque ahí cuentan todas las recetas.
+
 ## 14. La combinación que faltaba en los torneos
 
 Esta sección se escribió el 1 de enero de 2027, con los resultados principales de E16 a la vista y antes de correr E17.

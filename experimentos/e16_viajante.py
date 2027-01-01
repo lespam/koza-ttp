@@ -20,8 +20,13 @@ Los métodos parten de la misma ruta al azar y gastan los mismos movimientos:
 Como en E12, en cada generación de la PG se mide en qué fracción de las parejas un hijo
 le gana a un programa nuevo al azar que parte de la misma ruta.
 
+Con ``--ritmo`` se mide otra cosa, que no estaba en el plan. La PG no cuenta los programas
+repetidos, así que cierra antes sus generaciones. Si cada una parte de la última ruta, también
+avanza antes que el azar. El método ``azar_ritmo`` cierra las suyas al mismo tiempo que la PG.
+
     python -m experimentos.e16_viajante
     python -m experimentos.e16_viajante --poblacion 16 --semillas 1 10 --salida experimentos/resultados/e16_poblacion_16.csv
+    python -m experimentos.e16_viajante --ritmo
     python -m experimentos.e16_viajante --gasto
 
 El último comando no evoluciona nada. Como en E15, prueba 300 programas al azar por muestra
@@ -32,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import multiprocessing
 import random
 import time
@@ -86,6 +92,7 @@ class Busqueda:
         self.mejor = None  # (programa, de dónde partió, movimientos)
         self.programas = self.movimientos = 0
         self.vistos = {}  # lo que dio cada programa desde ``inicio``
+        self.cierres = []  # cuántos movimientos llevaba al terminar cada generación
 
     def aplicar(self, p: Programa) -> tuple:
         return self.x.aplicar(p.numeros, self.inicio, self.limite)
@@ -104,6 +111,7 @@ class Busqueda:
         return nuevo
 
     def cerrar_generacion(self) -> None:
+        self.cierres.append(self.movimientos)
         if self.acumular and self.ruta is not self.inicio:
             self.inicio, self.vistos = self.ruta, {}
 
@@ -183,6 +191,20 @@ def sin_evolucionar(b: Busqueda, poblacion: list, psets, gastos: list) -> list:
         poblacion = [al_azar(psets) for _ in range(len(poblacion))]
 
 
+def al_ritmo_de_la_pg(b: Busqueda, primeros: list, psets, gastos: list, cierres: list) -> list:
+    """Programas nuevos. Cada generación termina al gastar lo que llevaba la PG cuando terminó la suya."""
+    notas, cierres = [], list(cierres)
+    for p in itertools.chain(primeros, iter(lambda: al_azar(psets), None)):
+        b.probar(p)
+        while b.movimientos >= gastos[len(notas)]:
+            notas.append((b.programas, b.movimientos, b.largo, b.ruta))
+            if len(notas) == len(gastos):
+                return notas
+        while cierres and b.movimientos >= cierres[0]:
+            del cierres[0]
+            b.cerrar_generacion()
+
+
 def repetir(b: Busqueda, psets) -> bool:
     """Repite el mejor programa con las piezas lentas. Falla si no da lo mismo."""
     if b.mejor is None or b.mejor[2] > REVISAR:
@@ -194,8 +216,8 @@ def repetir(b: Busqueda, psets) -> bool:
 
 
 def una_corrida(trabajo: tuple) -> tuple:
-    """(filas de los tres métodos, filas de los hijos) de una instancia, una semilla y dos condiciones."""
-    nombre, semilla, punto, gasto, tamano = trabajo
+    """(filas de los métodos, filas de los hijos) de una instancia, una semilla y dos condiciones."""
+    nombre, semilla, punto, gasto, tamano, ritmo = trabajo
     x = Instancia(nombre)
     psets, inicio, todas = crear_psets(x), x.inicio(semilla), []
     que = dict(instancia=nombre, semilla=semilla, punto=punto, gasto=gasto)
@@ -214,10 +236,15 @@ def una_corrida(trabajo: tuple) -> tuple:
     b = Busqueda(x, inicio, punto, gasto)
     de_la_pg, parejas = evolucionar(b, primeros, psets, Aparte(f"nuevos {nombre} {semilla} {punto} {gasto}"),
                                    HITOS)
-    anotar("pg", de_la_pg, repetir(b, psets), desde)
+    cierres, gastos = b.cierres, [movimientos for _, movimientos, *_ in de_la_pg]
+    if not ritmo:
+        anotar("pg", de_la_pg, repetir(b, psets), desde)
     desde = time.process_time()
     random.seed(f"azar {nombre} {semilla} {punto} {gasto}")
-    b, gastos = Busqueda(x, inicio, punto, gasto), [movimientos for _, movimientos, *_ in de_la_pg]
+    b = Busqueda(x, inicio, punto, gasto)
+    if ritmo:
+        anotar("azar_ritmo", al_ritmo_de_la_pg(b, primeros, psets, gastos, cierres), repetir(b, psets), desde)
+        return todas, []
     anotar("azar", sin_evolucionar(b, primeros, psets, gastos), repetir(b, psets), desde)
     desde = time.process_time()
     anotar("sueltos", [("", m, *x.sueltos(inicio, m, semilla)) for m in gastos], False, desde)
@@ -267,9 +294,10 @@ def main() -> None:
     p.add_argument("--poblacion", type=int, default=POBLACION)
     p.add_argument("--procesos", type=int, default=4)
     p.add_argument("--gasto", action="store_true", help="solo mide programas al azar, sin evolucionar")
-    p.add_argument("--salida", type=Path, help="e16_viajante.csv, o e16_gasto.csv con --gasto")
+    p.add_argument("--ritmo", action="store_true", help="solo el azar que avanza a la vez que la PG, desde la última ruta")
+    p.add_argument("--salida", type=Path, help="e16_viajante.csv, e16_gasto.csv con --gasto o e16_mismo_ritmo.csv con --ritmo")
     a = p.parse_args()
-    a.salida = a.salida or RESULTADOS / ("e16_gasto.csv" if a.gasto else "e16_viajante.csv")
+    a.salida = a.salida or RESULTADOS / ("e16_gasto.csv" if a.gasto else "e16_mismo_ritmo.csv" if a.ritmo else "e16_viajante.csv")
     primera, ultima = a.semillas or (1, 10 if a.gasto else 30)
     casos = [(x, s) for s in range(primera, ultima + 1) for x in a.instancias]
     biblioteca()  # se compila una vez, antes de repartir el trabajo
@@ -279,10 +307,12 @@ def main() -> None:
             completar(grupo, lambda f: (f["instancia"], f["semilla"]), casos, una_muestra,
                       {a.salida: (CAMPOS_GASTO, lambda r: [r])})
         else:
-            trabajos = [(x, s, punto, gasto, a.poblacion) for x, s in casos for punto in PUNTOS for gasto in GASTOS]
-            completar(grupo, lambda f: tuple(f[k] for k in CAMPOS[:4]), trabajos, una_corrida,
-                      {a.salida: (CAMPOS, lambda r: r[0]),
-                       a.salida.with_name(f"{a.salida.stem}_hijos.csv"): (CAMPOS_HIJOS, lambda r: r[1])})
+            trabajos = [(x, s, punto, gasto, a.poblacion, a.ritmo) for x, s in casos
+                        for punto in (PUNTOS[1:] if a.ritmo else PUNTOS) for gasto in GASTOS]
+            archivos = {a.salida: (CAMPOS, lambda r: r[0])}
+            if not a.ritmo:
+                archivos[a.salida.with_name(f"{a.salida.stem}_hijos.csv")] = CAMPOS_HIJOS, lambda r: r[1]
+            completar(grupo, lambda f: tuple(f[k] for k in CAMPOS[:4]), trabajos, una_corrida, archivos)
 
 
 if __name__ == "__main__":

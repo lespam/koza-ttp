@@ -99,6 +99,21 @@ Si cada programa hace los movimientos que quiera:
 
 Con 300 programas al azar por muestra, la correlación de rangos entre movimientos y largo es -0.91 (-0.91 a -0.90). La mejor décima parte hace 4.1 veces los movimientos del promedio.
 
+## Si el azar avanza a la vez que la PG
+
+Esta comprobación no estaba en el plan. Desde la última ruta, cada generación que termina acorta la ruta de la que parte la siguiente. Los dos métodos no terminan sus generaciones con los mismos movimientos: la PG no cuenta los programas repetidos, y con los movimientos que quiera, sus programas hacen más. Aquí el azar las termina cuando la PG termina las suyas.
+
+| Cada generación parte | Movimientos por programa | Programas | Semillas | Cuánto más cuesta el control | Evolucionar | Instancias donde gana la PG |
+| --- | --- | --- | --- | --- | --- | --- |
+| De la última ruta | 5 por ciudad | 200 | 30 | +10.37 % (+8.74 a +12.02) | ayuda | 23 de 23 |
+| De la última ruta | 5 por ciudad | 500 | 30 | +8.78 % (+7.57 a +10.00) | ayuda | 23 de 23 |
+| De la última ruta | 5 por ciudad | 1,000 | 30 | +4.81 % (+3.91 a +5.72) | ayuda | 18 de 23 |
+| De la última ruta | 5 por ciudad | 2,000 | 30 | +0.12 % (-0.28 a +0.52) | no ayuda | 9 de 23 |
+| De la última ruta | Los que quiera | 200 | 30 | -0.19 % (-0.25 a -0.14) | no ayuda | 1 de 23 |
+| De la última ruta | Los que quiera | 500 | 30 | -0.68 % (-0.76 a -0.59) | no ayuda | 0 de 23 |
+| De la última ruta | Los que quiera | 1,000 | 30 | -0.75 % (-0.83 a -0.67) | no ayuda | 0 de 23 |
+| De la última ruta | Los que quiera | 2,000 | 30 | -0.64 % (-0.71 a -0.58) | no ayuda | 0 de 23 |
+
 ## Con las instancias como repeticiones
 
 | Cada generación parte | Movimientos por programa | Programas | Cuánto más cuesta el azar | Evolucionar |
@@ -124,6 +139,19 @@ Con 300 programas al azar por muestra, la correlación de rangos entre movimient
 | Siempre de la misma ruta | Los que quiera | 200 | 10 | -0.29 % (-0.54 a -0.05) | no ayuda | 6 de 23 |
 | De la última ruta | 5 por ciudad | 200 | 10 | -0.17 % (-3.91 a +3.71) | sin conclusión | 8 de 23 |
 | De la última ruta | Los que quiera | 200 | 10 | -1.94 % (-2.38 a -1.50) | no ayuda | 0 de 23 |
+
+Si el azar avanza a la vez que la PG:
+
+| Cada generación parte | Movimientos por programa | Programas | Semillas | Cuánto más cuesta el control | Evolucionar | Instancias donde gana la PG |
+| --- | --- | --- | --- | --- | --- | --- |
+| De la última ruta | 5 por ciudad | 200 | 10 | -3.56 % (-7.33 a +0.37) | no ayuda | 6 de 23 |
+| De la última ruta | 5 por ciudad | 500 | 10 | -6.69 % (-8.03 a -5.34) | no ayuda | 0 de 23 |
+| De la última ruta | 5 por ciudad | 1,000 | 10 | -2.97 % (-3.64 a -2.29) | no ayuda | 1 de 23 |
+| De la última ruta | 5 por ciudad | 2,000 | 10 | -1.38 % (-2.07 a -0.70) | no ayuda | 2 de 23 |
+| De la última ruta | Los que quiera | 200 | 10 | -1.94 % (-2.44 a -1.43) | no ayuda | 0 de 23 |
+| De la última ruta | Los que quiera | 500 | 10 | -1.96 % (-2.40 a -1.53) | no ayuda | 0 de 23 |
+| De la última ruta | Los que quiera | 1,000 | 10 | -1.70 % (-2.08 a -1.32) | no ayuda | 0 de 23 |
+| De la última ruta | Los que quiera | 2,000 | 10 | -1.26 % (-1.60 a -0.91) | no ayuda | 0 de 23 |
 
 ## En cada instancia, con las tres condiciones
 
