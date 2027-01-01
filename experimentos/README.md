@@ -70,7 +70,7 @@ E17 repite la prueba con las recetas de los torneos. Todas hacen la misma cantid
 6. **En los torneos no vimos la ventaja del principio.** Si cada generación parte del último calendario, con 200 recetas las de al azar cuestan 1.2 % menos con 16 por generación (de −3.4 a 1.1) y 0.3 % más con 100 (de −1.9 a 2.5). Las hipótesis H30 a H32 quedaron sin conclusión, pero los dos intervalos descartan una ventaja como la del viajante.
 7. **Con las tres condiciones, la ventaja es chica.** Desde el mismo calendario, con 1,000 recetas y 100 por generación, el azar cuesta 1.0 % más (de 0.2 a 1.8), sin conclusión (H33). Con 16 por generación, 1.2 % más (de 0.0 a 2.5). En el viajante, con 1,000 programas, cuesta 19.9 % más.
 
-**Comprobación aparte.** La regla para decidir supone que los promedios siguen una distribución casi normal. Una prueba de cambio de signos, que no lo supone, da la misma conclusión en 36 de 37 comparaciones: [resultados/ROBUSTEZ.md](resultados/ROBUSTEZ.md). La otra es la H30: queda sin conclusión con la regla del plan, y con esta prueba evolucionar no ayuda.
+**Comprobación aparte.** La regla para decidir supone que los promedios siguen una distribución casi normal. Una prueba de cambio de signos, que no lo supone, da la misma conclusión en 52 de 53 comparaciones: [resultados/ROBUSTEZ.md](resultados/ROBUSTEZ.md). La otra es la H30: queda sin conclusión con la regla del plan, y con esta prueba evolucionar no ayuda.
 
 ### Soluciones
 

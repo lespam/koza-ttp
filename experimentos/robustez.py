@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from experimentos.analisis import MARGEN, conclusion, diferencias, intervalo, tabla
-from experimentos.analisis_viajante import COMBINACIONES, DECIDEN_E17, costos_de, costos_e17, instancias_de
+from experimentos.analisis_viajante import A_LA_VEZ, COMBINACIONES, DECIDEN_E17, costos_de, costos_e17, instancias_de
 from experimentos.e16_viajante import RESULTADOS
 from experimentos.figuras_articulo import TEXTOS, comparaciones
 from experimentos.rapido import leer_filas
@@ -65,13 +65,14 @@ def main() -> None:
     textos = TEXTOS["es"]
     torneos = [(f"{textos['grupos'][g]}: {textos['filas'][k]}", *v) for g, filas in
                comparaciones(RESULTADOS, lambda valores, cuantas: (list(valores), cuantas)).items() for k, v in filas.items()]
-    del_viajante = []
-    for archivo in ("e16_viajante.csv", "e16_poblacion_16.csv"):
+    del_viajante, a_la_vez = [], []
+    for archivo, ritmo in (("e16_viajante.csv", "e16_mismo_ritmo.csv"), ("e16_poblacion_16.csv", "e16_mismo_ritmo_16.csv")):
         filas = leer_filas(RESULTADOS / archivo)
-        costos, instancias = costos_de(filas), instancias_de(filas)
-        del_viajante.append([(" · ".join((punto, gasto, f"{hito:,}")), list(diferencias(
-            costos, ("azar", punto, gasto, hito), ("pg", punto, gasto, hito), instancias).values()), len(COMBINACIONES))
-            for punto, gasto, hito in COMBINACIONES])
+        costos, instancias = costos_de(filas + leer_filas(RESULTADOS / ritmo)), instancias_de(filas)
+        for casos, control, cuales in ((del_viajante, "azar", COMBINACIONES), (a_la_vez, "azar_ritmo", A_LA_VEZ)):
+            casos.append([(" · ".join((punto, gasto, f"{hito:,}")), list(diferencias(
+                costos, (control, punto, gasto, hito), ("pg", punto, gasto, hito), instancias).values()), len(cuales))
+                for punto, gasto, hito in cuales])
     seguidas = []
     for archivo, deciden in DECIDEN_E17.items():
         costos, juntos = costos_e17(leer_filas(RESULTADOS / archivo))
@@ -82,6 +83,8 @@ def main() -> None:
     for titulo, casos in (
             ("Las 18 comparaciones de los torneos", torneos), ("Las ocho combinaciones del viajante (E16)", del_viajante[0]),
             ("Las mismas ocho, con 16 programas por generación", del_viajante[1]),
+            ("El viajante, si el azar avanza a la vez que la PG", a_la_vez[0]),
+            ("Lo mismo, con 16 programas por generación", a_la_vez[1]),
             ("Las recetas que hacen la misma cantidad de movimientos (E17)", seguidas)):
         filas = filas_de(casos)
         print(f"\n## {titulo}\n\nCoinciden {sum(f[3] == f[6] for f in filas)} de {len(filas)}.\n\n{tabla(columnas, filas)}")
