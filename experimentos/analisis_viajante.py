@@ -31,6 +31,10 @@ COMBINACIONES = [(punto, gasto, hito) for hito in reversed(DECISIVOS) for punto 
 NOMBRES_E17 = {"fijo": "Siempre del mismo calendario", "ultimo": "Del último calendario"}
 PATRON = ("fijo", "igual", HITOS[-1])  # la única combinación con las tres condiciones
 
+# E17: qué combinaciones de inicio y recetas deciden una hipótesis, en cada archivo
+DECIDEN_E17 = {"e17_recetas_seguidas.csv": {("ultimo", 208): "H30"},
+               "e17_poblacion_100.csv": {("ultimo", 200): "H32", ("fijo", 1000): "H33"}}
+
 
 def costos_de(filas: list) -> dict:
     """{(método, punto, gasto, hito): {semilla: {instancia: ln(largo)}}}"""
@@ -156,13 +160,18 @@ def correlacion(filas: list) -> str:
             f"veces los movimientos del promedio.")
 
 
+def costos_e17(filas: list) -> tuple:
+    """Los costos de cada combinación de método, inicio y recetas, y los torneos."""
+    return (agrupar(((f["metodo"], f["punto"], int(f["hito"])), f["semilla"], f["torneo"], costo_en_km(f)) for f in filas),
+            tuple(sorted({f["torneo"] for f in filas})))
+
+
 def recetas_seguidas(filas: list, hipotesis: dict, comparaciones: int = 2) -> str:
     """E17: cuánto más cuestan las recetas al azar, con la misma cantidad de movimientos cada una.
 
     ``hipotesis`` dice qué combinaciones de inicio y recetas deciden. Las demás no llevan conclusión.
     """
-    costos = agrupar(((f["metodo"], f["punto"], int(f["hito"])), f["semilla"], f["torneo"], costo_en_km(f)) for f in filas)
-    torneos, hitos = tuple(sorted({f["torneo"] for f in filas})), sorted({int(f["hito"]) for f in filas})
+    (costos, torneos), hitos = costos_e17(filas), sorted({int(f["hito"]) for f in filas})
     salida = []
     for punto in PUNTOS[::-1]:
         for hito in hitos:
@@ -232,12 +241,12 @@ def escribir(carpeta: Path) -> str:
         partes += ["# E17. La combinación que faltaba en los torneos",
                    "Cada receta hace 5 movimientos por serie. La sección 14 del plan explica el experimento (H30 y H31).",
                    "La resta de abajo decide la H31.",
-                   recetas_seguidas(torneos, {("ultimo", 208): "H30"})]
+                   recetas_seguidas(torneos, DECIDEN_E17["e17_recetas_seguidas.csv"])]
     grande = leer_filas(carpeta / "e17_poblacion_100.csv")
     if grande:
         partes += ["## Con la población de E16 (100 recetas por generación)",
                    "La sección 15 del plan explica esta parte (H32 y H33). La resta de abajo no tiene predicción.",
-                   recetas_seguidas(grande, {("ultimo", 200): "H32", ("fijo", 1000): "H33"})]
+                   recetas_seguidas(grande, DECIDEN_E17["e17_poblacion_100.csv"])]
     return "\n\n".join(partes)
 
 

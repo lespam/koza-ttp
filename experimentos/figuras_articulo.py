@@ -39,20 +39,20 @@ TEXTOS = {
     "es": {
         "grupos": {
             "calendario": "El árbol es el calendario", "temperatura": "Regla de temperatura", "nodos": "Nodos del recocido",
-            "recetas": "Recetas, desde el último calendario", "recetas_fijo": "Recetas, desde el mismo calendario",
-            "temporada": "Programas de temporada, desde el mismo calendario"},
+            "recetas": "Recetas, inicio que avanza", "recetas_fijo": "Recetas, inicio fijo",
+            "temporada": "Programas de temporada, inicio fijo"},
         "filas": {
             "e1": "4 tamaños de torneo", "e3t": "Con 2 datos", "e10": "Con 8 datos", "e6": "12 entrenamientos",
             "e6r": "Repetición, otros 24", "e3r": "Una ADF compartida", "e7_sin": "Sin ADF", "e7_turno": "Una ADF por ronda",
             "e11": "Con la PG ajustada", "e14": "10 veces más movimientos", "e7_fijo": "Una ADF compartida",
-            "e14_fijo": "10 veces más movimientos", "e15": "Mismos movimientos por receta", "e7_serie": "Una ADF por serie",
-            "e7_dos": "Dos ADF por serie", "e7_nivel": "Una ADF por nivel", "e7_nodos": "Por nivel, poblaciones aparte",
-            "e13": "Por serie, otras cinco ligas"},
+            "e14_fijo": "10 veces más movimientos", "e15": "Mismos movimientos por receta", "e7_serie": "Una ADF compartida",
+            "e7_dos": "Dos ADF", "e7_nivel": "Una ADF por nivel", "e7_nodos": "Por nivel, poblaciones aparte",
+            "e13": "Compartida, otras cinco ligas"},
         "eje": "Cuánto más cuestan los programas al azar (%)", "pg": "gana la evolución", "azar": "gana el azar",
         "nada": "sin una ganancia clara", "margen": "margen de 1 %",
-        "hijos": {("series", "padres"): "Temporada, una ADF por serie", ("series_dos_adf", "padres"): "Temporada, dos ADF",
+        "hijos": {("series", "padres"): "Temporada, ADF compartida", ("series_dos_adf", "padres"): "Temporada, dos ADF",
                   ("bloques", "padres"): "Temporada, una ADF por nivel", ("recetas_desde_el_inicio", "padres"): "Recetas",
-                  ("recetas", "siguiente"): "Recetas", ("recetas", "otro"): "Recetas, medidas en un calendario\nque la corrida no usó"},
+                  ("recetas", "siguiente"): "Recetas", ("recetas", "otro"): "Recetas, en un calendario\nque la corrida no usó"},
         "fijo": "Inicio fijo", "ultimo": "Inicio que avanza", "eje_hijos": "De cada 100 parejas, cuántas gana el hijo",
         "mitades": ("primera mitad de la corrida", "segunda mitad"), "sin_herencia": "sin herencia",
         "generacion": "generación", "programas": "medir programas", "mejor": "la mejor solución",
@@ -69,12 +69,12 @@ TEXTOS = {
             "e1": "4 tournament sizes", "e3t": "2 inputs", "e10": "8 inputs", "e6": "12 trainings",
             "e6r": "Replication, 24 others", "e3r": "One shared ADF", "e7_sin": "No ADF", "e7_turno": "One ADF per round",
             "e11": "Tuned settings", "e14": "10 times more moves", "e7_fijo": "One shared ADF",
-            "e14_fijo": "10 times more moves", "e15": "Same moves per recipe", "e7_serie": "One ADF per series",
-            "e7_dos": "Two ADFs per series", "e7_nivel": "One ADF per level", "e7_nodos": "Per level, separate populations",
-            "e13": "Per series, five other leagues"},
+            "e14_fijo": "10 times more moves", "e15": "Same moves per recipe", "e7_serie": "One shared ADF",
+            "e7_dos": "Two ADFs", "e7_nivel": "One ADF per level", "e7_nodos": "Per level, separate populations",
+            "e13": "Shared, five other leagues"},
         "eje": "Extra cost of the random programs (%)", "pg": "evolution wins", "azar": "random wins",
         "nada": "no clear win", "margen": "1% margin",
-        "hijos": {("series", "padres"): "Season, one ADF per series", ("series_dos_adf", "padres"): "Season, two ADFs",
+        "hijos": {("series", "padres"): "Season, one shared ADF", ("series_dos_adf", "padres"): "Season, two ADFs",
                   ("bloques", "padres"): "Season, one ADF per level", ("recetas_desde_el_inicio", "padres"): "Recipes",
                   ("recetas", "siguiente"): "Recipes", ("recetas", "otro"): "Recipes, measured on a\nschedule not used in the run"},
         "fijo": "Fixed start", "ultimo": "Moving start", "eje_hijos": "Pairs out of 100 that the child wins",
@@ -87,14 +87,14 @@ TEXTOS = {
 }
 
 
-def comparaciones(carpeta: Path) -> dict:
+def comparaciones(carpeta: Path, resumir=intervalo) -> dict:
     """``{grupo: {fila: (media, bajo, alto)}}``: cuánto más cuesta el azar que la PG, en %."""
     def leer(nombre):
         return leer_filas(carpeta / f"{nombre}.csv")
 
     def efecto(costos, pieza, torneos, cuantas):
         _, sin, con = pieza
-        return intervalo(diferencias(costos, sin, con, torneos).values(), cuantas)
+        return resumir(diferencias(costos, sin, con, torneos).values(), cuantas)
 
     def recetas(filas):
         return agrupar((f["metodo"], f["semilla"], f["torneo"], costo_en_km(f)) for f in filas)
@@ -278,7 +278,7 @@ def dibujar_viajante(datos: dict, textos: dict, rutas: list) -> None:
     figura.text(0.54, 0.012, textos["programas_probados"], ha="center", va="bottom")
     marcas, nombres = ejes[0].get_legend_handles_labels()
     figura.legend(marcas[::-1], nombres[::-1], loc="upper center", ncols=3, frameon=False, handletextpad=0.5,
-                  columnspacing=1.6, borderaxespad=0, bbox_to_anchor=(0.54, 1))
+                  columnspacing=1.2, borderaxespad=0, bbox_to_anchor=(0.5, 1))
     guardar(figura, rutas)
 
 

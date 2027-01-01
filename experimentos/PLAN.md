@@ -532,6 +532,8 @@ Esta sección se escribió el 1 de enero de 2027, con los resultados principales
 
 **Un cambio antes de terminar.** La primera versión anotaba el costo al final de la generación, así que un método podía gastar hasta 7 % más que el otro con 208 recetas. Ahora lo anota en el movimiento exacto. Paramos la primera versión cuando llevaba 27 de las 80 corridas y empezamos de nuevo, con las mismas semillas. Ya habíamos visto el promedio de dos semillas: con 208 recetas, el azar costaba 1.2 % más (de −4.7 a 7.5). El costo final de cada corrida no cambia.
 
+**Una corrección, después de correr.** El límite de arriba dice que 200 programas del viajante son 2 generaciones. Son 3, porque los programas repetidos no se cuentan. Con 16 programas por generación son unas 20. No cambia ninguna corrida.
+
 ## 15. La misma prueba con más recetas por generación
 
 Esta sección se escribió el 1 de enero de 2027, antes de correr esta parte. Ya conocíamos los resultados de E16, también los de la población de 16, y el promedio de dos semillas de E17.

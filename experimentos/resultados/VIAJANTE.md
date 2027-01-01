@@ -152,3 +152,35 @@ Con 300 programas al azar por muestra, la correlación de rangos entre movimient
 | d198 | 15,780 | +22.0 % | +77.9 % |
 | kroA200 | 29,368 | +36.2 % | +169.9 % |
 | kroB200 | 29,437 | +35.1 % | +167.7 % |
+
+# E17. La combinación que faltaba en los torneos
+
+Cada receta hace 5 movimientos por serie. La sección 14 del plan explica el experimento (H30 y H31).
+
+La resta de abajo decide la H31.
+
+| Cada generación parte | Recetas | Semillas | Cuánto más cuesta el azar | Evolucionar | DIV2 | MODELO2023 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Del último calendario | 208 | 10 | -1.19 % (-3.42 a +1.10) | sin conclusión (H30) | -1.4 % | -1.0 % |
+| Del último calendario | 512 | 10 | -1.69 % (-3.70 a +0.36) |  | -2.0 % | -1.3 % |
+| Del último calendario | 1,024 | 10 | -1.99 % (-4.28 a +0.36) |  | -2.8 % | -1.1 % |
+| Siempre del mismo calendario | 208 | 10 | +0.51 % (-1.03 a +2.07) |  | +0.6 % | +0.4 % |
+| Siempre del mismo calendario | 512 | 10 | +1.02 % (-0.36 a +2.41) |  | +1.3 % | +0.8 % |
+| Siempre del mismo calendario | 1,024 | 10 | +1.22 % (-0.02 a +2.49) |  | +1.7 % | +0.7 % |
+
+La ventaja con 208 recetas menos la ventaja con 1,024, desde el último calendario: +0.82 % (-0.30 a +1.96).
+
+## Con la población de E16 (100 recetas por generación)
+
+La sección 15 del plan explica esta parte (H32 y H33). La resta de abajo no tiene predicción.
+
+| Cada generación parte | Recetas | Semillas | Cuánto más cuesta el azar | Evolucionar | DIV2 | MODELO2023 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Del último calendario | 200 | 10 | +0.29 % (-1.91 a +2.54) | sin conclusión (H32) | +0.1 % | +0.5 % |
+| Del último calendario | 500 | 10 | +0.97 % (-0.29 a +2.25) |  | +0.9 % | +1.1 % |
+| Del último calendario | 1,000 | 10 | +0.07 % (-1.24 a +1.39) |  | -1.0 % | +1.1 % |
+| Siempre del mismo calendario | 200 | 10 | -0.13 % (-1.44 a +1.20) |  | -0.6 % | +0.4 % |
+| Siempre del mismo calendario | 500 | 10 | +0.75 % (-0.12 a +1.63) |  | +0.3 % | +1.2 % |
+| Siempre del mismo calendario | 1,000 | 10 | +0.98 % (+0.16 a +1.81) | sin conclusión (H33) | +1.3 % | +0.6 % |
+
+La ventaja con 200 recetas menos la ventaja con 1,000, desde el último calendario: +0.23 % (-3.18 a +3.75).

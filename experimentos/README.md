@@ -21,8 +21,10 @@ Los experimentos usan los algoritmos del repositorio. No cambian el sitio.
 | E13 | Si evolucionar gana también en otras cinco ligas, con una ADF por serie | `e13_ligas.py` |
 | E14 | Si las recetas ganan cuando parten siempre del mismo calendario y se prueban 10 veces más | `e3_recetas.py` |
 | E15 | Si la PG de recetas aprende a escoger mejor o solo a hacer más movimientos | `e3_recetas.py` y `e15_gasto.py` |
+| E16 | Si el patrón de los calendarios predice cuándo ayuda evolucionar en otro problema, el del viajante | `viajante.py` y `e16_viajante.py` |
+| E17 | Recetas que hacen la misma cantidad de movimientos, según de dónde parte cada generación y con 16 o 100 recetas por generación | `e17_recetas_seguidas.py` |
 
-En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la regla para decidir están en [PLAN.md](PLAN.md), escrito antes de los resultados finales. E6 a E15 son una ampliación (sección 12 del plan).
+En cada experimento, todos los métodos gastan lo mismo. Las hipótesis y la regla para decidir están en [PLAN.md](PLAN.md), escrito antes de los resultados finales. E6 a E15 son una ampliación (sección 12 del plan). E16 y E17 prueban el patrón que salió de ellos (secciones 13 a 15).
 
 ## Resultados
 
@@ -52,6 +54,23 @@ Las tablas están en [resultados/ADF.md](resultados/ADF.md). Las hipótesis H8 a
 10. **La ventaja de evolucionar se acumula solo si todas las generaciones parten del mismo calendario.** En la segunda mitad de esas corridas, un hijo le gana a un programa nuevo al azar en 95 a 98 de cada 100 comparaciones. En las recetas que parten del último calendario gana 55 de cada 100, al principio y al final.
 11. **Con 10 veces más movimientos, la PG de recetas tampoco le gana al azar.** Si todas las generaciones parten del mismo calendario, las recetas al azar cuestan casi lo mismo que la PG (−0.7 %, de −2.1 a +0.6). Si cada generación parte del último, cuestan 3.5 % menos (de 2.2 a 4.9). Partir siempre del mismo calendario sí mejora a la PG frente al azar, en 2.9 % (de 1.2 a 4.6).
 12. **Si todas las recetas hacen la misma cantidad de movimientos, la PG gana por poco.** Las recetas al azar cuestan 1.5 % más (de 0.6 a 2.3), sin conclusión. Si cada receta gasta lo que quiera, su costo depende casi solo de cuántos movimientos hace (correlación de rangos de −0.92), y la PG aprende sobre todo a hacer más.
+
+### El patrón, a prueba (E16 y E17)
+
+En los torneos, evolucionar le ganó al azar solo cuando se juntaban tres condiciones: ninguna generación parte de lo que dejó la anterior, se prueban unos 1,000 programas o más, y la ventaja no viene de hacer más movimientos. Las tablas están en [resultados/VIAJANTE.md](resultados/VIAJANTE.md). Las hipótesis H26 a H33 están en las secciones 13 a 15 del plan.
+
+1. **Con las tres condiciones, evolucionar también gana en el problema del viajante.** Los programas al azar cuestan 27.0 % más (de 24.5 a 29.6), y pasa en las 23 instancias.
+2. **No todas son necesarias.** Evolucionar también gana si cada generación parte de la última ruta, pero solo al principio: 18.6 % con 200 programas y 0.7 % con 2,000. Esa predicción falló.
+3. **Esa ventaja del principio necesita muchos programas por generación.** Con 16 en lugar de 100 desaparece (−0.2 %, de −3.9 a 3.7).
+4. **Un hijo le gana con claridad a un programa nuevo solo si todas las generaciones parten de la misma ruta:** 89 a 97 de cada 100 parejas, contra 55 a 58.
+5. **Los movimientos sueltos no siempre ganan.** Si cada programa hace los movimientos que quiera, cuestan 4.6 % más que la PG. Esa predicción también falló. Los programas al azar también les ganan.
+
+E17 repite la prueba con las recetas de los torneos. Todas hacen la misma cantidad de movimientos.
+
+6. **En los torneos no vimos la ventaja del principio.** Si cada generación parte del último calendario, con 200 recetas las de al azar cuestan 1.2 % menos con 16 por generación (de −3.4 a 1.1) y 0.3 % más con 100 (de −1.9 a 2.5). Las hipótesis H30 a H32 quedaron sin conclusión, pero los dos intervalos descartan una ventaja como la del viajante.
+7. **Con las tres condiciones, la ventaja es chica.** Desde el mismo calendario, con 1,000 recetas y 100 por generación, el azar cuesta 1.0 % más (de 0.2 a 1.8), sin conclusión (H33). Con 16 por generación, 1.2 % más (de 0.0 a 2.5). En el viajante, con 1,000 programas, cuesta 19.9 % más.
+
+**Comprobación aparte.** La regla para decidir supone que los promedios siguen una distribución casi normal. Una prueba de cambio de signos, que no lo supone, da la misma conclusión en 36 de 37 comparaciones: [resultados/ROBUSTEZ.md](resultados/ROBUSTEZ.md). La otra es la H30: queda sin conclusión con la regla del plan, y con esta prueba evolucionar no ayuda.
 
 ### Soluciones
 
@@ -116,6 +135,14 @@ Desde la raíz del repositorio. Los tiempos son de una computadora con 4 núcleo
 | E15, con la misma cantidad de movimientos en cada receta | `pypy3 -m experimentos.e3_recetas --salida experimentos/resultados/e15_mismo_gasto.csv --semillas 2001 2010 --torneos MODELO2023 DIV2 --metodos pg_mismo_gasto recetas_al_azar_mismo_gasto recocido --movimientos 4000000` | 50 min (estimado) |
 | E15, programas al azar | `pypy3 -m experimentos.e15_gasto` | 5 min |
 | Tablas de E6 a E15 | `python -m experimentos.analisis_adf` | 2 s |
+| E16 | `python -m experimentos.e16_viajante` | 28 min |
+| E16, con la población de las recetas | `python -m experimentos.e16_viajante --poblacion 16 --semillas 1 10 --salida experimentos/resultados/e16_poblacion_16.csv` | 13 min |
+| E16, programas al azar | `python -m experimentos.e16_viajante --gasto` | 5 s |
+| E17 | `pypy3 -m experimentos.e17_recetas_seguidas` | 29 min |
+| E17, con la población de E16 | `pypy3 -m experimentos.e17_recetas_seguidas --poblacion 100 --puntos ultimo fijo --hitos 200 500 1000 --salida experimentos/resultados/e17_poblacion_100.csv` | 26 min |
+| Tablas de E16 y E17 | `python -m experimentos.analisis_viajante > experimentos/resultados/VIAJANTE.md` | 15 s |
+| Qué hacen las reglas de temperatura | `python -m experimentos.reglas_aprendidas > experimentos/resultados/REGLAS.md` | 1 s |
+| Las conclusiones sin suponer una distribución normal | `python -m experimentos.robustez > experimentos/resultados/ROBUSTEZ.md` | 15 s |
 | Cota inferior del viaje | `python -m experimentos.cota` | 1 min |
 | Tablas del análisis | `python -m experimentos.analisis` | 2 s |
 | Figura principal | `python -m experimentos.figuras` | 3 s |
@@ -136,12 +163,20 @@ Un revisor que no usa los algoritmos mide cada solución antes de anotarla. Las 
 
 `torneos.py` lee los datos. Su función `revisar` comprueba cualquier solución sin usar los algoritmos.
 
+Las instancias de TSPLIB para E16 no están en el repositorio. `viajante.py` las descarga de su página oficial y comprueba con SHA-256 que sean las mismas.
+
 ## Cómo está organizado
 
 - `rapido.py` compila y ejecuta `cpp/recocido.cpp`: el mismo recocido de `motor_turnos.py`, para torneos donde cada serie ocupa un turno.
 - `analisis.py` lee los CSV y escribe las tablas. `figuras.py` dibuja los mismos números.
 - `cota.py` calcula lo mínimo que viajaría cada equipo si estuviera solo. Ningún calendario puede bajar de esa suma.
 - `analisis_adf.py` escribe las tablas de E6 a E15.
+- `analisis_viajante.py` escribe las tablas de E16 y E17.
+- `viajante.py` tiene las instancias y las piezas de los programas de E16. `cpp/viajante.cpp` es su versión rápida.
+- `figuras_articulo.py` dibuja las demás figuras del artículo.
+- `robustez.py` repite las decisiones con una prueba que no supone una distribución normal.
+- `reglas_aprendidas.py` describe las reglas de temperatura que ganaron su entrenamiento: [resultados/REGLAS.md](resultados/REGLAS.md).
+- La receta de ejemplo del artículo es con la que termina la corrida `DIV2,pg,1004` de E3 (`mejor_individuo` de `evolucionar`).
 - `extras.py` tiene tres comprobaciones agregadas después de los resultados de E2 (sección 11 del plan).
 - `soluciones.py` mide otra vez las mejores soluciones, guardadas en `mejores/`. También las escribe, con sus cotas inferiores, en el formato del repositorio [RobinX](https://robinxval.ugent.be/RobinX/).
 - `tests.py` compara el programa rápido con el revisor, las fórmulas de E1 con el cruce real de la tesis y el análisis con datos inventados.

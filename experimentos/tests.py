@@ -29,7 +29,7 @@ except ImportError as error:
 from experimentos import (analisis, analisis_adf, analisis_viajante, cota, e1_operadores, e2_piezas, e3_recetas,
                           e3_temperatura, e6_nodos, e7_programas, e8_cambios, e9_diversidad, e10_terminales,
                           e11_configuracion, e12_herencia, e13_ligas, e15_gasto, e16_viajante, e17_recetas_seguidas, extras,
-                          figuras, figuras_articulo, rapido, soluciones, viajante)
+                          figuras, figuras_articulo, rapido, reglas_aprendidas, robustez, soluciones, viajante)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 from programa_genetico.motor_turnos_pg import Cal, aplicar_receta, arboles_de_la_receta, evolucionar
@@ -634,6 +634,36 @@ class ViajanteTests(SimpleTestCase):
         texto = analisis_viajante.comparar(analisis_viajante.costos_de(filas), "azar", [("fijo", "igual", 2000)],
                                            ("eil51", "st70"), 8)
         self.assertRegex(texto, r"2,000 \| 6 \| \+(19\.9|20\.0)\d % .* \| ayuda \| 2 de 2")
+
+
+class RobustezTests(SimpleTestCase):
+    def test_prueba_de_signos(self):
+        """Con pocos datos da la cuenta exacta, hecha aquí uno por uno. Con más, casi lo mismo que la t."""
+        r = random.Random(4)
+        valores = [math.log(1.01) + r.gauss(0.004, 0.01) for _ in range(9)]
+        d = [v - math.log(1.01) for v in valores]
+        iguales = [abs(sum(s * x for s, x in zip(signos, d))) >= abs(sum(d)) - 1e-12
+                   for signos in itertools.product((1, -1), repeat=9)]
+        self.assertAlmostEqual(robustez.probabilidad(valores, 1), sum(iguales) / 512)
+        self.assertAlmostEqual(robustez.probabilidad([math.log(1.05)] * 10, 1), 2 / 1024)
+        for efecto, conclusion in ((1.05, "ayuda"), (1.0, "no ayuda"), (1.01, "sin conclusión")):
+            muchos = [math.log(efecto) + signo * r.random() / 50 for signo in (1, -1) * 20]
+            self.assertEqual(robustez.con_signos(muchos, 3), conclusion)
+            self.assertEqual(analisis.conclusion(*analisis.intervalo(muchos, 3)[1:]), conclusion)
+
+
+class ReglasAprendidasTests(SimpleTestCase):
+    def test_describir_una_regla(self):
+        """La fórmula se lee como se calcula, y cada regla queda en su grupo."""
+        casos = (("arbol 0.288 aceptados 947.0 suma por", "0.288 × (aceptados + 947)", 0.288 * 947.02, ("igual", "igual")),
+                 ("arbol aceptados 11262.0 por", "aceptados × 11,262", 225.24, ("igual", "sube")),
+                 ("arbol 600.0 1.0 avance 2.0 por resta entre", "600 ÷ (1 − avance × 2)", 1.0, ("baja", "igual")),
+                 ("arbol 9648.0 aceptados 0.036 maximo avance 0.615 suma entre por",
+                  "9,648 × máx(aceptados, 0.036) ÷ (avance + 0.615)", 9648 * 0.036 / 1.115, ("baja", "igual")))
+        for regla, texto, a_la_mitad, grupo in casos:
+            self.assertEqual(reglas_aprendidas.formula(regla), texto)
+            self.assertAlmostEqual(reglas_aprendidas.temperatura(regla, 0.5, 0.02), a_la_mitad)
+            self.assertEqual(reglas_aprendidas.que_hace(regla, 0.018), grupo)
 
 
 class AnalisisTests(SimpleTestCase):

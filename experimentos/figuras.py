@@ -1,6 +1,7 @@
 """Figura principal del artículo: ¿cuánto empeora el resultado al quitar cada pieza?
 
     python -m experimentos.figuras --idioma en
+    python -m experimentos.figuras --idioma en --grupos Movimientos Aceptación --destino <carpeta>
 
 Usa los mismos cálculos que ``analisis.py``. Cada renglón es una pieza: el punto
 grande es el promedio con su intervalo de confianza, y los puntos chicos de abajo
@@ -24,12 +25,13 @@ from experimentos.rapido import CASTIGO, leer_filas
 from experimentos.torneos import KM_POR_MILLA
 
 ANCHO, ALTO = 4.8, 3.05  # pulgadas. El ancho es el del texto en la plantilla de MISTA (LNCS)
+GRUPOS = ("Movimientos", "Aceptación", "Evolución")
 TINTA, SUAVE, GRIS, AZUL = "#191919", "#666666", "#b5b5b5", "#2370cd"
 TEXTOS = {
     "es": {
         "Movimientos": ("Movimientos", {
-            "sin_kempe": "Cadenas de Kempe", "sin_equipos": "Intercambio de equipos",
-            "sin_kempe_ni_equipos": "Los dos anteriores", "sin_turnos": "Intercambio de turnos",
+            "sin_kempe": "Cadenas de Kempe", "sin_equipos": "Intercambio parcial de equipos",
+            "sin_kempe_ni_equipos": "Los dos anteriores", "sin_turnos": "Intercambio de rondas",
             "sin_sede": "Cambio de sede"}),
         "Aceptación": ("Regla de aceptación", {
             "solo_si_no_empeora": "Aceptar empeoramientos", "temperatura_fija": "Bajar la temperatura",
@@ -83,16 +85,18 @@ def efectos(carpeta: Path, pasos: int) -> dict:
             "temperatura": efecto(reglas, "arboles_al_azar", "pg", NUEVOS, 3)}}
 
 
-def dibujar(datos: dict, idioma: str, rutas: list) -> None:
+def dibujar(datos: dict, idioma: str, rutas: list, grupos: tuple = GRUPOS) -> None:
     textos = TEXTOS[idioma]
     numero = (lambda x: f"{x:+.1f}".replace("-", "−"))
     plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "pdf.fonttype": 42, "axes.linewidth": 0.6})
-    figura = plt.figure(figsize=(ANCHO, ALTO))
-    abajo, arriba = 0.385 / ALTO, 0.25 / ALTO  # espacio para el eje y para la leyenda
+    renglones = (lambda cuales: sum(len(textos[g][1]) + 1.4 for g in cuales))
+    alto = 0.635 + (ALTO - 0.635) * renglones(grupos) / renglones(GRUPOS)  # 0.635: el eje y la leyenda
+    figura = plt.figure(figsize=(ANCHO, alto))
+    abajo, arriba = 0.385 / alto, 0.25 / alto  # espacio para el eje y para la leyenda
     eje = figura.add_axes((0.365, abajo, 0.355, 1 - abajo - arriba))  # izquierda: nombres; derecha: números
     al_margen = {"textcoords": "offset points", "va": "center_baseline"}
     y, marcas, vistos = 0.0, [], set()
-    for grupo in ("Movimientos", "Aceptación", "Evolución"):
+    for grupo in grupos:
         titulo, nombres = textos[grupo]
         eje.annotate(titulo, (0, y), xycoords=("figure fraction", "data"), xytext=(2, 0), **al_margen,
                      weight="bold", color=TINTA)
@@ -139,9 +143,11 @@ def main() -> None:
     p.add_argument("--idioma", choices=TEXTOS, default="en")
     p.add_argument("--pasos", type=int, default=20_000_000)
     p.add_argument("--carpeta", type=Path, default=e2_piezas.RESULTADOS)
+    p.add_argument("--destino", type=Path, default=e2_piezas.RESULTADOS)
+    p.add_argument("--grupos", nargs="+", choices=GRUPOS, default=GRUPOS)
     a = p.parse_args()
-    nombre = a.carpeta / f"figura_piezas_{a.idioma}"
-    dibujar(efectos(a.carpeta, a.pasos), a.idioma, [f"{nombre}.pdf", f"{nombre}.png"])
+    nombre = a.destino / f"figura_piezas_{a.idioma}"
+    dibujar(efectos(a.carpeta, a.pasos), a.idioma, [f"{nombre}.pdf", f"{nombre}.png"], tuple(a.grupos))
 
 
 if __name__ == "__main__":
