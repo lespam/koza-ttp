@@ -499,3 +499,33 @@ Lo vimos al final, con los resultados a la vista y en un solo problema. Por eso 
 **Lo que ya sabemos.** Solo hicimos una prueba técnica, con tres instancias más chicas que no están entre las 23 (`eil51`, `pr76` y `rat99`) y las semillas 9001 y 9002. Miramos cuánto tarda, cuántos movimientos hace cada programa y cuántos programas prueba cada método. No miramos el largo de las rutas de la PG ni del azar. También comprobamos dos cosas con ciudades inventadas: que las dos versiones del programa dan la misma ruta, y que la población de la PG mejora de una generación a otra.
 
 **Límites.** Es un solo problema más, y los programas se hicieron parecidos a las recetas de béisbol a propósito. Si el patrón se cumple, dos problemas siguen sin ser todos.
+
+## 14. La combinación que faltaba en los torneos
+
+Esta sección se escribió el 1 de enero de 2027, con los resultados principales de E16 a la vista y antes de correr E17.
+
+**Lo que pasó en E16.** H26 y H28 se cumplieron. H27 no: una de las otras siete combinaciones también quedó completa arriba de 1 %. Es la de 200 programas que hacen la misma cantidad de movimientos, desde la última ruta: el azar cuesta 18.6 % más (de 16.7 a 20.4). Con más programas, esa ventaja baja: 14.1 % con 500, 7.3 % con 1,000 y 0.7 % con 2,000. Al principio las rutas están lejos del óptimo. Al final, los dos métodos quedan cerca de donde se detienen los movimientos sueltos.
+
+**Lo que falta saber.** En los torneos no probamos esa combinación. Las recetas que parten del último calendario hacen los movimientos que quieran (E3, E7, E11 y E14). Las que hacen la misma cantidad parten siempre del inicio (E15).
+
+### Hipótesis
+
+| | Hipótesis | Predicción |
+| --- | --- | --- |
+| H30 | Con la misma cantidad de movimientos por receta y desde el último calendario, evolucionar ayuda al principio de la corrida | Con 208 recetas, el azar cuesta más de 1 % más |
+| H31 | Esa ventaja se acaba | La ventaja con 208 recetas es mayor que con 1,024: el intervalo de la resta queda completo arriba de cero |
+
+**Cómo se va a leer:**
+
+- Si se cumplen las dos, lo que vimos en el viajante también pasa en los torneos.
+- Si no se cumple H30, la ventaja del principio depende del problema o de la configuración, y el artículo lo dirá.
+
+### E17. Recetas que hacen la misma cantidad de movimientos, desde el último calendario
+
+- **Lo que no cambia:** las recetas, los torneos (MODELO2023 y DIV2), las semillas (2001 a 2010) y la población (16) son los de E15. Cada receta hace 5 movimientos por serie del torneo.
+- **Lo que cambia:** cada generación parte del calendario que dejó la anterior, con la regla de E3.
+- **Puntos de control:** cuando la corrida gasta los movimientos de 208, 512 y 1,024 recetas. El azar nunca gasta menos que la PG.
+- **Decide** el promedio de los dos torneos, con 95 % de confianza para las dos hipótesis a la vez.
+- **Aparte, sin predicción:** los mismos puntos de control desde el calendario de inicio. En MODELO2023 son casi las mismas corridas de E15, así que su final ya se conoce.
+- **Lo que ya sabemos:** solo hicimos una prueba técnica con la semilla 9001 y 64 recetas. Miramos cuánto tarda y cuántos movimientos hace, no los costos.
+- **Límite:** E16 usa 100 programas por generación, y las recetas 16. Con 208 recetas ya pasaron 13 generaciones; en el viajante, con 200 programas, solo 2. Los dos «principios» no son iguales.

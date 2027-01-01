@@ -28,8 +28,8 @@ except ImportError as error:
 
 from experimentos import (analisis, analisis_adf, analisis_viajante, cota, e1_operadores, e2_piezas, e3_recetas,
                           e3_temperatura, e6_nodos, e7_programas, e8_cambios, e9_diversidad, e10_terminales,
-                          e11_configuracion, e12_herencia, e13_ligas, e15_gasto, e16_viajante, extras, figuras, rapido,
-                          soluciones, viajante)
+                          e11_configuracion, e12_herencia, e13_ligas, e15_gasto, e16_viajante, e17_recetas_seguidas, extras,
+                          figuras, figuras_articulo, rapido, soluciones, viajante)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 from programa_genetico.motor_turnos_pg import Cal, aplicar_receta, arboles_de_la_receta, evolucionar
@@ -332,6 +332,18 @@ class RecetasTests(SimpleTestCase):
             self.assertEqual(r.movimientos, sum(m for m, _ in medidas))
             self.assertAlmostEqual(min(c for _, c in medidas), Cal(r.mejor_calendario).total, places=3)
 
+    def test_recetas_seguidas(self):
+        """E17: los dos métodos gastan lo mismo en cada punto de control, y con más recetas el costo no sube."""
+        for punto in e17_recetas_seguidas.PUNTOS:
+            for metodo in e17_recetas_seguidas.METODOS:
+                filas = e17_recetas_seguidas.una_corrida(("DIV2", punto, metodo, 3, (16, 32, 48)))
+                self.assertEqual([f["hito"] for f in filas], [16, 32, 48])
+                for f in filas:  # 5 movimientos por cada una de las 130 series
+                    self.assertGreaterEqual(f["movimientos"], f["hito"] * 650)
+                    self.assertLess(f["movimientos"], (f["hito"] + 16) * 650)
+                costos = [analisis_adf.costo_en_km(f) for f in filas]
+                self.assertEqual(costos, sorted(costos, reverse=True))
+
     def test_contar_las_vueltas_repetidas_da_lo_mismo(self):
         """E15: saltarse las vueltas que ya no cambian nada deja el mismo calendario que hacerlas todas."""
         random.seed(11)
@@ -603,6 +615,16 @@ class ViajanteTests(SimpleTestCase):
             texto = analisis_viajante.escribir(Path(carpeta))
         self.assertIn("| Siempre de la misma ruta | 5 por ciudad | 60 | 3 |", texto)
         self.assertIn("la correlación de rangos", texto)
+
+    def test_la_combinacion_que_faltaba(self):
+        """E17: una ventaja que empieza en 20 % y se acaba."""
+        filas = [dict(torneo=t, punto=p, metodo=m, semilla=s, hito=h, recetas=h, movimientos=h * 650, reglas=0,
+                      km=1000 * (1 + s / 500) * (1.2 if (m, h) == ("azar", 208) else 1) * (1 + s % 3 / 1000 * (m == "pg")))
+                 for t in ("DIV2", "MODELO2023") for p in ("fijo", "ultimo") for m in ("pg", "azar") for s in range(1, 7)
+                 for h in (208, 512, 1024)]
+        texto = analisis_viajante.recetas_seguidas(filas)
+        self.assertRegex(texto, r"Del último calendario \| 208 \| 6 \| \+(19\.[89]|20\.0)\d % .* \| ayuda ")
+        self.assertRegex(texto, r"\(H31\): \+(19\.[89]|20\.0)\d %")
 
     def test_encuentra_el_efecto(self):
         filas = [dict(metodo=m, punto="fijo", gasto="igual", hito=2000, semilla=s, instancia=x,
