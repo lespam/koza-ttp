@@ -37,6 +37,7 @@ from typing import Callable, Optional
 
 from deap import base, creator, gp, tools
 
+from programa_genetico.cruce import cruce_un_punto
 from programa_genetico.motor_series import (
     Calendario, Instancia, Posicion, ReglaNivel, Serie, _pos_al_azar, _serie_al_azar,
     crear_primitivas_si_mejora, intercambiar_series, invertir_localia, otra_pos, siguiente,
@@ -326,7 +327,7 @@ def evolucionar(instancia: Instancia,
             if random.random() < prob_cruce:
                 a, b = tb.clone(hijos[i - 1]), tb.clone(hijos[i])
                 for t in range(len(a)):
-                    a[t], b[t] = gp.cxOnePoint(a[t], b[t])
+                    a[t], b[t] = cruce_un_punto(a[t], b[t])
                 hijos[i - 1], hijos[i] = ajustar(hijos[i - 1], a), ajustar(hijos[i], b)
                 del hijos[i - 1].fitness.values, hijos[i].fitness.values
         for i, ind in enumerate(hijos):

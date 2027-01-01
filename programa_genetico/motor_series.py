@@ -41,6 +41,8 @@ from typing import Callable, Optional, Sequence
 
 from deap import base, creator, gp, tools
 
+from programa_genetico.cruce import cruce_un_punto
+
 
 # ----------------------------------------------------------------------
 # Tipos
@@ -621,7 +623,7 @@ def evolucionar(instancia: Instancia,
             if random.random() < prob_cruce:
                 a, b = tb.clone(hijos[i - 1]), tb.clone(hijos[i])
                 for t in range(len(a)):  # cruce árbol por árbol (MAIN con MAIN, ADF con ADF)
-                    a[t], b[t] = gp.cxOnePoint(a[t], b[t])
+                    a[t], b[t] = cruce_un_punto(a[t], b[t])
                 hijos[i - 1] = ajustar(hijos[i - 1], a)
                 hijos[i] = ajustar(hijos[i], b)
                 del hijos[i - 1].fitness.values, hijos[i].fitness.values

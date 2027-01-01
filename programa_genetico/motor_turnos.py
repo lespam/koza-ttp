@@ -37,7 +37,10 @@ Búsqueda: recocido simulado con movimientos que siempre dejan un calendario
 válido (ningún equipo juega dos series en el mismo turno):
 - cadena de Kempe entre dos turnos,
 - intercambiar dos turnos completos,
-- invertir la localía de una serie o de dos series de la misma pareja.
+- invertir la localía de una serie o de dos series de la misma pareja,
+- intercambio parcial de dos equipos (opcional: ``prob_equipos`` en
+  ``recocido``). Es el movimiento *partial swap teams* de Anagnostopoulos y
+  otros (2006), extendido a series de distinta duración y a descansos.
 
 No depende de Django.
 """
@@ -130,7 +133,7 @@ class CalendarioTurnos:
     def __init__(self, series: Sequence[tuple], equipos: Sequence[str],
                  distancia: Callable[[str, str], float], turnos: int = 53, dias: int = 186,
                  max_seguidos: int = 12, max_dias_seguidos: int = 20, casa: int = 81,
-                 tolerancia_casa: int = 3, semana: bool = True):
+                 tolerancia_casa: int = 3, semana: bool = True, casa_por_pareja: bool = False):
         self.equipos = list(equipos)
         self.idx = {e: i for i, e in enumerate(self.equipos)}
         self.series = list(series)
@@ -144,6 +147,9 @@ class CalendarioTurnos:
         self.max_dias_seguidos = max_dias_seguidos
         self.casa = casa
         self.tolerancia_casa = tolerancia_casa
+        # Con True, cada pareja conserva cuántas series juega en cada sede: el
+        # cambio de sede solo intercambia dos series de la misma pareja.
+        self.casa_por_pareja = casa_por_pareja
         n = len(self.equipos)
         self.D = [[0.0 if a == b else float(distancia(a, b)) for b in self.equipos] for a in self.equipos]
         self.local = [self.idx[s[0]] for s in self.series]
@@ -231,13 +237,52 @@ class CalendarioTurnos:
 
     def cambiar_turnos(self, series: list, a: int, b: int) -> None:
         """Pasa cada serie de la lista del turno a al b y viceversa."""
-        for k in series:
+        self.mover([(k, b if self.turno[k] == a else a) for k in series])
+
+    def mover(self, destinos: list) -> None:
+        """Pasa cada serie ``k`` al turno ``t`` de la lista ``[(k, t)]``."""
+        for k, _ in destinos:
             t = self.turno[k]
             for e in (self.local[k], self.visita[k]):
                 if self.en[e][t] == k:
                     self.en[e][t] = -1
-        for k in series:
-            self._poner(k, b if self.turno[k] == a else a)
+        for k, t in destinos:
+            self._poner(k, t)
+
+    def _clave(self, e: int, t: int):
+        """Lo que hace el equipo en el turno: (rival, si es local, juegos), o None si descansa."""
+        k = self.en[e][t]
+        if k < 0:
+            return None
+        es_local = self.local[k] == e
+        return (self.visita[k] if es_local else self.local[k]), es_local, self.juegos[k]
+
+    def intercambio_equipos(self, i: int, j: int, t0: int, rng: random.Random) -> list:
+        """Intercambio parcial de los equipos ``i`` y ``j`` desde el turno ``t0``.
+
+        En ``t0`` cada equipo toma la serie del otro. Eso repite un rival y
+        deja otro pendiente, así que el cambio sigue en otros turnos hasta que
+        los dos vuelven a tener las mismas series que antes. Cada turno
+        conserva sus equipos y la duración de sus series.
+
+        Devuelve ``[(serie, turno nuevo)]`` para ``mover``, o una lista vacía
+        si el cambio no se puede cerrar.
+        """
+        inicio = self._clave(i, t0)
+        buscada = self._clave(j, t0)
+        if inicio == buscada:  # los dos descansan
+            return []
+        turnos = [t0]
+        while buscada != inicio:
+            opciones = [t for t in range(self.T) if t not in turnos and self._clave(i, t) == buscada]
+            if not opciones:
+                return []
+            turnos.append(rng.choice(opciones))
+            buscada = self._clave(j, turnos[-1])
+        siguientes = turnos[1:] + turnos[:1]
+        destinos = [(self.en[i][b], a) for a, b in zip(turnos, siguientes)]
+        destinos += [(self.en[j][a], b) for a, b in zip(turnos, siguientes)]
+        return [(k, t) for k, t in destinos if k >= 0]
 
     def invertir(self, series: list) -> None:
         for k in series:
@@ -331,12 +376,16 @@ def recocido(cal: CalendarioTurnos, rng: random.Random, pasos: int = 400_000,
              temp_inicial: float = 20_000.0, temp_final: float = 50.0,
              peso_regla: float = 20_000.0, peso_dia: float = 200_000.0,
              on_paso: Optional[Callable[[int, int, float], None]] = None, cada: int = 10_000,
-             temperatura: Optional[Callable[[float, float], float]] = None) -> tuple:
+             temperatura: Optional[Callable[[float, float], float]] = None,
+             prob_equipos: float = 0.0) -> tuple:
     """Recocido simulado. Deja en ``cal`` el mejor calendario y devuelve (reglas rotas, km).
 
     ``temperatura(avance, aceptados)`` reemplaza el enfriamiento geométrico.
     ``avance`` va de 0 a 1 en la corrida y ``aceptados`` es la fracción
     reciente de movimientos aceptados. Así la PG puede diseñar la regla.
+
+    ``prob_equipos`` es la parte de los pasos que usa el intercambio parcial de
+    equipos. Con 0 (por defecto) la búsqueda es la misma de siempre.
     """
     n, T = len(cal.equipos), cal.T
     dur = cal.duraciones()
@@ -359,8 +408,16 @@ def recocido(cal: CalendarioTurnos, rng: random.Random, pasos: int = 400_000,
                 temp = 0.0
             if not temp == temp:  # NaN
                 temp = 0.0
-        r = rng.random()
-        if r < 0.75:
+        if prob_equipos and rng.random() < prob_equipos:
+            i, j = rng.randrange(n), rng.randrange(n)
+            destinos = cal.intercambio_equipos(i, j, rng.randrange(T), rng) if i != j else []
+            if not destinos:
+                continue
+            afectados = {e for k, _ in destinos for e in (cal.local[k], cal.visita[k])}
+            deshacer = lambda d=[(k, cal.turno[k]) for k, _ in destinos]: cal.mover(d)
+            cal.mover(destinos)
+            nueva_dur = dur
+        elif (r := rng.random()) < 0.75:
             a, b = rng.randrange(T), rng.randrange(T)
             if a == b:
                 continue
@@ -382,6 +439,8 @@ def recocido(cal: CalendarioTurnos, rng: random.Random, pasos: int = 400_000,
             u, v = cal.local[k], cal.visita[k]
             otras = [x for x in cal.pareja[frozenset((u, v))] if cal.local[x] == v]
             series = [k] + ([rng.choice(otras)] if otras and rng.random() < 0.8 else [])
+            if cal.casa_por_pareja and len(series) == 1:
+                continue
             cal.invertir(series)
             deshacer = lambda s=series: cal.invertir(s)
             afectados = {u, v}
