@@ -430,3 +430,72 @@ Con esta variación, 12 entrenamientos dan intervalos de ±0.2 a ±1.0 puntos. A
 **La fórmula escrita a mano de E6.** La propuso Claude, el modelo de lenguaje que ayuda en este estudio, después de medir qué cambios mejoran con los calendarios 1 a 8 y 8001 a 8020. El artículo lo dirá.
 
 **Versión del programa.** Para E6 y E8, `recocido.cpp` se hizo cerca de dos veces más rápido. Da los mismos resultados que antes, número por número. Los tiempos de E2 y de la comprobación A son de la versión anterior (commit `8f43fe5`).
+
+## 13. El patrón en otro problema
+
+Esta sección se escribió el 1 de enero de 2027, antes de correr E16. Les aprobó ese día escribir el artículo largo para una revista de PG. El esquema del artículo dice lo que más falta: probar el patrón fuera de los calendarios.
+
+**El patrón.** En los calendarios, la PG le ganó al azar solo donde se cumplían tres condiciones:
+
+1. Ninguna generación parte de lo que dejó la anterior. En E7, E13 y E15 todas parten del mismo calendario. En E6, de calendarios nuevos.
+2. Se prueban unos 1,000 programas o más.
+3. La ventaja no viene de que un programa haga más movimientos que otro.
+
+No siempre bastan: la regla de temperatura de E3 también las cumple, y casi empata con el azar.
+
+Lo vimos al final, con los resultados a la vista y en un solo problema. Por eso no es una prueba. E16 cambia cada condición por separado en el problema del viajante, que busca la ruta más corta que pasa una vez por cada ciudad.
+
+### Hipótesis
+
+| | Hipótesis | Predicción |
+| --- | --- | --- |
+| H26 | Con las tres condiciones, evolucionar ayuda | El azar cuesta más de 1 % más |
+| H27 | Si falta alguna, evolucionar no ayuda con claridad | En las otras siete combinaciones, el intervalo no queda completo arriba de 1 % |
+| H28 | Lo bueno de un programa pasa a sus hijos solo si todas las generaciones parten de la misma ruta | En la segunda mitad de la corrida, un hijo le gana a un programa nuevo en más de 75 de cada 100 parejas si la ruta es la misma, y en menos de 60 si cambia |
+| H29 | Con la misma ruta de inicio, la PG no le gana a sus propios movimientos sueltos | Los movimientos sueltos cuestan menos |
+
+**Cómo se va a leer:**
+
+- Si se cumplen H26 y H27, el patrón también predice lo que pasa en el viajante.
+- Si se cumple H26 y no H27, las tres condiciones bastan, pero no todas hacen falta.
+- Si no se cumple H26, el patrón no predice lo que pasa en el viajante. El artículo lo dirá igual.
+
+### E16. Las tres condiciones en el problema del viajante
+
+**Ocho combinaciones.** Cada condición tiene dos valores:
+
+| Condición | Se cumple | No se cumple |
+| --- | --- | --- |
+| De dónde parte cada generación | Siempre de la misma ruta (`fijo`) | De la mejor ruta que dejaron las anteriores (`ultimo`) |
+| Programas que prueba la PG | 2,000 | 200 |
+| Movimientos de cada programa | 5 por ciudad, todos iguales (`igual`) | Los que quiera, en una vuelta (`libre`) |
+
+**El programa** tiene la forma de una receta de E3: una ADF que se aplica en cada ciudad y un `AJUSTE` al final. Sus piezas son las de las recetas, con los cambios conocidos del viajante. La tabla está en `viajante.py`.
+
+**Los métodos** parten de la misma ruta al azar y gastan los mismos movimientos:
+
+- **PG.** Usa la población de E7 (100) y los números de las recetas de E3: cruce 0.8, mutación 0.3, torneos de 3, los 2 mejores pasan igual y altura máxima de 6. No se ajustaron.
+- **Azar.** Es el mismo ciclo con programas nuevos en cada generación. Los hace el mismo generador que hace la primera generación de la PG, con alturas de 1 a 6. Los primeros 100 programas son los mismos en los dos métodos.
+- **Movimientos sueltos.** Tres cambios al azar (`dos_opt`, `intercambiar` e `insertar`) que solo se aceptan si acortan la ruta, siempre sobre la última ruta.
+
+**El gasto** lo fija la PG, como en E7. Si un programa ya se probó desde la misma ruta, no se vuelve a contar ni a gastar. El azar para cuando sus movimientos llegan a los de la PG, así que nunca gasta menos.
+
+**Las instancias** son todas las de TSPLIB de tipo `EUC_2D` con 100 a 200 ciudades: son 23. No se escogieron por otra razón.
+
+**Repeticiones:** 30 semillas (1 a 30). Una corrida de 2,000 programas pasa por los 200, así que las dos cantidades salen de la misma corrida.
+
+**Análisis:** el de la sección 5. Cada semilla aporta el promedio de las 23 instancias. Hay 95 % de confianza para las ocho combinaciones a la vez, para las cuatro de H28 y para las cuatro de los movimientos sueltos. El programa `analisis_viajante.py` ya está escrito.
+
+**Análisis secundarios,** sin conclusión formal:
+
+- cuánto baja la ventaja al quitar una sola condición;
+- la ventaja con 200, 500, 1,000 y 2,000 programas;
+- el largo contra la ruta óptima, que TSPLIB publica;
+- cuánto cuesta no heredar la ruta;
+- las instancias como repeticiones, en lugar de las semillas;
+- las semillas 1 a 10 con la población de las recetas (16), para saber si la conclusión depende de ese número;
+- la correlación entre movimientos y largo en 300 programas al azar por muestra, como en E15.
+
+**Lo que ya sabemos.** Solo hicimos una prueba técnica, con tres instancias más chicas que no están entre las 23 (`eil51`, `pr76` y `rat99`) y las semillas 9001 y 9002. Miramos cuánto tarda, cuántos movimientos hace cada programa y cuántos programas prueba cada método. No miramos el largo de las rutas de la PG ni del azar. También comprobamos dos cosas con ciudades inventadas: que las dos versiones del programa dan la misma ruta, y que la población de la PG mejora de una generación a otra.
+
+**Límites.** Es un solo problema más, y los programas se hicieron parecidos a las recetas de béisbol a propósito. Si el patrón se cumple, dos problemas siguen sin ser todos.

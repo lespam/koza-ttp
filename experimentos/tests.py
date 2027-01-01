@@ -26,9 +26,10 @@ try:
 except ImportError as error:
     raise unittest.SkipTest(f"Falta un paquete de experimentos/requisitos.txt: {error.name}")
 
-from experimentos import (analisis, analisis_adf, cota, e1_operadores, e2_piezas, e3_recetas, e3_temperatura, e6_nodos,
-                          e7_programas, e8_cambios, e9_diversidad, e10_terminales, e11_configuracion, e12_herencia,
-                          e13_ligas, e15_gasto, extras, figuras, rapido, soluciones)
+from experimentos import (analisis, analisis_adf, analisis_viajante, cota, e1_operadores, e2_piezas, e3_recetas,
+                          e3_temperatura, e6_nodos, e7_programas, e8_cambios, e9_diversidad, e10_terminales,
+                          e11_configuracion, e12_herencia, e13_ligas, e15_gasto, e16_viajante, extras, figuras, rapido,
+                          soluciones, viajante)
 from experimentos.torneos import (DATOS, KM_POR_MILLA, OFICIAL, PUBLICADO, TORNEOS, Torneo, calendario_inicial,
                                   como_solucion, comprobar, escribir_entrada, leer_solucion, leer_torneo, revisar)
 from programa_genetico.motor_turnos_pg import Cal, aplicar_receta, arboles_de_la_receta, evolucionar
@@ -494,6 +495,122 @@ class LigasTests(SimpleTestCase):
         self.assertLess(max(f["movimientos"] for f in filas), 1.1 * min(f["movimientos"] for f in filas))
         self.assertEqual([e7_programas.Problema("series", 7, coords).maximo
                           for coords in (None, *map(e13_ligas.cargar_liga, e13_ligas.LIGAS))], [4, 8, 8, 8, 10, 13])
+
+
+@unittest.skipIf(rapido.compilador() is None, "Falta un compilador de C++.")
+class ViajanteTests(SimpleTestCase):
+    """E16. Las ciudades son inventadas: las pruebas no descargan nada."""
+
+    def setUp(self):
+        r = random.Random(5)
+        self.x = viajante.Instancia("inventada", [(r.randrange(900), r.randrange(900)) for _ in range(14)])
+        self.psets, self.inicio = viajante.crear_psets(self.x), self.x.inicio(1)
+
+    def test_las_dos_versiones_dan_lo_mismo(self):
+        """Programas al azar: el mismo largo, los mismos movimientos y la misma ruta, con límite y sin él."""
+        random.seed(3)
+        usadas = set()
+        for i in range(150):
+            p, inicio = e16_viajante.al_azar(self.psets), self.x.inicio(i)
+            usadas |= {nodo.name for arbol in p.arboles for nodo in arbol if isinstance(nodo, gp.Primitive)}
+            for limite in (None, 70):
+                largo, movimientos, ruta = self.x.aplicar(p.numeros, inicio, limite)
+                self.assertEqual(viajante.largo_de(self.x.puntos, ruta), largo)
+                if movimientos < 1_500:
+                    self.assertEqual(viajante.aplicar_lento(self.x, p.arboles, self.psets, inicio, limite),
+                                     (largo, movimientos, ruta), str(p.arboles))
+                self.assertLessEqual(movimientos, limite or math.inf)
+        self.assertEqual(usadas, set(viajante.NUMEROS) - {"ruta", "ciudad", "otra_ciudad", "lugar"})
+
+    def test_el_revisor_nota_las_rutas_malas(self):
+        self.assertEqual(viajante.largo_de([(0, 0), (0, 3), (4, 3)], [2, 0, 1]), 12)
+        for ruta in ([0, 1], [0, 1, 1], [0, 1, 3]):
+            with self.assertRaises(RuntimeError):
+                viajante.largo_de([(0, 0), (0, 3), (4, 3)], ruta)
+
+    def test_movimientos_sueltos(self):
+        """Con más movimientos la ruta nunca es más larga, y al final ningún cambio la acorta."""
+        largos = []
+        for cuantos in (0, 10, 100, 10 ** 9):
+            largo, ruta = self.x.sueltos(self.inicio, cuantos, 8)
+            self.assertEqual(viajante.largo_de(self.x.puntos, ruta), largo)
+            largos.append(largo)
+        self.assertEqual(largos, sorted(largos, reverse=True))
+        self.assertEqual(largos[0], viajante.largo_de(self.x.puntos, self.inicio))
+        for pieza in (viajante.dos_opt, viajante.intercambiar, viajante.insertar):
+            for a, b in itertools.permutations(range(self.x.n), 2):
+                self.assertEqual(pieza(viajante.Ruta(self.x, ruta), a, b).orden, list(ruta))
+
+    def correr(self, punto, gasto, aparte="a", hitos=(60, 300)):
+        random.seed(1)
+        primeros = [e16_viajante.al_azar(self.psets) for _ in range(40)]
+        pg = e16_viajante.Busqueda(self.x, self.inicio, punto, gasto)
+        notas, parejas = e16_viajante.evolucionar(pg, primeros, self.psets, e16_viajante.Aparte(aparte), hitos)
+        azar = e16_viajante.Busqueda(self.x, self.inicio, punto, gasto)
+        gastos = [m for _, m, *_ in notas]
+        return pg, azar, notas, parejas, e16_viajante.sin_evolucionar(azar, primeros, self.psets, gastos)
+
+    def test_los_dos_metodos_gastan_lo_mismo(self):
+        for punto, gasto in itertools.product(e16_viajante.PUNTOS, e16_viajante.GASTOS):
+            pg, azar, notas, parejas, del_azar = self.correr(punto, gasto)
+            self.assertEqual([programas for programas, *_ in notas], [60, 300])
+            for (_, gastados, *_), (programas, movimientos, *_) in zip(notas, del_azar):
+                self.assertGreaterEqual(movimientos, gastados)
+                if gasto == "igual":  # se pasa por menos de un programa
+                    self.assertLess(movimientos - gastados, 5 * self.x.n)
+                    self.assertGreaterEqual(programas * 5 * self.x.n, movimientos)
+            self.assertEqual(pg.inicio == self.inicio, punto == "fijo")
+            self.assertTrue(e16_viajante.repetir(pg, self.psets) or pg.mejor[2] > e16_viajante.REVISAR)
+            # Medir a los hijos no cambia la corrida.
+            otras, otras_parejas = self.correr(punto, gasto, "b")[2:4]
+            self.assertEqual(notas, otras)
+            self.assertNotEqual(parejas, otras_parejas)
+
+    def test_la_poblacion_mejora(self):
+        """Una falla en la selección no puede pasar por un empate con el azar."""
+        random.seed(2)
+        poblacion = [e16_viajante.al_azar(self.psets) for _ in range(60)]
+        b, promedios = e16_viajante.Busqueda(self.x, self.inicio, "fijo", "igual"), []
+        for _ in range(8):
+            for p in poblacion:
+                b.probar(p)
+            promedios.append(mean(p.largo for p in poblacion))
+            nueva = e16_viajante.siguiente_generacion(poblacion, self.psets)
+            self.assertEqual(len(nueva), len(poblacion))
+            self.assertEqual([p.largo for p in nueva[:2]], sorted(p.largo for p in poblacion)[:2])
+            self.assertTrue(all(a.height <= e16_viajante.ALTURA for p in nueva for a in p.arboles))
+            poblacion = nueva
+        self.assertLess(promedios[-1], 0.9 * promedios[0])
+
+    def test_corridas_y_tablas(self):
+        """Del programa a las tablas, con ciudades inventadas. Si se repite, no corre nada otra vez."""
+        with tempfile.TemporaryDirectory() as carpeta, \
+                mock.patch.object(e16_viajante, "Instancia", lambda nombre: self.x), \
+                mock.patch.object(e16_viajante, "HITOS", (30, 40, 50, 60)), \
+                mock.patch.object(analisis_viajante, "HITOS", (30, 40, 50, 60)), \
+                mock.patch.object(analisis_viajante, "DECISIVOS", (30, 60)), \
+                mock.patch.object(analisis_viajante, "COMBINACIONES", [
+                    (p, g, h) for h in (60, 30) for p in e16_viajante.PUNTOS for g in e16_viajante.GASTOS]), \
+                mock.patch.object(analisis_viajante, "PATRON", ("fijo", "igual", 60)):
+            for _ in range(2):
+                for extra in (["--poblacion", "10"], ["--gasto"]):
+                    salida = Path(carpeta) / ("e16_gasto.csv" if "--gasto" in extra else "e16_viajante.csv")
+                    with mock.patch("sys.argv", ["e16", "--semillas", "1", "3", "--instancias", "eil51", "st70",
+                                                 "--procesos", "2", "--salida", str(salida), *extra]):
+                        e16_viajante.main()
+                self.assertEqual([len(rapido.leer_filas(Path(carpeta) / f"e16_{x}.csv"))
+                                  for x in ("viajante", "viajante_hijos", "gasto")], [3 * 2 * 4 * 12, 3 * 2 * 4 * 2, 6])
+            texto = analisis_viajante.escribir(Path(carpeta))
+        self.assertIn("| Siempre de la misma ruta | 5 por ciudad | 60 | 3 |", texto)
+        self.assertIn("la correlación de rangos", texto)
+
+    def test_encuentra_el_efecto(self):
+        filas = [dict(metodo=m, punto="fijo", gasto="igual", hito=2000, semilla=s, instancia=x,
+                      largo=1_000 * (1.2 if m == "azar" else 1) * (1 + s / 100) + (s * i % 3))
+                 for m in ("pg", "azar") for s in range(6) for i, x in enumerate(("eil51", "st70"))]
+        texto = analisis_viajante.comparar(analisis_viajante.costos_de(filas), "azar", [("fijo", "igual", 2000)],
+                                           ("eil51", "st70"), 8)
+        self.assertRegex(texto, r"2,000 \| 6 \| \+(19\.9|20\.0)\d % .* \| ayuda \| 2 de 2")
 
 
 class AnalisisTests(SimpleTestCase):
