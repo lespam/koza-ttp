@@ -524,8 +524,32 @@ Esta sección se escribió el 1 de enero de 2027, con los resultados principales
 
 - **Lo que no cambia:** las recetas, los torneos (MODELO2023 y DIV2), las semillas (2001 a 2010) y la población (16) son los de E15. Cada receta hace 5 movimientos por serie del torneo.
 - **Lo que cambia:** cada generación parte del calendario que dejó la anterior, con la regla de E3.
-- **Puntos de control:** cuando la corrida gasta los movimientos de 208, 512 y 1,024 recetas. El azar nunca gasta menos que la PG.
+- **Puntos de control:** en cuanto la corrida gasta los movimientos de 208, 512 y 1,024 recetas.
 - **Decide** el promedio de los dos torneos, con 95 % de confianza para las dos hipótesis a la vez.
 - **Aparte, sin predicción:** los mismos puntos de control desde el calendario de inicio. En MODELO2023 son casi las mismas corridas de E15, así que su final ya se conoce.
 - **Lo que ya sabemos:** solo hicimos una prueba técnica con la semilla 9001 y 64 recetas. Miramos cuánto tarda y cuántos movimientos hace, no los costos.
 - **Límite:** E16 usa 100 programas por generación, y las recetas 16. Con 208 recetas ya pasaron 13 generaciones; en el viajante, con 200 programas, solo 2. Los dos «principios» no son iguales.
+
+**Un cambio antes de terminar.** La primera versión anotaba el costo al final de la generación, así que un método podía gastar hasta 7 % más que el otro con 208 recetas. Ahora lo anota en el movimiento exacto. Paramos la primera versión cuando llevaba 27 de las 80 corridas y empezamos de nuevo, con las mismas semillas. Ya habíamos visto el promedio de dos semillas: con 208 recetas, el azar costaba 1.2 % más (de −4.7 a 7.5). El costo final de cada corrida no cambia.
+
+## 15. La misma prueba con más recetas por generación
+
+Esta sección se escribió el 1 de enero de 2027, antes de correr esta parte. Ya conocíamos los resultados de E16, también los de la población de 16, y el promedio de dos semillas de E17.
+
+**Por qué hace falta.** En el viajante, la ventaja del principio aparece con 100 programas por generación (18.6 %) y desaparece con 16 (−0.2 %, de −3.9 a 3.7). E17 usa 16 recetas por generación. Si ahí no hay ventaja, no sabremos si es por el problema o por la población.
+
+| | Hipótesis | Predicción |
+| --- | --- | --- |
+| H32 | Con 100 recetas por generación y desde el último calendario, evolucionar ayuda al principio de la corrida | Con 200 recetas, el azar cuesta más de 1 % más |
+| H33 | Con 100 recetas por generación y desde el mismo calendario, evolucionar ayuda | Con 1,000 recetas, el azar cuesta más de 1 % más |
+
+La H33 repite la E15, que quedó sin conclusión con 16 recetas por generación (1.5 %, de 0.6 a 2.3).
+
+- **Lo que no cambia:** las recetas, los torneos, las semillas y los movimientos de cada receta son los de E17.
+- **Lo que cambia:** la población es de 100. Los puntos de control son los movimientos de 200, 500 y 1,000 recetas: 2, 5 y 10 generaciones.
+- **Decide** el promedio de los dos torneos, con 95 % de confianza para las dos hipótesis a la vez. El análisis está en `analisis_viajante.py`.
+
+**Cómo se va a leer:**
+
+- Si se cumple la H32 y no la H30, la ventaja del principio depende de cuántos programas se prueban en cada generación, igual que en el viajante.
+- Si no se cumple ninguna de las dos, lo que vimos al principio en el viajante no pasa con estas recetas.

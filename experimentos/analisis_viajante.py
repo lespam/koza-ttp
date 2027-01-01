@@ -156,8 +156,11 @@ def correlacion(filas: list) -> str:
             f"veces los movimientos del promedio.")
 
 
-def recetas_seguidas(filas: list) -> str:
-    """E17: cuánto más cuestan las recetas al azar, con la misma cantidad de movimientos cada una."""
+def recetas_seguidas(filas: list, hipotesis: dict, comparaciones: int = 2) -> str:
+    """E17: cuánto más cuestan las recetas al azar, con la misma cantidad de movimientos cada una.
+
+    ``hipotesis`` dice qué combinaciones de inicio y recetas deciden. Las demás no llevan conclusión.
+    """
     costos = agrupar(((f["metodo"], f["punto"], int(f["hito"])), f["semilla"], f["torneo"], costo_en_km(f)) for f in filas)
     torneos, hitos = tuple(sorted({f["torneo"] for f in filas})), sorted({int(f["hito"]) for f in filas})
     salida = []
@@ -165,16 +168,16 @@ def recetas_seguidas(filas: list) -> str:
         for hito in hitos:
             sin, con = ("azar", punto, hito), ("pg", punto, hito)
             if con in costos:
-                decide = (punto, hito) == ("ultimo", hitos[0])
-                repeticiones, cuanto, resultado = efecto(costos, sin, con, torneos, 2 if decide else 1)
-                salida.append([NOMBRES_E17[punto], f"{hito:,}", repeticiones, cuanto, resultado if decide else "",
+                cual = hipotesis.get((punto, hito))
+                repeticiones, cuanto, resultado = efecto(costos, sin, con, torneos, comparaciones if cual else 1)
+                salida.append([NOMBRES_E17[punto], f"{hito:,}", repeticiones, cuanto, f"{resultado} ({cual})" if cual else "",
                                *(porcentaje(en_un_torneo(costos, sin, con, t)) for t in torneos)])
     al_inicio, al_final = (diferencias(costos, ("azar", "ultimo", h), ("pg", "ultimo", h), torneos)
                            for h in (hitos[0], hitos[-1]))
-    media, bajo, alto = intervalo([al_inicio[r] - al_final[r] for r in al_inicio if r in al_final], 2)
+    media, bajo, alto = intervalo([al_inicio[r] - al_final[r] for r in al_inicio if r in al_final], comparaciones)
     return "\n\n".join((
-        tabla(["Cada generación parte", "Recetas", "Semillas", "Cuánto más cuesta el azar", "Evolucionar (H30)", *torneos], salida),
-        f"La ventaja con {hitos[0]:,} recetas menos la ventaja con {hitos[-1]:,}, desde el último calendario (H31): "
+        tabla(["Cada generación parte", "Recetas", "Semillas", "Cuánto más cuesta el azar", "Evolucionar", *torneos], salida),
+        f"La ventaja con {hitos[0]:,} recetas menos la ventaja con {hitos[-1]:,}, desde el último calendario: "
         f"{media:+.2f} % ({bajo:+.2f} a {alto:+.2f})."))
 
 
@@ -228,7 +231,13 @@ def escribir(carpeta: Path) -> str:
     if torneos:
         partes += ["# E17. La combinación que faltaba en los torneos",
                    "Cada receta hace 5 movimientos por serie. La sección 14 del plan explica el experimento (H30 y H31).",
-                   recetas_seguidas(torneos)]
+                   "La resta de abajo decide la H31.",
+                   recetas_seguidas(torneos, {("ultimo", 208): "H30"})]
+    grande = leer_filas(carpeta / "e17_poblacion_100.csv")
+    if grande:
+        partes += ["## Con la población de E16 (100 recetas por generación)",
+                   "La sección 15 del plan explica esta parte (H32 y H33). La resta de abajo no tiene predicción.",
+                   recetas_seguidas(grande, {("ultimo", 200): "H32", ("fijo", 1000): "H33"})]
     return "\n\n".join(partes)
 
 

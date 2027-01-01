@@ -95,6 +95,10 @@ Promedios con 2,000 programas.
 | De la última ruta | 5 por ciudad | `pg` | 2,000 | 680 |
 | De la última ruta | 5 por ciudad | `azar` | 2,000 | 680 |
 
+Si cada programa hace los movimientos que quiera:
+
+Con 300 programas al azar por muestra, la correlación de rangos entre movimientos y largo es -0.91 (-0.91 a -0.90). La mejor décima parte hace 4.1 veces los movimientos del promedio.
+
 ## Con las instancias como repeticiones
 
 | Cada generación parte | Movimientos por programa | Programas | Cuánto más cuesta el azar | Evolucionar |
@@ -107,6 +111,19 @@ Promedios con 2,000 programas.
 | Siempre de la misma ruta | Los que quiera | 200 | -0.07 % (-0.16 a +0.03) | no ayuda |
 | De la última ruta | 5 por ciudad | 200 | +18.55 % (+15.77 a +21.40) | ayuda |
 | De la última ruta | Los que quiera | 200 | -0.40 % (-0.49 a -0.30) | no ayuda |
+
+## Con la población de las recetas (16)
+
+| Cada generación parte | Movimientos por programa | Programas | Semillas | Cuánto más cuesta el control | Evolucionar | Instancias donde gana la PG |
+| --- | --- | --- | --- | --- | --- | --- |
+| Siempre de la misma ruta | 5 por ciudad | 2,000 | 10 | +18.38 % (+13.48 a +23.49) | ayuda | 23 de 23 |
+| Siempre de la misma ruta | Los que quiera | 2,000 | 10 | -0.08 % (-0.30 a +0.13) | no ayuda | 9 de 23 |
+| De la última ruta | 5 por ciudad | 2,000 | 10 | -1.45 % (-2.07 a -0.83) | no ayuda | 1 de 23 |
+| De la última ruta | Los que quiera | 2,000 | 10 | -1.22 % (-1.51 a -0.94) | no ayuda | 0 de 23 |
+| Siempre de la misma ruta | 5 por ciudad | 200 | 10 | +6.02 % (+2.80 a +9.33) | ayuda | 19 de 23 |
+| Siempre de la misma ruta | Los que quiera | 200 | 10 | -0.29 % (-0.54 a -0.05) | no ayuda | 6 de 23 |
+| De la última ruta | 5 por ciudad | 200 | 10 | -0.17 % (-3.91 a +3.71) | sin conclusión | 8 de 23 |
+| De la última ruta | Los que quiera | 200 | 10 | -1.94 % (-2.38 a -1.50) | no ayuda | 0 de 23 |
 
 ## En cada instancia, con las tres condiciones
 

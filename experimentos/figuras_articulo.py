@@ -9,6 +9,9 @@ tablas: cada comparación lleva el número de comparaciones de su experimento.
 from __future__ import annotations
 
 import argparse
+import itertools
+import math
+from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
@@ -16,6 +19,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.patches import FancyBboxPatch
 
 from experimentos import e2_piezas, e3_recetas, e11_configuracion, e13_ligas
@@ -23,6 +27,7 @@ from experimentos.analisis import MARGEN, NUEVOS, agrupar, diferencias, interval
 from experimentos.analisis_adf import (DECIDEN_E6, PIEZAS_E6, PIEZAS_E10, PIEZAS_E11, PIEZAS_E13, PIEZAS_E14, PIEZAS_E15,
                                        PROGRAMAS_E7, RECETAS_E7, costo_en_km, costos_de_programas, mitades,
                                        por_entrenamiento)
+from experimentos.analisis_viajante import OPTIMO
 from experimentos.e12_herencia import DECIDEN
 from experimentos.figuras import AZUL, SUAVE, TINTA
 from experimentos.rapido import leer_filas
@@ -50,7 +55,11 @@ TEXTOS = {
                   ("recetas", "siguiente"): "Recetas", ("recetas", "otro"): "Recetas, medidas en un calendario\nque la corrida no usó"},
         "fijo": "Inicio fijo", "ultimo": "Inicio que avanza", "eje_hijos": "De cada 100 parejas, cuántas gana el hijo",
         "mitades": ("primera mitad de la corrida", "segunda mitad"), "sin_herencia": "sin herencia",
-        "generacion": "generación", "programas": "medir programas", "mejor": "la mejor solución"},
+        "generacion": "generación", "programas": "medir programas", "mejor": "la mejor solución",
+        "gasto": {"igual": "Mismos movimientos", "libre": "Movimientos libres"},
+        "punto": {"fijo": "inicio fijo", "ultimo": "inicio que avanza"},
+        "metodos": {"pg": "programas evolucionados", "azar": "programas al azar", "sueltos": "movimientos sin programa"},
+        "eje_viajante": "Largo arriba del óptimo (%)", "programas_probados": "Programas que prueba la PG"},
     "en": {
         "grupos": {
             "calendario": "The tree is the schedule", "temperatura": "Temperature rule", "nodos": "Annealing nodes",
@@ -70,7 +79,11 @@ TEXTOS = {
                   ("recetas", "siguiente"): "Recipes", ("recetas", "otro"): "Recipes, measured on a\nschedule not used in the run"},
         "fijo": "Fixed start", "ultimo": "Moving start", "eje_hijos": "Pairs out of 100 that the child wins",
         "mitades": ("first half of the run", "second half"), "sin_herencia": "no inheritance",
-        "generacion": "generation", "programas": "measure programs", "mejor": "best solution"},
+        "generacion": "generation", "programas": "measure programs", "mejor": "best solution",
+        "gasto": {"igual": "Same moves", "libre": "Free moves"},
+        "punto": {"fijo": "fixed start", "ultimo": "moving start"},
+        "metodos": {"pg": "evolved programs", "azar": "random programs", "sueltos": "moves without a program"},
+        "eje_viajante": "Length above the optimum (%)", "programas_probados": "Programs tested by GP"},
 }
 
 
@@ -218,6 +231,57 @@ def dibujar_hijos(datos: dict, textos: dict, rutas: list) -> None:
     guardar(figura, rutas)
 
 
+def viajante(carpeta: Path) -> dict:
+    """``{(punto, gasto): {método: [(programas, media, bajo, alto)]}}``: cuánto mide la ruta arriba de la óptima, en %."""
+    por_semilla = defaultdict(lambda: defaultdict(list))
+    for f in leer_filas(carpeta / "e16_viajante.csv"):
+        clave = f["punto"], f["gasto"], f["metodo"], int(f["hito"])
+        por_semilla[clave][f["semilla"]].append(math.log(float(f["largo"]) / OPTIMO[f["instancia"]]))
+    datos = defaultdict(lambda: defaultdict(list))
+    for (punto, gasto, metodo, hito), semillas in sorted(por_semilla.items()):
+        datos[punto, gasto][metodo].append((hito, *intervalo([mean(x) for x in semillas.values()])))
+    return datos
+
+
+def dibujar_viajante(datos: dict, textos: dict, rutas: list) -> None:
+    """Cuatro cuadros, uno por combinación, con la misma escala."""
+    plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "pdf.fonttype": 42, "axes.linewidth": 0.6})
+    figura, ejes = plt.subplots(1, 4, figsize=(ANCHO, 2.35), sharey=True)
+    figura.subplots_adjust(left=0.088, right=0.995, bottom=0.165, top=0.765, wspace=0.14)
+    estilos = {"sueltos": {"color": SUAVE, "linestyle": (0, (4, 3)), "linewidth": 1},
+               "azar": {"color": NARANJA, "marker": "s", "markersize": 4, "linewidth": 1.5},
+               "pg": {"color": AZUL, "marker": "o", "markersize": 4.5, "linewidth": 1.5}}
+    for k, (eje, (gasto, punto)) in enumerate(zip(ejes, itertools.product(("igual", "libre"), ("fijo", "ultimo")))):
+        for metodo, estilo in estilos.items():
+            x, media, bajo, alto = zip(*datos[punto, gasto][metodo])
+            eje.plot(x, media, label=textos["metodos"][metodo], solid_capstyle="round", zorder=3, **estilo)
+            if metodo != "sueltos":
+                eje.vlines(x, bajo, alto, color=estilo["color"], linewidth=1, zorder=2)
+        eje.set_title(f"{textos['gasto'][gasto]}\n{textos['punto'][punto]}", fontsize=7.5, color=TINTA, pad=4)
+        eje.set_xscale("log")
+        eje.set_yscale("log")
+        eje.set_xticks([200, 500, 1000, 2000], ["200", "500", "", "2,000"], fontsize=7)
+        eje.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        eje.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        eje.set_yticks([2, 5, 10, 20, 50, 100, 200], ["2", "5", "10", "20", "50", "100", "200"])
+        eje.set_xlim(150, 2900)
+        eje.set_ylim(1.5, 270)
+        eje.tick_params(length=2, width=0.6, color=SUAVE)
+        eje.tick_params(axis="y", length=0 if k else 2)
+        eje.grid(axis="y", color="#ececec", linewidth=0.6, zorder=0)
+        eje.set_axisbelow(True)
+        for lado in ("top", "right", *(("left",) if k else ())):
+            eje.spines[lado].set_visible(False)
+        for lado in ("left", "bottom"):
+            eje.spines[lado].set_color(SUAVE)
+    ejes[0].set_ylabel(textos["eje_viajante"])
+    figura.text(0.54, 0.012, textos["programas_probados"], ha="center", va="bottom")
+    marcas, nombres = ejes[0].get_legend_handles_labels()
+    figura.legend(marcas[::-1], nombres[::-1], loc="upper center", ncols=3, frameon=False, handletextpad=0.5,
+                  columnspacing=1.6, borderaxespad=0, bbox_to_anchor=(0.54, 1))
+    guardar(figura, rutas)
+
+
 def dibujar_inicio(textos: dict, rutas: list) -> None:
     """Esquema, sin datos: de dónde parte cada generación."""
     plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "mathtext.fontset": "dejavusans", "pdf.fonttype": 42})
@@ -278,6 +342,7 @@ def main() -> None:
 
     dibujar_inicio(textos, rutas("inicio"))
     dibujar_hijos(hijos(a.carpeta), textos, rutas("hijos"))
+    dibujar_viajante(viajante(a.carpeta), textos, rutas("viajante"))
     datos = comparaciones(a.carpeta)
     dibujar_comparaciones([(textos["grupos"][g], [(textos["filas"][f], v) for f, v in filas.items()])
                            for g, filas in datos.items()], textos, rutas("comparaciones"))

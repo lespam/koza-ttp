@@ -336,13 +336,14 @@ class RecetasTests(SimpleTestCase):
         """E17: los dos métodos gastan lo mismo en cada punto de control, y con más recetas el costo no sube."""
         for punto in e17_recetas_seguidas.PUNTOS:
             for metodo in e17_recetas_seguidas.METODOS:
-                filas = e17_recetas_seguidas.una_corrida(("DIV2", punto, metodo, 3, (16, 32, 48)))
-                self.assertEqual([f["hito"] for f in filas], [16, 32, 48])
-                for f in filas:  # 5 movimientos por cada una de las 130 series
-                    self.assertGreaterEqual(f["movimientos"], f["hito"] * 650)
-                    self.assertLess(f["movimientos"], (f["hito"] + 16) * 650)
-                costos = [analisis_adf.costo_en_km(f) for f in filas]
-                self.assertEqual(costos, sorted(costos, reverse=True))
+                for poblacion in (16, 24):
+                    filas = e17_recetas_seguidas.una_corrida(("DIV2", punto, metodo, 3, (16, 32, 48), poblacion))
+                    self.assertEqual([f["hito"] for f in filas], [16, 32, 48])
+                    for f in filas:  # 5 movimientos por cada una de las 130 series
+                        self.assertGreaterEqual(f["movimientos"], f["hito"] * 650)
+                        self.assertLess(f["movimientos"], (f["hito"] + 1) * 650)
+                    costos = [analisis_adf.costo_en_km(f) for f in filas]
+                    self.assertEqual(costos, sorted(costos, reverse=True))
 
     def test_contar_las_vueltas_repetidas_da_lo_mismo(self):
         """E15: saltarse las vueltas que ya no cambian nada deja el mismo calendario que hacerlas todas."""
@@ -622,9 +623,9 @@ class ViajanteTests(SimpleTestCase):
                       km=1000 * (1 + s / 500) * (1.2 if (m, h) == ("azar", 208) else 1) * (1 + s % 3 / 1000 * (m == "pg")))
                  for t in ("DIV2", "MODELO2023") for p in ("fijo", "ultimo") for m in ("pg", "azar") for s in range(1, 7)
                  for h in (208, 512, 1024)]
-        texto = analisis_viajante.recetas_seguidas(filas)
-        self.assertRegex(texto, r"Del último calendario \| 208 \| 6 \| \+(19\.[89]|20\.0)\d % .* \| ayuda ")
-        self.assertRegex(texto, r"\(H31\): \+(19\.[89]|20\.0)\d %")
+        texto = analisis_viajante.recetas_seguidas(filas, {("ultimo", 208): "H30"})
+        self.assertRegex(texto, r"Del último calendario \| 208 \| 6 \| \+(19\.[89]|20\.0)\d % .* \| ayuda \(H30\) ")
+        self.assertRegex(texto, r"desde el último calendario: \+(19\.[89]|20\.0)\d %")
 
     def test_encuentra_el_efecto(self):
         filas = [dict(metodo=m, punto="fijo", gasto="igual", hito=2000, semilla=s, instancia=x,
